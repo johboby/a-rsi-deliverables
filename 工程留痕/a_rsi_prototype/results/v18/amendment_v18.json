@@ -1,0 +1,71 @@
+{
+  "schema": "A-RSI budget design & narrative drift amendment v18",
+  "scope": "审上一轮写进协议的执行流程；第一次做减法（删不可执行判定、双维降单维）",
+  "prereg_v10_hash_unchanged": "dfe29ca653d5d60b",
+  "p2_prereg_hash_unchanged": "85fa3ded8fbbf9ac",
+  "previous_amendments_still_valid": [
+    "v11",
+    "v12",
+    "v13",
+    "v14",
+    "v15",
+    "v16",
+    "v17"
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "high",
+      "title": "Phase 0 判定 δ_true 是循环依赖",
+      "detail": "冻结配置的 Phase 0 只产出 σ/ρ/τ；δ 唯一来源 v8 原型被预注册禁止作先验",
+      "fix": "δ_design 看数据前拍板（δ_min/2），档位单点决定"
+    },
+    {
+      "id": "R2",
+      "severity": "high",
+      "title": "δ_design 才是预算主控变量",
+      "detail": "0→0.085 使 n ×2.9，与 σ 维度 ×2.85 相当；s=0.4635 需 550 臂/策略",
+      "fix": "预算曲面 + 单调性化简 max 规则，双维降单维"
+    },
+    {
+      "id": "R3",
+      "severity": "high",
+      "title": "p2_config.phases 三处漏改",
+      "detail": "README 改了但配置字符串字段没同步；V22 管不到内嵌数字",
+      "fix": "修三处 + V23 lint 连 JSON 字符串值一起扫"
+    },
+    {
+      "id": "R4",
+      "severity": "medium",
+      "title": "叙述元数字缺分类",
+      "detail": "各轮自检项数 / lint 条数 / pre-flight 条数等历史值与当前值并存无标签",
+      "fix": "narrative_lint_v18 分 canonical / historical / drift"
+    },
+    {
+      "id": "R5",
+      "severity": "medium",
+      "title": "abs 页元数据三分类",
+      "detail": "Loading... / BibTeX loading... 是动态占位符，此前混作「未取得证据」",
+      "fix": "resolved / dynamic_placeholder / not_obtained 快照 + config_lock 边界声明"
+    }
+  ],
+  "verified_ok": [
+    "TOST power 对 |δ_true| 的单调性：170 点网格数值验证为真，且可由对称区间+位置族正态推出",
+    "n(0, σ) 逐位复现 v15 的 67 / 191 / 2,536（口径未漂移）",
+    "n(0.0942, σ) 逐位复现协议的 243 / 692（σ 须用未取整 CI 上界；先 round 到 4 位会偏 1 格，已修正）",
+    "冻结 prereg_p2 hash 85fa3ded8fbbf9ac 与 prereg_v10 hash dfe29ca653d5d60b 未变",
+    "V22 数字契约 13 组仍 consistent（v18 新增的是执行层预算参数，不动统计字段）"
+  ],
+  "changes": {
+    "B1": "删除 still_pending[6] 的『Phase 0 实测后确认 δ_true』，改为 δ_design 看数据前拍板（最高优先级）",
+    "B2": "新增 δ_design = δ_min/2 = 0.085（纯设计派生）与 n(δ,σ) 预算曲面；v8 的 0.0942 降为敏感性对照",
+    "B3": "修 p2_config.phases 三处陈旧字段（C+400 / 第四分支 / V18-V20 三项）",
+    "B4": "README 表 A/B 合并为预算曲面表；明确 Phase 0 不产出 δ",
+    "B5": "新增 narrative_lint_v18.py（canonical / historical / drift）与 V23 lint",
+    "B6": "新增 abs_snapshot_v18.json 三分类与 config_lock 边界声明",
+    "B7": "协议 v18：20 条 pre-flight / 24 条 lint / 预算曲面 / 统计契约零变更"
+  },
+  "statistical_contract_invariant": "v18 相对 v17 **不改**：δ_min=0.17、主对比、固定序列、TOST z=2.926405、90%/95% CI 判定规则（含五分支）、α 方案、停跑条件、C1–C6。δ_design 只影响**样本量预算**，不影响任何检验的拒绝域或 α 分配；它是执行层参数，不是检验参数、不是先验、不是效应量估计。",
+  "prereg_note": "prereg_p2.json 不改写、hash 不变。δ_design 与 v17 的 σ 情景同属『按 Phase 0 实测 σ 调整档位』的执行层预算参数；本修订以独立 amendment 留痕，逐字段声明对冻结检验项影响为零。",
+  "discipline": "v1–v17 工程文件与历史 JSON 保留留痕；本轮只新增 v18 模块、修订 P2 执行包的当前有效配置与 README。"
+}

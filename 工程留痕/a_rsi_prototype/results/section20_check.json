@@ -1,0 +1,316 @@
+{
+  "purpose": "检验论文 §20 Why Random Wins: Mechanisms 能否解释原型 rollout 反例",
+  "hypothesis": "给难度代理注入长度耗尽与格式误判污染后，rollout 选题器相对随机的优势应单调衰减甚至翻负",
+  "setup": {
+    "alpha_length_pollution": 0.35,
+    "format_error_rate_pct": 3,
+    "format_bias": 0.28,
+    "main_seeds": 10,
+    "sweep_seeds": 3,
+    "note": "只污染选题器看到的观测量；学习者仍按真实 difficulty 计算 p_correct。论文 §20 还包含「随机池保留强终止信号题」一条机制，原型 Learner 无 termination 信号进学习，本脚本只复现难度代理污染这一条。"
+  },
+  "main_experiment": {
+    "per_arm": {
+      "Select-Random": {
+        "endpoint_mean": 61.0795,
+        "endpoint_ci95": [
+          61.0648,
+          61.0942
+        ],
+        "efficiency_mean": 4.137,
+        "fresh_tasks": 800
+      },
+      "Select-Rollout": {
+        "endpoint_mean": 61.4574,
+        "endpoint_ci95": [
+          61.4429,
+          61.4719
+        ],
+        "efficiency_mean": 4.6093,
+        "fresh_tasks": 800
+      },
+      "Select-Rollout-Noisy": {
+        "endpoint_mean": 61.5692,
+        "endpoint_ci95": [
+          61.5591,
+          61.5793
+        ],
+        "efficiency_mean": 4.749,
+        "fresh_tasks": 800
+      }
+    },
+    "paired": [
+      {
+        "comparison": "Select-Rollout - Select-Random",
+        "n_pairs": 10,
+        "mean_diff": 0.3779,
+        "ci95": [
+          0.3672,
+          0.3886
+        ],
+        "win_rate": 1.0,
+        "direction": "positive"
+      },
+      {
+        "comparison": "Select-Rollout-Noisy - Select-Random",
+        "n_pairs": 10,
+        "mean_diff": 0.4897,
+        "ci95": [
+          0.4773,
+          0.5021
+        ],
+        "win_rate": 1.0,
+        "direction": "positive"
+      },
+      {
+        "comparison": "Select-Rollout - Select-Rollout-Noisy",
+        "n_pairs": 10,
+        "mean_diff": -0.1118,
+        "ci95": [
+          -0.1259,
+          -0.0977
+        ],
+        "win_rate": 0.0,
+        "direction": "negative"
+      }
+    ]
+  },
+  "clean_rollout_baseline_3seeds": {
+    "comparison": "Select-Rollout - Select-Random",
+    "n_pairs": 3,
+    "mean_diff": 0.3807,
+    "ci95": [
+      0.3702,
+      0.3912
+    ],
+    "win_rate": 1.0,
+    "direction": "positive"
+  },
+  "alpha_sweep": [
+    {
+      "alpha": 0.0,
+      "noisy_endpoint_mean": 61.5117,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.4347,
+      "ci95": [
+        0.4275,
+        0.4419
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.4709,
+          "std_true_difficulty": 0.0847,
+          "frac_in_informative_band_0.35_0.65": 0.93
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "noisy_endpoint_mean": 61.541,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.464,
+      "ci95": [
+        0.4525,
+        0.4755
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.4465,
+          "std_true_difficulty": 0.0835,
+          "frac_in_informative_band_0.35_0.65": 0.8625
+        }
+      }
+    },
+    {
+      "alpha": 0.2,
+      "noisy_endpoint_mean": 61.5593,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.4823,
+      "ci95": [
+        0.4631,
+        0.5016
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.4289,
+          "std_true_difficulty": 0.083,
+          "frac_in_informative_band_0.35_0.65": 0.8
+        }
+      }
+    },
+    {
+      "alpha": 0.3,
+      "noisy_endpoint_mean": 61.565,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.488,
+      "ci95": [
+        0.4591,
+        0.5169
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.4112,
+          "std_true_difficulty": 0.0825,
+          "frac_in_informative_band_0.35_0.65": 0.7325
+        }
+      }
+    },
+    {
+      "alpha": 0.4,
+      "noisy_endpoint_mean": 61.5637,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.4867,
+      "ci95": [
+        0.452,
+        0.5213
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.3982,
+          "std_true_difficulty": 0.0823,
+          "frac_in_informative_band_0.35_0.65": 0.6875
+        }
+      }
+    },
+    {
+      "alpha": 0.5,
+      "noisy_endpoint_mean": 61.553,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.476,
+      "ci95": [
+        0.4295,
+        0.5225
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.3842,
+          "std_true_difficulty": 0.0824,
+          "frac_in_informative_band_0.35_0.65": 0.635
+        }
+      }
+    },
+    {
+      "alpha": 0.6,
+      "noisy_endpoint_mean": 61.5417,
+      "random_endpoint_mean": 61.077,
+      "diff_vs_random": 0.4647,
+      "ci95": [
+        0.4055,
+        0.5239
+      ],
+      "pool_stats": {
+        "random": {
+          "size": 400,
+          "mean_true_difficulty": 0.5332,
+          "std_true_difficulty": 0.2119,
+          "frac_in_informative_band_0.35_0.65": 0.3475
+        },
+        "rollout_clean": {
+          "size": 400,
+          "mean_true_difficulty": 0.499,
+          "std_true_difficulty": 0.0756,
+          "frac_in_informative_band_0.35_0.65": 1.0
+        },
+        "rollout_noisy": {
+          "size": 400,
+          "mean_true_difficulty": 0.3715,
+          "std_true_difficulty": 0.0828,
+          "frac_in_informative_band_0.35_0.65": 0.59
+        }
+      }
+    }
+  ],
+  "paper_section20_evidence": {
+    "random_pool_truncated_pct": 21.9,
+    "selected_pool_truncated_pct": 17.0,
+    "length_advantage_correlation": -0.31,
+    "geometry_truncated_at_4096_pct": 39.0,
+    "lenient_vs_strict_grader_tasks": 317,
+    "lenient_vs_strict_pct": 2.6,
+    "multiple_choice_geometry_subset": 311,
+    "signal_tasks_per_window": [
+      209,
+      180,
+      189,
+      183
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "A-RSI abs 页最终文本对标源 v28",
+  "source": "用户在第二十八轮对话中提供的 [user_doc 1]，https://arxiv.org/abs/2610.38568",
+  "captured_in_round": 28,
+  "role": "abs 页主张与字段分类的唯一对标文本；不替代 config_lock.py 的 PDF 正文一手事实",
+  "url": "https://arxiv.org/abs/2610.38568",
+  "abstract_sentences": [
+    {"id": "S1", "text": "Recursive self-improvement requires models not only to acquire useful training experience, but also to decide when their current experience has ceased to be useful."},
+    {"id": "S2", "text": "Existing methods often focus on what experience to generate next, while paying less attention to when fresh experience should be introduced."},
+    {"id": "S3", "text": "Many also construct training targets through self-consistency or majority voting, making supervision depend on the model's own uncertain predictions."},
+    {"id": "S4", "text": "We address these two questions separately: training dynamics determine when to acquire new experience, while the answers to new tasks remain independently checkable."},
+    {"id": "S5", "text": "A-RSI monitors reward variation and accuracy in training logs to refresh a task pool when its learning signal declines, without consulting validation or test scores."},
+    {"id": "S6", "text": "A static library of model-authored programs produces multimodal questions and derives their reference answers; we specify the task-generation contract, automatically verify chosen properties of the reward and refresh rules, and separately audit the generated answers."},
+    {"id": "S7", "text": "The training loop uses no external training examples or human-written answer labels."},
+    {"id": "S8", "text": "On the primary eleven-benchmark suite, A-RSI raises the performance average from 57.77 to 61.05 with 800 fresh tasks."}
+  ],
+  "abstract_claims": ["A1", "A2", "A3", "A4", "A5", "A6", "A7"],
+  "contrast_baseline_sentence": "S3",
+  "contrast_baseline_methods": ["self-consistency", "majority voting"],
+  "bibliographic_fields": {
+    "arxiv_id": "arXiv:2610.38568",
+    "title": "A-RSI: Adaptive Task Refresh for Zero-Data Multimodal Self-Improvement",
+    "submitted_banner": "[Submitted on 28 Oct 2026]",
+    "subjects": "Artificial Intelligence (cs.AI)",
+    "classification": "Computer Science > Artificial Intelligence",
+    "cite_as": "arXiv:2610.38568 [cs.AI]",
+    "cite_as_versioned": "arXiv:2610.38568v1 [cs.AI]",
+    "doi": "https://doi.org/10.48550/arXiv.2610.38568",
+    "doi_note": "arXiv-issued DOI via DataCite",
+    "submission_history": "From: Youxing Li Rick [view email] [v1] Wed, 28 Oct 2026 10:03:42 UTC (13,832 KB)",
+    "browse_context": "cs.AI / new | recent | 2026-10 / Change to browse by: cs"
+  },
+  "site_announcement": "New user registration has reopened following a security incident that has been resolved. Read more on our blog",
+  "dynamic_placeholder_items": [
+    "References & Citations 区块显示 Loading...",
+    "BibTeX formatted citation × loading...",
+    "Data provided by: 后为空（动态填充位）"
+  ],
+  "third_party_entry_points": {
+    "_definition": "arXivLabs 与书目合作方的**查询入口 / 折叠控件**。入口存在本身不构成「论文有代码、数据、媒体、引用或许可」的证据；也不构成「没有」的证据。既不是字段为空，不是 Loading 占位符，也不是未取得的内容字段 —— 是独立的第四类。",
+    "bibliographic_tools": ["Bibliographic Explorer", "Connected Papers", "Litmaps", "scite Smart Citations", "SciX", "Google Scholar", "Semantic Scholar", "export BibTeX citation", "Bookmark"],
+    "code_data_media": ["alphaXiv", "CatalyzeX Code Finder for Papers", "DagsHub", "Gotit.pub", "Huggingface", "ScienceCast"],
+    "demos": ["Replicate", "Hugging Face Spaces", "TXYZ.AI"],
+    "recommenders": ["Influence Flower", "CORE Recommender", "Link to Influence Flower"],
+    "other_controls": ["Audio Summary", "view license", "Operational Status (opens in new tab)", "Which authors of this paper are endorsers?", "Disable MathJax"],
+    "sidebar_toggles": ["Author", "Venue", "Institution", "Topic"],
+    "note": "与 not_obtained 中『项目仓库代码（Code coming soon）』并不矛盾：这些是第三方查询入口，不是论文自带仓库；不得据此断言论文已开源。"
+  },
+  "not_obtained_items": [
+    "view license 链接存在，许可类型目标页未取得",
+    "TeX Source 入口存在、内容被 robots 拒绝",
+    "Audio Summary 控件存在，音频内容未取得",
+    "endorsers 名单未取得",
+    "DataCite API 元数据记录",
+    "venue / v2 / 项目仓库代码（Code coming soon）",
+    "论文 License 字段",
+    "主训练臂 σ_train"
+  ]
+}

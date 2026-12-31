@@ -1,0 +1,22 @@
+{
+  "arm_id": "A-RSI",
+  "seed": 202,
+  "synthetic": true,
+  "synthetic_tag": "SYNTHETIC_PLACEHOLDER — NOT EXPERIMENT RESULTS",
+  "macro11": 58.7,
+  "per_benchmark": {
+    "ChartQA": 58.7,
+    "MMMU": 58.7,
+    "MMMU-Pro": 58.7,
+    "MathVerse": 58.7,
+    "MathVision": 58.7,
+    "VisNumBench": 58.7,
+    "MMSI": 58.7,
+    "PhyX-MC": 58.7,
+    "SCEMQA-MC": 58.7,
+    "AI2D": 58.7,
+    "DocVQA": 58.7
+  },
+  "eval_tokens": 8192,
+  "n_benchmarks": 11
+}

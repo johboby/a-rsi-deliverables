@@ -1,0 +1,1158 @@
+{
+  "config": {
+    "delta_min_default": 0.17,
+    "sigma_scenarios": [
+      0.2626,
+      0.4635,
+      1.7282
+    ],
+    "budget_arms": 200,
+    "tiers": {
+      "A": 18,
+      "B": 51,
+      "B+": 99,
+      "C": 200
+    },
+    "prereg_hash": "dfe29ca653d5d60b",
+    "generated_at": "2026-12-11 12:47:51 UTC+08:00"
+  },
+  "circularity": {
+    "sigma_eval": 0.12020815280171308,
+    "sigma_eval_definition": "0.17 / sqrt(2)（experiments_v5.py:31，§26）",
+    "delta_min": 0.17,
+    "delta_min_definition": "§26 同一权重两次评测差（v13 TOST 边界）",
+    "identity_check": {
+      "sigma_eval_times_sqrt2": 0.17,
+      "equals_delta_min": true,
+      "two_se2_over_dmin2": 1.0,
+      "is_exactly_one": true
+    },
+    "consequences": {
+      "tost_n_floor": 6.182557,
+      "tost_n_floor_ceiled": 7,
+      "z_tost": 2.486475,
+      "statement": "σ_train→0 且 ρ→1 时 sd_diff² → 2σ_eval² ≡ δ_min²，故 n_TOST → z_TOST² = 6.1826 → 7 次/臂。这个地板与测量精度无关，是两个量同源造成的恒等式，不是经验发现。",
+      "conceptual_risk": "用测量噪声定义『最小有意义效应』，等于把『统计不可分辨』当成『科学上无意义』。等效性结论必须标注 δ_min 的基准，且不得跨基准挪用。"
+    },
+    "fix": {
+      "declare_basis": "每条等效性结论随附 δ_min 基准名与来源",
+      "pre_register_grid": "看数据前写死双基准敏感性表（见 delta_min_sensitivity）",
+      "no_post_hoc_choice": "不得按结果挑 δ_min；挑了则结论失效",
+      "separate_claims": "『测量分辨率基准下等效』与『科学上无意义』分开写"
+    }
+  },
+  "delta_min_sensitivity": {
+    "rows": [
+      {
+        "basis": "resolvability_0.17",
+        "delta_min": 0.17,
+        "sigma_train": 0.2626,
+        "rho": 0.0,
+        "n_per_arm": 36,
+        "within_200_budget": true
+      },
+      {
+        "basis": "resolvability_0.17",
+        "delta_min": 0.17,
+        "sigma_train": 0.2626,
+        "rho": 0.5,
+        "n_per_arm": 21,
+        "within_200_budget": true
+      },
+      {
+        "basis": "resolvability_0.17",
+        "delta_min": 0.17,
+        "sigma_train": 0.4635,
+        "rho": 0.0,
+        "n_per_arm": 99,
+        "within_200_budget": true
+      },
+      {
+        "basis": "resolvability_0.17",
+        "delta_min": 0.17,
+        "sigma_train": 0.4635,
+        "rho": 0.5,
+        "n_per_arm": 53,
+        "within_200_budget": true
+      },
+      {
+        "basis": "resolvability_0.17",
+        "delta_min": 0.17,
+        "sigma_train": 1.7282,
+        "rho": 0.0,
+        "n_per_arm": 1285,
+        "within_200_budget": false
+      },
+      {
+        "basis": "resolvability_0.17",
+        "delta_min": 0.17,
+        "sigma_train": 1.7282,
+        "rho": 0.5,
+        "n_per_arm": 646,
+        "within_200_budget": false
+      },
+      {
+        "basis": "cross_model_0.18",
+        "delta_min": 0.18,
+        "sigma_train": 0.2626,
+        "rho": 0.0,
+        "n_per_arm": 32,
+        "within_200_budget": true
+      },
+      {
+        "basis": "cross_model_0.18",
+        "delta_min": 0.18,
+        "sigma_train": 0.2626,
+        "rho": 0.5,
+        "n_per_arm": 19,
+        "within_200_budget": true
+      },
+      {
+        "basis": "cross_model_0.18",
+        "delta_min": 0.18,
+        "sigma_train": 0.4635,
+        "rho": 0.0,
+        "n_per_arm": 88,
+        "within_200_budget": true
+      },
+      {
+        "basis": "cross_model_0.18",
+        "delta_min": 0.18,
+        "sigma_train": 0.4635,
+        "rho": 0.5,
+        "n_per_arm": 47,
+        "within_200_budget": true
+      },
+      {
+        "basis": "cross_model_0.18",
+        "delta_min": 0.18,
+        "sigma_train": 1.7282,
+        "rho": 0.0,
+        "n_per_arm": 1146,
+        "within_200_budget": false
+      },
+      {
+        "basis": "cross_model_0.18",
+        "delta_min": 0.18,
+        "sigma_train": 1.7282,
+        "rho": 0.5,
+        "n_per_arm": 576,
+        "within_200_budget": false
+      },
+      {
+        "basis": "scientific_0.25",
+        "delta_min": 0.25,
+        "sigma_train": 0.2626,
+        "rho": 0.0,
+        "n_per_arm": 17,
+        "within_200_budget": true
+      },
+      {
+        "basis": "scientific_0.25",
+        "delta_min": 0.25,
+        "sigma_train": 0.2626,
+        "rho": 0.5,
+        "n_per_arm": 10,
+        "within_200_budget": true
+      },
+      {
+        "basis": "scientific_0.25",
+        "delta_min": 0.25,
+        "sigma_train": 0.4635,
+        "rho": 0.0,
+        "n_per_arm": 46,
+        "within_200_budget": true
+      },
+      {
+        "basis": "scientific_0.25",
+        "delta_min": 0.25,
+        "sigma_train": 0.4635,
+        "rho": 0.5,
+        "n_per_arm": 25,
+        "within_200_budget": true
+      },
+      {
+        "basis": "scientific_0.25",
+        "delta_min": 0.25,
+        "sigma_train": 1.7282,
+        "rho": 0.0,
+        "n_per_arm": 594,
+        "within_200_budget": false
+      },
+      {
+        "basis": "scientific_0.25",
+        "delta_min": 0.25,
+        "sigma_train": 1.7282,
+        "rho": 0.5,
+        "n_per_arm": 299,
+        "within_200_budget": false
+      },
+      {
+        "basis": "single_run_sd_0.52",
+        "delta_min": 0.52,
+        "sigma_train": 0.2626,
+        "rho": 0.0,
+        "n_per_arm": 4,
+        "within_200_budget": true
+      },
+      {
+        "basis": "single_run_sd_0.52",
+        "delta_min": 0.52,
+        "sigma_train": 0.2626,
+        "rho": 0.5,
+        "n_per_arm": 3,
+        "within_200_budget": true
+      },
+      {
+        "basis": "single_run_sd_0.52",
+        "delta_min": 0.52,
+        "sigma_train": 0.4635,
+        "rho": 0.0,
+        "n_per_arm": 11,
+        "within_200_budget": true
+      },
+      {
+        "basis": "single_run_sd_0.52",
+        "delta_min": 0.52,
+        "sigma_train": 0.4635,
+        "rho": 0.5,
+        "n_per_arm": 6,
+        "within_200_budget": true
+      },
+      {
+        "basis": "single_run_sd_0.52",
+        "delta_min": 0.52,
+        "sigma_train": 1.7282,
+        "rho": 0.0,
+        "n_per_arm": 138,
+        "within_200_budget": true
+      },
+      {
+        "basis": "single_run_sd_0.52",
+        "delta_min": 0.52,
+        "sigma_train": 1.7282,
+        "rho": 0.5,
+        "n_per_arm": 69,
+        "within_200_budget": true
+      },
+      {
+        "basis": "smallest_reported_0.02",
+        "delta_min": 0.02,
+        "sigma_train": 0.2626,
+        "rho": 0.0,
+        "n_per_arm": 2579,
+        "within_200_budget": false
+      },
+      {
+        "basis": "smallest_reported_0.02",
+        "delta_min": 0.02,
+        "sigma_train": 0.2626,
+        "rho": 0.5,
+        "n_per_arm": 1513,
+        "within_200_budget": false
+      },
+      {
+        "basis": "smallest_reported_0.02",
+        "delta_min": 0.02,
+        "sigma_train": 0.4635,
+        "rho": 0.0,
+        "n_per_arm": 7088,
+        "within_200_budget": false
+      },
+      {
+        "basis": "smallest_reported_0.02",
+        "delta_min": 0.02,
+        "sigma_train": 0.4635,
+        "rho": 0.5,
+        "n_per_arm": 3768,
+        "within_200_budget": false
+      },
+      {
+        "basis": "smallest_reported_0.02",
+        "delta_min": 0.02,
+        "sigma_train": 1.7282,
+        "rho": 0.0,
+        "n_per_arm": 92774,
+        "within_200_budget": false
+      },
+      {
+        "basis": "smallest_reported_0.02",
+        "delta_min": 0.02,
+        "sigma_train": 1.7282,
+        "rho": 0.5,
+        "n_per_arm": 46610,
+        "within_200_budget": false
+      }
+    ],
+    "n_cells": 30,
+    "n_within_budget": 18,
+    "headline": {
+      "resolvability_0.17": {
+        "s=0.2626,r=0": 36,
+        "s=0.4635,r=0": 99,
+        "s=1.7282,r=0": 1285
+      },
+      "cross_model_0.18": {
+        "s=0.2626,r=0": 32,
+        "s=0.4635,r=0": 88,
+        "s=1.7282,r=0": 1146
+      },
+      "scientific_0.25": {
+        "s=0.2626,r=0": 17,
+        "s=0.4635,r=0": 46,
+        "s=1.7282,r=0": 594
+      },
+      "single_run_sd_0.52": {
+        "s=0.2626,r=0": 4,
+        "s=0.4635,r=0": 11,
+        "s=1.7282,r=0": 138
+      },
+      "smallest_reported_0.02": {
+        "s=0.2626,r=0": 2579,
+        "s=0.4635,r=0": 7088,
+        "s=1.7282,r=0": 92774
+      }
+    },
+    "interpretation": "δ_min 越小等效性越贵：0.17→99、0.18→88、0.25→46、0.52→11，而 0.02→7,088 次/臂（σ=0.4635、ρ=0）。这与第十轮的功效分层（+0.02 需 9,000–17,394 次）同源。**等效性不是免费的**，它的可行性完全取决于 δ_min 的科学与统计双重合理性。"
+  },
+  "conservative_tost": {
+    "delta_min": 0.17,
+    "rho": 0.0,
+    "rows": [
+      {
+        "s_obs": 0.2,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.3651,
+        "n_tost_conservative": 64,
+        "n_superiority_conservative": 262,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 73,
+        "sigma_ci_upper": 0.239,
+        "n_tost_conservative": 31,
+        "n_superiority_conservative": 127,
+        "equivalence_within_200": true,
+        "superiority_within_200": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.2323,
+        "n_tost_conservative": 30,
+        "n_superiority_conservative": 122,
+        "equivalence_within_200": true,
+        "superiority_within_200": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 362,
+        "sigma_ci_upper": 0.2157,
+        "n_tost_conservative": 27,
+        "n_superiority_conservative": 108,
+        "equivalence_within_200": true,
+        "superiority_within_200": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.4794,
+        "n_tost_conservative": 105,
+        "n_superiority_conservative": 433,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 73,
+        "sigma_ci_upper": 0.3138,
+        "n_tost_conservative": 49,
+        "n_superiority_conservative": 200,
+        "equivalence_within_200": true,
+        "superiority_within_200": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.3051,
+        "n_tost_conservative": 46,
+        "n_superiority_conservative": 191,
+        "equivalence_within_200": true,
+        "superiority_within_200": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 362,
+        "sigma_ci_upper": 0.2833,
+        "n_tost_conservative": 41,
+        "n_superiority_conservative": 168,
+        "equivalence_within_200": true,
+        "superiority_within_200": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.5477,
+        "n_tost_conservative": 135,
+        "n_superiority_conservative": 557,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 73,
+        "sigma_ci_upper": 0.3585,
+        "n_tost_conservative": 62,
+        "n_superiority_conservative": 253,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.3485,
+        "n_tost_conservative": 59,
+        "n_superiority_conservative": 241,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 362,
+        "sigma_ci_upper": 0.3236,
+        "n_tost_conservative": 51,
+        "n_superiority_conservative": 211,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.8462,
+        "n_tost_conservative": 313,
+        "n_superiority_conservative": 1293,
+        "equivalence_within_200": false,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 73,
+        "sigma_ci_upper": 0.5538,
+        "n_tost_conservative": 138,
+        "n_superiority_conservative": 569,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.5384,
+        "n_tost_conservative": 131,
+        "n_superiority_conservative": 539,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 362,
+        "sigma_ci_upper": 0.5,
+        "n_tost_conservative": 114,
+        "n_superiority_conservative": 468,
+        "equivalence_within_200": true,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 10,
+        "sigma_ci_upper": 3.155,
+        "n_tost_conservative": 4266,
+        "n_superiority_conservative": 17635,
+        "equivalence_within_200": false,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 73,
+        "sigma_ci_upper": 2.065,
+        "n_tost_conservative": 1831,
+        "n_superiority_conservative": 7570,
+        "equivalence_within_200": false,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 100,
+        "sigma_ci_upper": 2.0076,
+        "n_tost_conservative": 1731,
+        "n_superiority_conservative": 7156,
+        "equivalence_within_200": false,
+        "superiority_within_200": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 362,
+        "sigma_ci_upper": 1.8642,
+        "n_tost_conservative": 1494,
+        "n_superiority_conservative": 6174,
+        "equivalence_within_200": false,
+        "superiority_within_200": false
+      }
+    ],
+    "v13_point_estimate_n": 99,
+    "headline": {
+      "s_0.2626_R6_73": 49,
+      "s_0.4635_R6_73": 138,
+      "s_1.7282_R6_73": 1831
+    },
+    "finding": "v13 的 99 次/臂是 σ **点估计**口径，重复了 v12 批评过的同一个错。代入 σ_CI_upper 后：s=0.2626、R6=73 → 49 次/臂；s=0.4635、R6=73 → **138 次/臂**；s=1.7282 → 1,831 次/臂。前两格仍 ≤200/臂 ⇒ **阴性路径比 superiority 稳健得多**；只有 σ 落到 CI 上界时才真正不可测。",
+    "comparison": "同一 (s=0.4635, R6=73) 格：保守 superiority 需 569 次/臂，保守 TOST 只需 138 次/臂 —— 差 4.1 倍。"
+  },
+  "decision_flow": {
+    "entry": "M1 之后、P2 真实栈之前",
+    "steps": [
+      {
+        "id": "R6",
+        "name": "实测 σ_train 与 ρ",
+        "requirements": [
+          "独立主训练臂数按情景给表（v13 精化：s=0.2626→73、s=0.30→966、s≥0.314016→无解）",
+          "同 seed 配对臂估计 ρ 与配对差 sd",
+          "声明队列是 blinded SSR 还是独立 R6 队列（v13 C3）"
+        ],
+        "output": [
+          "σ 点估计与 95% CI 上界",
+          "ρ 点估计与 CI（未取得用 ρ=0）"
+        ]
+      },
+      {
+        "id": "G0",
+        "name": "等预算 / 健康门 / 三流量纲契约",
+        "basis": "v11 的 C0–C3",
+        "blocking": true,
+        "checks": [
+          "6 臂等预算 800 新题 / 2 次换池",
+          "§28 健康门与停跑记录",
+          "U_corr/U_ct/U_full 三流序列"
+        ]
+      },
+      {
+        "id": "G1",
+        "name": "三流筛组嵌套与量纲契约",
+        "basis": "v11 C0–C3",
+        "blocking": true
+      },
+      {
+        "id": "G2",
+        "name": "|δ| vs 0.17 与 δ/σ_train 分级",
+        "basis": "v12 描述性门",
+        "blocking": false,
+        "note": "只报告，不产生 Go/No-Go"
+      },
+      {
+        "id": "G3_prime",
+        "name": "confirmatory superiority 预算门",
+        "criterion": "required_n(δ=0.0942, σ_CI_upper) ≤ 200/臂",
+        "basis": "v12 amendment",
+        "blocking": "只对 superiority 路径阻塞",
+        "on_go": "启动 C 档 superiority（固定序列 primary 独享 α=0.05）",
+        "on_no_go": "**不结题** → 转等效性路径（v13/v14）"
+      },
+      {
+        "id": "G_eq",
+        "name": "等效性预算门（v14 新增）",
+        "criterion": "n_TOST(δ_min, σ_CI_upper, ρ=0) ≤ 200/臂",
+        "on_go": "执行 TOST，交付确认性（阴性）或『不确定』",
+        "on_no_go": "结题为『不可测』，如实报告所需 n 与 σ 情景"
+      }
+    ],
+    "multiplicity_and_alpha": {
+      "primary": "A-RSI − Fixed-5，固定序列，α=0.05 双尾",
+      "secondaries": "4 个次级对比依次 Holm（v13 C1）",
+      "equivalence": "TOST 双单侧各 α=0.05 ⇔ 90% CI（v13 C4）",
+      "fwer_proof": "90% CI ⊂ 95% CI。若 TOST 拒绝（90% CI 完全落在 ±δ_min 内），则 95% CI 必含 0，superiority 不可能拒绝；反之亦然。两个拒绝域互斥 ⇒ 不会同时犯 I 类错误 ⇒ FWER 不叠加，**无需 Bonferroni 分割**。前提是两者用同一批数据、同一个 CI 族。",
+      "no_alpha_splitting": true
+    },
+    "closing_logic_gap": "v12 写『结题是默认结局』、v13 写『等效性可交付』，两份文件没有打通。v14 明确：G3' No-Go 只关闭 superiority 路径，等效性路径由独立的 G_eq 门判断；只有 G_eq 也 No-Go 才结题。"
+  },
+  "tier_matrix": {
+    "delta_min": 0.17,
+    "rho": 0.0,
+    "r6_reference_arms": 73,
+    "tiers": {
+      "A": 18,
+      "B": 51,
+      "B+": 99,
+      "C": 200
+    },
+    "rows": [
+      {
+        "tier": "A",
+        "arms": 18,
+        "sigma_train": 0.2626,
+        "sigma_ci_upper_R6_73": 0.3138,
+        "mde_80pct": 0.2697,
+        "power_point": 0.5482,
+        "power_upper": 0.4494,
+        "n_needed_for_80pct_upper": 49,
+        "verdict": "power 不足"
+      },
+      {
+        "tier": "A",
+        "arms": 18,
+        "sigma_train": 0.4635,
+        "sigma_ci_upper_R6_73": 0.5538,
+        "mde_80pct": 0.4472,
+        "power_point": 0.281,
+        "power_upper": 0.2281,
+        "n_needed_for_80pct_upper": 138,
+        "verdict": "不可测"
+      },
+      {
+        "tier": "A",
+        "arms": 18,
+        "sigma_train": 1.7282,
+        "sigma_ci_upper_R6_73": 2.065,
+        "mde_80pct": 1.6178,
+        "power_point": 0.0884,
+        "power_upper": 0.081,
+        "n_needed_for_80pct_upper": 1831,
+        "verdict": "不可测"
+      },
+      {
+        "tier": "B",
+        "arms": 51,
+        "sigma_train": 0.2626,
+        "sigma_ci_upper_R6_73": 0.3138,
+        "mde_80pct": 0.1602,
+        "power_point": 0.9078,
+        "power_upper": 0.8186,
+        "n_needed_for_80pct_upper": 49,
+        "verdict": "可交付"
+      },
+      {
+        "tier": "B",
+        "arms": 51,
+        "sigma_train": 0.4635,
+        "sigma_ci_upper_R6_73": 0.5538,
+        "mde_80pct": 0.2657,
+        "power_point": 0.5588,
+        "power_upper": 0.4482,
+        "n_needed_for_80pct_upper": 138,
+        "verdict": "power 不足"
+      },
+      {
+        "tier": "B",
+        "arms": 51,
+        "sigma_train": 1.7282,
+        "sigma_ci_upper_R6_73": 2.065,
+        "mde_80pct": 0.9611,
+        "power_point": 0.1252,
+        "power_upper": 0.1094,
+        "n_needed_for_80pct_upper": 1831,
+        "verdict": "不可测"
+      },
+      {
+        "tier": "B+",
+        "arms": 99,
+        "sigma_train": 0.2626,
+        "sigma_ci_upper_R6_73": 0.3138,
+        "mde_80pct": 0.115,
+        "power_point": 0.9937,
+        "power_upper": 0.9722,
+        "n_needed_for_80pct_upper": 49,
+        "verdict": "可交付"
+      },
+      {
+        "tier": "B+",
+        "arms": 99,
+        "sigma_train": 0.4635,
+        "sigma_ci_upper_R6_73": 0.5538,
+        "mde_80pct": 0.1907,
+        "power_point": 0.8032,
+        "power_upper": 0.6792,
+        "n_needed_for_80pct_upper": 138,
+        "verdict": "需增臂"
+      },
+      {
+        "tier": "B+",
+        "arms": 99,
+        "sigma_train": 1.7282,
+        "sigma_ci_upper_R6_73": 2.065,
+        "mde_80pct": 0.6898,
+        "power_point": 0.1699,
+        "power_upper": 0.1431,
+        "n_needed_for_80pct_upper": 1831,
+        "verdict": "不可测"
+      },
+      {
+        "tier": "C",
+        "arms": 200,
+        "sigma_train": 0.2626,
+        "sigma_ci_upper_R6_73": 0.3138,
+        "mde_80pct": 0.0809,
+        "power_point": 1.0,
+        "power_upper": 0.9997,
+        "n_needed_for_80pct_upper": 49,
+        "verdict": "可交付"
+      },
+      {
+        "tier": "C",
+        "arms": 200,
+        "sigma_train": 0.4635,
+        "sigma_ci_upper_R6_73": 0.5538,
+        "mde_80pct": 0.1341,
+        "power_point": 0.9716,
+        "power_upper": 0.9123,
+        "n_needed_for_80pct_upper": 138,
+        "verdict": "可交付"
+      },
+      {
+        "tier": "C",
+        "arms": 200,
+        "sigma_train": 1.7282,
+        "sigma_ci_upper_R6_73": 2.065,
+        "mde_80pct": 0.4853,
+        "power_point": 0.2535,
+        "power_upper": 0.2053,
+        "n_needed_for_80pct_upper": 1831,
+        "verdict": "不可测"
+      }
+    ],
+    "recommendation": {
+      "sigma_low": "s≤0.2626 且 R6≥73 臂 → **B 档 51 臂**（上界口径 82% power，MDE 0.1602 < 0.17）",
+      "sigma_point": "s≈0.4635 且 R6≥73 臂 → B 档仅 45% power，需 **B+ 99 臂（68%）或 C 档 200 臂（91%）**；保守 TOST 需 138 次/臂",
+      "sigma_high": "s≥1.7282 → 保守 TOST 需 1,831 次/臂，任何档位都不可测；结题为『不可测』并如实报告所需 n"
+    },
+    "decision_rule": "档位不再按『要不要赌 406 次』拍板，而是按 R6 实测的 σ 情景自适应选档；δ_min 基准必须在看数据前写死。"
+  },
+  "protocol": {
+    "schema": "A-RSI consolidated execution protocol v14 /合并视图，不替代",
+    "consolidates": [
+      "prereg_v10.json（冻结，hash dfe29ca653d5d60b）",
+      "A_RSI_G1判据修订.json（v11，C0–C3）",
+      "A_RSI_统计层修订.json（v12，G2 描述性门 / G3' 保守 n）",
+      "A_RSI_统计层修订_v13.json（v13，固定序列 / MDE / SSR / R6 精化）",
+      "A_RSI_阴性结论预注册.json（v13，TOST 等效性终点）"
+    ],
+    "prereg_hash_unchanged": "dfe29ca653d5d60b",
+    "all_prior_amendments_still_valid": true,
+    "design": {
+      "arms": 6,
+      "seeds_per_arm": "≥3 起步",
+      "equal_budget": "800 新题 / 2 次换池（一手：abs 页 800 fresh tasks）",
+      "primary": "A-RSI − Fixed-5",
+      "primary_endpoint": "S32 Macro11（§5 / §10，57.77→61.05）",
+      "delta_observed": 0.0942,
+      "delta_observed_ci": [
+        0.0752,
+        0.113
+      ],
+      "note": "δ 只作描述，不作功效输入（v13 C2）"
+    },
+    "endpoints": {
+      "superiority": {
+        "test": "固定序列 primary，α=0.05 双尾",
+        "power_basis": "预设 δ_min 或报告 MDE，**禁止观测 δ**",
+        "n_conservative": "required_n(0.0942, σ_CI_upper)",
+        "gate": "G3'"
+      },
+      "equivalence": {
+        "test": "TOST 双单侧各 α=0.05 ⇔ 90% CI",
+        "H0": "|δ| ≥ 0.17",
+        "H1": "|δ| < 0.17",
+        "delta_min_bases": {
+          "resolvability_0.17": {
+            "value": 0.17,
+            "basis": "可分辨性基准",
+            "source": "§26 同一 S_t 权重两次评测差（54.55 / 54.72）",
+            "independent_of_sigma_eval": false,
+            "note": "与 σ_eval 同源；只能称『测量分辨率基准下的等效性』，不得解释为科学上无意义"
+          },
+          "cross_model_0.18": {
+            "value": 0.18,
+            "basis": "科学意义基准（跨模型最小提升）",
+            "source": "论文一手 MiMo +0.18",
+            "independent_of_sigma_eval": true,
+            "note": "跨模型可迁移的最小有意义提升；与 0.17 数值接近但依据独立"
+          },
+          "scientific_0.25": {
+            "value": 0.25,
+            "basis": "科学意义基准（保守档）",
+            "source": "介于 MiMo +0.18 与 §26 单次 sd 0.52 之间的预设判断",
+            "independent_of_sigma_eval": true,
+            "note": "纯科学判断，必须在看数据前写死"
+          },
+          "single_run_sd_0.52": {
+            "value": 0.52,
+            "basis": "单次运行离散度基准",
+            "source": "§26 控制器变体 sd 0.52",
+            "independent_of_sigma_eval": true,
+            "note": "最宽松；等效性极易成立，但解释力最弱"
+          },
+          "smallest_reported_0.02": {
+            "value": 0.02,
+            "basis": "最小报告增益基准",
+            "source": "论文 +0.02（第十轮功效分层的最坏档）",
+            "independent_of_sigma_eval": true,
+            "note": "几乎不可负担；用于展示 δ_min 越小等效性越贵"
+          }
+        },
+        "n_conservative": "n_TOST(δ_min, σ_CI_upper, ρ=0)",
+        "gate": "G_eq（v14 新增）",
+        "decision_rules": [
+          "90% CI ⊂ (−δ_min, δ_min) → 确认性（阴性）",
+          "90% CI 跨边界 → 不确定",
+          "90% CI ⊂ (δ_min, ∞) → 转 superiority"
+        ]
+      },
+      "fwer": {
+        "primary": "A-RSI − Fixed-5，固定序列，α=0.05 双尾",
+        "secondaries": "4 个次级对比依次 Holm（v13 C1）",
+        "equivalence": "TOST 双单侧各 α=0.05 ⇔ 90% CI（v13 C4）",
+        "fwer_proof": "90% CI ⊂ 95% CI。若 TOST 拒绝（90% CI 完全落在 ±δ_min 内），则 95% CI 必含 0，superiority 不可能拒绝；反之亦然。两个拒绝域互斥 ⇒ 不会同时犯 I 类错误 ⇒ FWER 不叠加，**无需 Bonferroni 分割**。前提是两者用同一批数据、同一个 CI 族。",
+        "no_alpha_splitting": true
+      }
+    },
+    "gates": {
+      "R6": {
+        "name": "实测 σ_train 与 ρ",
+        "blocking": null,
+        "criterion": null
+      },
+      "G0": {
+        "name": "等预算 / 健康门 / 三流量纲契约",
+        "blocking": true,
+        "criterion": null
+      },
+      "G1": {
+        "name": "三流筛组嵌套与量纲契约",
+        "blocking": true,
+        "criterion": null
+      },
+      "G2": {
+        "name": "|δ| vs 0.17 与 δ/σ_train 分级",
+        "blocking": false,
+        "criterion": null
+      },
+      "G3_prime": {
+        "name": "confirmatory superiority 预算门",
+        "blocking": "只对 superiority 路径阻塞",
+        "criterion": "required_n(δ=0.0942, σ_CI_upper) ≤ 200/臂"
+      },
+      "G_eq": {
+        "name": "等效性预算门（v14 新增）",
+        "blocking": null,
+        "criterion": "n_TOST(δ_min, σ_CI_upper, ρ=0) ≤ 200/臂"
+      }
+    },
+    "decision_flow": [
+      {
+        "id": "R6",
+        "name": "实测 σ_train 与 ρ",
+        "requirements": [
+          "独立主训练臂数按情景给表（v13 精化：s=0.2626→73、s=0.30→966、s≥0.314016→无解）",
+          "同 seed 配对臂估计 ρ 与配对差 sd",
+          "声明队列是 blinded SSR 还是独立 R6 队列（v13 C3）"
+        ],
+        "output": [
+          "σ 点估计与 95% CI 上界",
+          "ρ 点估计与 CI（未取得用 ρ=0）"
+        ]
+      },
+      {
+        "id": "G0",
+        "name": "等预算 / 健康门 / 三流量纲契约",
+        "basis": "v11 的 C0–C3",
+        "blocking": true,
+        "checks": [
+          "6 臂等预算 800 新题 / 2 次换池",
+          "§28 健康门与停跑记录",
+          "U_corr/U_ct/U_full 三流序列"
+        ]
+      },
+      {
+        "id": "G1",
+        "name": "三流筛组嵌套与量纲契约",
+        "basis": "v11 C0–C3",
+        "blocking": true
+      },
+      {
+        "id": "G2",
+        "name": "|δ| vs 0.17 与 δ/σ_train 分级",
+        "basis": "v12 描述性门",
+        "blocking": false,
+        "note": "只报告，不产生 Go/No-Go"
+      },
+      {
+        "id": "G3_prime",
+        "name": "confirmatory superiority 预算门",
+        "criterion": "required_n(δ=0.0942, σ_CI_upper) ≤ 200/臂",
+        "basis": "v12 amendment",
+        "blocking": "只对 superiority 路径阻塞",
+        "on_go": "启动 C 档 superiority（固定序列 primary 独享 α=0.05）",
+        "on_no_go": "**不结题** → 转等效性路径（v13/v14）"
+      },
+      {
+        "id": "G_eq",
+        "name": "等效性预算门（v14 新增）",
+        "criterion": "n_TOST(δ_min, σ_CI_upper, ρ=0) ≤ 200/臂",
+        "on_go": "执行 TOST，交付确认性（阴性）或『不确定』",
+        "on_no_go": "结题为『不可测』，如实报告所需 n 与 σ 情景"
+      }
+    ],
+    "circularity_audit": {
+      "sigma_eval": 0.12020815280171308,
+      "sigma_eval_definition": "0.17 / sqrt(2)（experiments_v5.py:31，§26）",
+      "delta_min": 0.17,
+      "delta_min_definition": "§26 同一权重两次评测差（v13 TOST 边界）",
+      "identity_check": {
+        "sigma_eval_times_sqrt2": 0.17,
+        "equals_delta_min": true,
+        "two_se2_over_dmin2": 1.0,
+        "is_exactly_one": true
+      },
+      "consequences": {
+        "tost_n_floor": 6.182557,
+        "tost_n_floor_ceiled": 7,
+        "z_tost": 2.486475,
+        "statement": "σ_train→0 且 ρ→1 时 sd_diff² → 2σ_eval² ≡ δ_min²，故 n_TOST → z_TOST² = 6.1826 → 7 次/臂。这个地板与测量精度无关，是两个量同源造成的恒等式，不是经验发现。",
+        "conceptual_risk": "用测量噪声定义『最小有意义效应』，等于把『统计不可分辨』当成『科学上无意义』。等效性结论必须标注 δ_min 的基准，且不得跨基准挪用。"
+      },
+      "fix": {
+        "declare_basis": "每条等效性结论随附 δ_min 基准名与来源",
+        "pre_register_grid": "看数据前写死双基准敏感性表（见 delta_min_sensitivity）",
+        "no_post_hoc_choice": "不得按结果挑 δ_min；挑了则结论失效",
+        "separate_claims": "『测量分辨率基准下等效』与『科学上无意义』分开写"
+      }
+    },
+    "conservative_tost": {
+      "v13_point_n": 99,
+      "headline": {
+        "s_0.2626_R6_73": 49,
+        "s_0.4635_R6_73": 138,
+        "s_1.7282_R6_73": 1831
+      },
+      "finding": "v13 的 99 次/臂是 σ **点估计**口径，重复了 v12 批评过的同一个错。代入 σ_CI_upper 后：s=0.2626、R6=73 → 49 次/臂；s=0.4635、R6=73 → **138 次/臂**；s=1.7282 → 1,831 次/臂。前两格仍 ≤200/臂 ⇒ **阴性路径比 superiority 稳健得多**；只有 σ 落到 CI 上界时才真正不可测。"
+    },
+    "delta_min_sensitivity": {
+      "resolvability_0.17": {
+        "s=0.2626,r=0": 36,
+        "s=0.4635,r=0": 99,
+        "s=1.7282,r=0": 1285
+      },
+      "cross_model_0.18": {
+        "s=0.2626,r=0": 32,
+        "s=0.4635,r=0": 88,
+        "s=1.7282,r=0": 1146
+      },
+      "scientific_0.25": {
+        "s=0.2626,r=0": 17,
+        "s=0.4635,r=0": 46,
+        "s=1.7282,r=0": 594
+      },
+      "single_run_sd_0.52": {
+        "s=0.2626,r=0": 4,
+        "s=0.4635,r=0": 11,
+        "s=1.7282,r=0": 138
+      },
+      "smallest_reported_0.02": {
+        "s=0.2626,r=0": 2579,
+        "s=0.4635,r=0": 7088,
+        "s=1.7282,r=0": 92774
+      }
+    },
+    "tier_matrix": {
+      "sigma_low": "s≤0.2626 且 R6≥73 臂 → **B 档 51 臂**（上界口径 82% power，MDE 0.1602 < 0.17）",
+      "sigma_point": "s≈0.4635 且 R6≥73 臂 → B 档仅 45% power，需 **B+ 99 臂（68%）或 C 档 200 臂（91%）**；保守 TOST 需 138 次/臂",
+      "sigma_high": "s≥1.7282 → 保守 TOST 需 1,831 次/臂，任何档位都不可测；结题为『不可测』并如实报告所需 n"
+    },
+    "reporting_checklist": [
+      "B1",
+      "B2",
+      "B3",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9"
+    ],
+    "still_pending_decisions": [
+      "档位（v14 给出按 σ 情景自适应的决策矩阵，可拍板）",
+      "实际启动日（start_date = null）",
+      "交付形态"
+    ],
+    "scope": "只做合并、闭合决策流、补 σ 上界传播；不改主终点、不改六个 RQ、不重算 prereg hash、不改动 v1–v13 任何结果"
+  },
+  "reporting_lint": {
+    "n_checks": 17,
+    "checks": [
+      {
+        "id": "B1",
+        "gen": "v10",
+        "source": "Appendix B",
+        "field": "base_at_same_relaxed_limit",
+        "label": "同预算未训练基座分数"
+      },
+      {
+        "id": "B2",
+        "gen": "v10",
+        "source": "Appendix B",
+        "field": "truncation_rate_per_arm",
+        "label": "每臂截断率（含 St / No-Refresh）"
+      },
+      {
+        "id": "B3",
+        "gen": "v10",
+        "source": "Appendix B",
+        "field": "gain_by_output_limit",
+        "label": "≥2 个输出预算下的增益"
+      },
+      {
+        "id": "S1",
+        "gen": "v10",
+        "source": "§26 / §31",
+        "field": "runs_per_arm",
+        "label": "每臂训练次数"
+      },
+      {
+        "id": "S2",
+        "gen": "v10",
+        "source": "Table 4 / Table 7",
+        "field": "fresh_task_budget",
+        "label": "新题预算（刷新次数 × 池规模）"
+      },
+      {
+        "id": "S3",
+        "gen": "v10",
+        "source": "第九轮纪律",
+        "field": "scoring_context",
+        "label": "评分口径（Table 7 / 11 / 自建）"
+      },
+      {
+        "id": "S4",
+        "gen": "v10",
+        "source": "Appendix P / Table 7",
+        "field": "independent_judge",
+        "label": "独立判官 / sentinel"
+      },
+      {
+        "id": "S5",
+        "gen": "v10",
+        "source": "§28 / §31",
+        "field": "health_gate_log",
+        "label": "健康门与停跑记录"
+      },
+      {
+        "id": "V1",
+        "gen": "v13",
+        "source": "v13 C2",
+        "field": "mde_at_budget",
+        "label": "给定预算与实测 σ 的 MDE@80%"
+      },
+      {
+        "id": "V2",
+        "gen": "v13",
+        "source": "v8 E25",
+        "field": "delta_ci95",
+        "label": "δ 的 95% CI"
+      },
+      {
+        "id": "V3",
+        "gen": "v13",
+        "source": "v12 χ²",
+        "field": "sigma_ci95_upper",
+        "label": "σ 的 95% CI 上界"
+      },
+      {
+        "id": "V4",
+        "gen": "v13",
+        "source": "v13 C3",
+        "field": "sigma_cohort",
+        "label": "σ 来源队列（blinded SSR / 独立 R6）"
+      },
+      {
+        "id": "V5",
+        "gen": "v13",
+        "source": "v12 / v13",
+        "field": "rho_estimate",
+        "label": "ρ 点估计与 CI（未取得写 ρ=0）"
+      },
+      {
+        "id": "V6",
+        "gen": "v13",
+        "source": "v13 C4",
+        "field": "conclusion_grade",
+        "label": "三级分级（含确认性-阴性子类）"
+      },
+      {
+        "id": "V7",
+        "gen": "v14",
+        "source": "v14 D1",
+        "field": "delta_min_basis",
+        "label": "δ_min 基准名与来源（预注册写死）"
+      },
+      {
+        "id": "V8",
+        "gen": "v14",
+        "source": "v14 D2",
+        "field": "alpha_allocation",
+        "label": "双终点互斥拒绝域与 α 分配声明"
+      },
+      {
+        "id": "V9",
+        "gen": "v14",
+        "source": "v14 D5",
+        "field": "n_conservative_tost",
+        "label": "代入 σ 上界后的保守 TOST n"
+      }
+    ],
+    "demo_status": "compliant",
+    "demo_warnings": [
+      {
+        "id": "V7",
+        "kind": "circular_basis",
+        "note": "δ_min 与 σ_eval 同源；结论须写『测量分辨率基准下等效』"
+      }
+    ],
+    "broken_status": "noncompliant",
+    "broken_violations": [
+      "V1",
+      "V4",
+      "V7",
+      "V9"
+    ]
+  },
+  "abs_crosscheck": {
+    "source": "用户本轮提供的 arXiv abs 页全文（arXiv:2610.38568）",
+    "abstract_claim": "from 57.77 to 61.05 with 800 fresh tasks",
+    "start": 57.77,
+    "end": 61.05,
+    "raw_difference": 3.28,
+    "table16_format_corrected_gain": 3.27,
+    "config_lock_status": "已 resolved：论文 Table 16 写 +3.27（舍入前口径），61.05−57.77=3.28 是舍入后差值；两个口径相差 0.01",
+    "is_new_erratum": false,
+    "verdict": "不是新勘误，是对既有闭合的一手交叉确认；报告的 +3.27 仍按 Table 16 口径，不得改成 3.28",
+    "budget_anchor": "abs 页 800 fresh tasks 再次锚定 v8 E25 等预算设计的新题数",
+    "other_one_hand_anchors": [
+      "Subjects: Artificial Intelligence (cs.AI)",
+      "Submitted 28 Oct 2026；v1 10:03:42 UTC（13,832 KB）",
+      "20 位作者展开列表",
+      "arXiv-issued DOI via DataCite；view license 仍为导航元素"
+    ],
+    "still_unresolved": [
+      "DataCite 元数据记录（API 两入口抓取失败）",
+      "论文许可类型 / view license 目标 URL",
+      "endorsers 名单、A-RSI 会议 venue、项目仓库代码"
+    ]
+  }
+}

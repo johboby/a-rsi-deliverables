@@ -1,0 +1,66 @@
+A-RSI 最终成果（校订至 2026-12-12，第二十八轮）
+
+════════════════════════════════════════════
+唯一报告（同源双形态）：A_RSI_最终报告.md（文本索引）
+                      A_RSI_最终报告.html（图文并茂版，当前有效/ 内）
+产品 MVP：            A_RSI_AuditStudio_MVP.html（当前有效/ 内，单文件可离线运行）
+                      A_RSI_AuditStudio_MVP_预览.png（真实 Chromium 渲染截图）
+════════════════════════════════════════════
+
+当前有效/            协议 v28、最终报告 HTML、产品 MVP 与预览图、abs 页最终文本、
+                      abs 元数据快照、预算设计修订、P2 执行包
+图与证据卡/          共 39 张证据图
+一手材料/            论文 PDF、署名页与交叉引用截图、历史修订与预注册 JSON
+工程留痕/            a_rsi_prototype（v1–v28 全量工程、results、看板、产品源码）+ a_rsi_p2_run
+历史报告归档/        27 份轮次报告，内部留痕，不是当前有效口径
+
+【第二十八轮：abs 页最终文本逐句对齐】
+  用户提供 abs 页最终版全文（user_doc 1）→ 固化为对标源 A_RSI_abs页最终文本_v28.json
+  Abstract 8 句分类：5 承诺 / 2 背景 / 1 对比基线（self-consistency / majority voting）
+  T1 作者身份三层：作者指定的契约 + model-authored 静态程序库 + 模型预训练
+  T2 新增 A8「对比基线（非验收主张）」并声明 A1–A7 排除范围
+  T3 五类分类学：新增第三方查询入口（30 项）与站点公告；入口 ≠ 内容 ≠ 证据
+  T4 导出报告过真实渲染级守门（SVG 可见尺寸 / CSS 变量 / 溢出 / 零请求）
+  T5 断言卫生扩到清单条数类；T6 lint 守门器项数语义域；T7 区分当前态与历史引用
+  第五类守门器 abs_alignment_v28.py：首次 9/15 → 19/19 compliant
+  R3 漂移家族第七形态：一手文本 → 分类/清单
+
+【最终状态】
+  当前有效协议：v28（20 pre-flight / 24 lint / 5 判定分支 + 探索性兜底格
+               / 预算曲面 / 拍板矩阵 / estimand 契约 / 两段式 / L0–L2 注册表
+               / 充分性判据 / HTML 交付契约 / 冻结原点取代清单 / 产品化层
+               / 五类守门器 / abs 页对齐与分类学；零加门）
+  δ_design = δ_min/2 = 0.085，看数据前拍板；n* = n(δ_design, σ_CI_upper) 单点选档
+  预算曲面：δ=0 → 67/191/2,536；δ_design=0.085 → 194/550/7,323；δ=0.0942 → 243/692/9,209
+  δ_design=0.085 且 s≈0.4635 → 550 臂/策略 × 6 = 3,300 次训练（按 p90/p95 留余量）
+
+【验证】
+  invariant 15 字段 diffs=0；V22 数字契约 13 组 consistent；
+  V23 叙述 lint compliant（四类命中均 0）
+  五类守门器：文本级 lint / 内核级 171 / DOM 级 64 / 渲染级 26 / 对齐 19
+  独立 MC 9 格最大偏差 0.001235；t 口径偏差 0.006679；6 格完备且互斥
+  P2 dryrun V21/V22/V25/V26 全 True；1,689 项自检全过（原型 1,629 + P2 60）
+
+【冻结 hash，均未变】
+  prereg_v10      dfe29ca653d5d60b
+  prereg_p2       85fa3ded8fbbf9ac
+  配置冻结快照    ab3345ade0677d23
+
+【限定】
+  未重跑训练；P2 dryrun 全部 SYNTHETIC_PLACEHOLDER；不含真实训练或评测结果
+  产品输出仍属 L0 设计层，不得声称任何真实栈结论
+  冻结预注册不是当前有效执行口径：引用须标注取代关系；不得用 diffs=0 推断其叙述可执行
+  A8 是对比基线而非第 7 条系统契约；第三方入口不构成论文有代码的证据
+  探索性兜底格是非确认性分类；ρ 未实测用 0；等效性 ≠ 选时无用；G3 ≠ G_eq
+  E_timing 与 E_headline 分层报告；「结题/不可测」仅适用于 E_timing
+  secondary 为门控后条件性/探索性结论；配对种子覆盖须显式报告
+
+【下一步】拍板 δ_design 后接真实训练栈（Phase 0 ≥73 独立 R6 臂），
+        或按 L2 如实登记「E_timing 未获确认性结论」——均仅针对 E_timing，
+        不构成对论文 +3.27 的验收或否定。
+
+复跑：a_rsi_prototype/ 下 consistency_v17.py / narrative_lint_v18.py /
+      prereg_reconciliation_v25.py / product_mvp_v26.py /
+      build_mvp_v26.py / test_mvp_kernel.js / test_mvp_ui.js /
+      test_mvp_browser.js / abs_alignment_v28.py /
+      round28_abs_alignment.py / main_v28.py / test_v28.py

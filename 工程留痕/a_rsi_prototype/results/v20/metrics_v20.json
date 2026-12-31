@@ -1,0 +1,1509 @@
+{
+  "config": {
+    "generated_at": "2026-12-16 09:29:06 UTC+08:00",
+    "scope": "v19 处置稳健性核验；零训练算力；零加门",
+    "n_sim": 200000,
+    "seed": 20261213
+  },
+  "robustness": {
+    "schema": "A-RSI robustness & refinement audit v20",
+    "independence": {
+      "no_imports_of_tested_modules": true,
+      "n_sim": 200000,
+      "seed": 20261213,
+      "constants": {
+        "delta_min": 0.17,
+        "sigma_eval": 0.12020815280171308,
+        "z_alpha_one": 1.6448536269514722,
+        "z_95": 1.959963984540054,
+        "ci_upper_factor": 1.1948977486624393,
+        "sigma_upper": {
+          "0.2626": 0.31378,
+          "0.4635": 0.553835,
+          "1.7282": 2.065022
+        },
+        "n_critical": 206.191
+      },
+      "note": "t 口径用正态总体下 mean 与样本 sd 独立的解析事实向量化抽样；6 格分类独立重写，不调用 analyze_p2.classify"
+    },
+    "t_basis_coverage": {
+      "n_configs": 90,
+      "n_configs_with_residual": 88,
+      "worst": {
+        "s": 0.2626,
+        "n": 207,
+        "delta_true": -0.17,
+        "residual_rate": 0.902375,
+        "sum_masks_min": 1,
+        "sum_masks_max": 1,
+        "pair_overlap_rate": 0.0,
+        "mc_tost_rate": 0.047875,
+        "analytic_power": 0.05
+      },
+      "all_partitions_exactly_one": true,
+      "all_pair_overlap_zero": true,
+      "max_abs_tost_mc_minus_normal_analytic": 0.006679,
+      "grid": [
+        {
+          "s": 0.2626,
+          "n": 136,
+          "delta_true": 0.0,
+          "residual_rate": 0.011625,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.98835,
+          "analytic_power": 0.9885
+        },
+        {
+          "s": 0.2626,
+          "n": 136,
+          "delta_true": 0.085,
+          "residual_rate": 0.3307,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.668925,
+          "analytic_power": 0.670439
+        },
+        {
+          "s": 0.2626,
+          "n": 136,
+          "delta_true": 0.0942,
+          "residual_rate": 0.42055,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.578975,
+          "analytic_power": 0.585254
+        },
+        {
+          "s": 0.2626,
+          "n": 136,
+          "delta_true": 0.17,
+          "residual_rate": 0.900225,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.050475,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 136,
+          "delta_true": -0.17,
+          "residual_rate": 0.898525,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0509,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 191,
+          "delta_true": 0.0,
+          "residual_rate": 0.00135,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.99865,
+          "analytic_power": 0.999031
+        },
+        {
+          "s": 0.2626,
+          "n": 191,
+          "delta_true": 0.085,
+          "residual_rate": 0.2072,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.79275,
+          "analytic_power": 0.795939
+        },
+        {
+          "s": 0.2626,
+          "n": 191,
+          "delta_true": 0.0942,
+          "residual_rate": 0.28885,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.711075,
+          "analytic_power": 0.712137
+        },
+        {
+          "s": 0.2626,
+          "n": 191,
+          "delta_true": 0.17,
+          "residual_rate": 0.8997,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.050825,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 191,
+          "delta_true": -0.17,
+          "residual_rate": 0.90055,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.04805,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 200,
+          "delta_true": 0.0,
+          "residual_rate": 0.00045,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.99955,
+          "analytic_power": 0.999361
+        },
+        {
+          "s": 0.2626,
+          "n": 200,
+          "delta_true": 0.085,
+          "residual_rate": 0.19015,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.80985,
+          "analytic_power": 0.811861
+        },
+        {
+          "s": 0.2626,
+          "n": 200,
+          "delta_true": 0.0942,
+          "residual_rate": 0.274075,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.7258,
+          "analytic_power": 0.729393
+        },
+        {
+          "s": 0.2626,
+          "n": 200,
+          "delta_true": 0.17,
+          "residual_rate": 0.899925,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.049475,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 200,
+          "delta_true": -0.17,
+          "residual_rate": 0.898975,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.049825,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 207,
+          "delta_true": 0.0,
+          "residual_rate": 0.00065,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.99935,
+          "analytic_power": 0.999539
+        },
+        {
+          "s": 0.2626,
+          "n": 207,
+          "delta_true": 0.085,
+          "residual_rate": 0.177625,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.82235,
+          "analytic_power": 0.823468
+        },
+        {
+          "s": 0.2626,
+          "n": 207,
+          "delta_true": 0.0942,
+          "residual_rate": 0.261325,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.7386,
+          "analytic_power": 0.742192
+        },
+        {
+          "s": 0.2626,
+          "n": 207,
+          "delta_true": 0.17,
+          "residual_rate": 0.90005,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.050625,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 207,
+          "delta_true": -0.17,
+          "residual_rate": 0.902375,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.047875,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 550,
+          "delta_true": 0.0,
+          "residual_rate": 0.0,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 1.0,
+          "analytic_power": 1.0
+        },
+        {
+          "s": 0.2626,
+          "n": 550,
+          "delta_true": 0.085,
+          "residual_rate": 0.005175,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.994825,
+          "analytic_power": 0.994615
+        },
+        {
+          "s": 0.2626,
+          "n": 550,
+          "delta_true": 0.0942,
+          "residual_rate": 0.019675,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.980325,
+          "analytic_power": 0.98196
+        },
+        {
+          "s": 0.2626,
+          "n": 550,
+          "delta_true": 0.17,
+          "residual_rate": 0.896825,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.051775,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 550,
+          "delta_true": -0.17,
+          "residual_rate": 0.89975,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.049675,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 692,
+          "delta_true": 0.0,
+          "residual_rate": 0.0,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 1.0,
+          "analytic_power": 1.0
+        },
+        {
+          "s": 0.2626,
+          "n": 692,
+          "delta_true": 0.085,
+          "residual_rate": 0.001175,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.998825,
+          "analytic_power": 0.998895
+        },
+        {
+          "s": 0.2626,
+          "n": 692,
+          "delta_true": 0.0942,
+          "residual_rate": 0.005225,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.994775,
+          "analytic_power": 0.994633
+        },
+        {
+          "s": 0.2626,
+          "n": 692,
+          "delta_true": 0.17,
+          "residual_rate": 0.899325,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0505,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.2626,
+          "n": 692,
+          "delta_true": -0.17,
+          "residual_rate": 0.89925,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.051725,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.4635,
+          "n": 136,
+          "delta_true": 0.0,
+          "residual_rate": 0.04925,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.588525,
+          "analytic_power": 0.592744
+        },
+        {
+          "s": 0.4635,
+          "n": 136,
+          "delta_true": 0.085,
+          "residual_rate": 0.229025,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.31755,
+          "analytic_power": 0.322178
+        },
+        {
+          "s": 0.4635,
+          "n": 136,
+          "delta_true": 0.0942,
+          "residual_rate": 0.27575,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.275,
+          "analytic_power": 0.28001
+        },
+        {
+          "s": 0.4635,
+          "n": 136,
+          "delta_true": 0.17,
+          "residual_rate": 0.640975,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.05005,
+          "analytic_power": 0.049521
+        },
+        {
+          "s": 0.4635,
+          "n": 136,
+          "delta_true": -0.17,
+          "residual_rate": 0.641325,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.050225,
+          "analytic_power": 0.049521
+        },
+        {
+          "s": 0.4635,
+          "n": 191,
+          "delta_true": 0.0,
+          "residual_rate": 0.050725,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.79875,
+          "analytic_power": 0.801745
+        },
+        {
+          "s": 0.4635,
+          "n": 191,
+          "delta_true": 0.085,
+          "residual_rate": 0.3064,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.425875,
+          "analytic_power": 0.425948
+        },
+        {
+          "s": 0.4635,
+          "n": 191,
+          "delta_true": 0.0942,
+          "residual_rate": 0.36105,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.3704,
+          "analytic_power": 0.365956
+        },
+        {
+          "s": 0.4635,
+          "n": 191,
+          "delta_true": 0.17,
+          "residual_rate": 0.77795,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.050825,
+          "analytic_power": 0.049988
+        },
+        {
+          "s": 0.4635,
+          "n": 191,
+          "delta_true": -0.17,
+          "residual_rate": 0.78205,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.04795,
+          "analytic_power": 0.049988
+        },
+        {
+          "s": 0.4635,
+          "n": 200,
+          "delta_true": 0.0,
+          "residual_rate": 0.051725,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.81815,
+          "analytic_power": 0.824522
+        },
+        {
+          "s": 0.4635,
+          "n": 200,
+          "delta_true": 0.085,
+          "residual_rate": 0.321025,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.434525,
+          "analytic_power": 0.440192
+        },
+        {
+          "s": 0.4635,
+          "n": 200,
+          "delta_true": 0.0942,
+          "residual_rate": 0.37885,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.37665,
+          "analytic_power": 0.378009
+        },
+        {
+          "s": 0.4635,
+          "n": 200,
+          "delta_true": 0.17,
+          "residual_rate": 0.7987,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.04945,
+          "analytic_power": 0.049993
+        },
+        {
+          "s": 0.4635,
+          "n": 200,
+          "delta_true": -0.17,
+          "residual_rate": 0.7957,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.049825,
+          "analytic_power": 0.049993
+        },
+        {
+          "s": 0.4635,
+          "n": 207,
+          "delta_true": 0.0,
+          "residual_rate": 0.051225,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.83385,
+          "analytic_power": 0.840529
+        },
+        {
+          "s": 0.4635,
+          "n": 207,
+          "delta_true": 0.085,
+          "residual_rate": 0.329825,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.450875,
+          "analytic_power": 0.450957
+        },
+        {
+          "s": 0.4635,
+          "n": 207,
+          "delta_true": 0.0942,
+          "residual_rate": 0.3903,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.384175,
+          "analytic_power": 0.387172
+        },
+        {
+          "s": 0.4635,
+          "n": 207,
+          "delta_true": 0.17,
+          "residual_rate": 0.8095,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.050625,
+          "analytic_power": 0.049996
+        },
+        {
+          "s": 0.4635,
+          "n": 207,
+          "delta_true": -0.17,
+          "residual_rate": 0.809975,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.047875,
+          "analytic_power": 0.049996
+        },
+        {
+          "s": 0.4635,
+          "n": 550,
+          "delta_true": 0.0,
+          "residual_rate": 0.0009,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.9991,
+          "analytic_power": 0.99913
+        },
+        {
+          "s": 0.4635,
+          "n": 550,
+          "delta_true": 0.085,
+          "residual_rate": 0.2008,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.799175,
+          "analytic_power": 0.8002
+        },
+        {
+          "s": 0.4635,
+          "n": 550,
+          "delta_true": 0.0942,
+          "residual_rate": 0.283225,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.716725,
+          "analytic_power": 0.716723
+        },
+        {
+          "s": 0.4635,
+          "n": 550,
+          "delta_true": 0.17,
+          "residual_rate": 0.896825,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.051775,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.4635,
+          "n": 550,
+          "delta_true": -0.17,
+          "residual_rate": 0.89975,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.049675,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.4635,
+          "n": 692,
+          "delta_true": 0.0,
+          "residual_rate": 0.000125,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.999875,
+          "analytic_power": 0.999917
+        },
+        {
+          "s": 0.4635,
+          "n": 692,
+          "delta_true": 0.085,
+          "residual_rate": 0.129425,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.870575,
+          "analytic_power": 0.873894
+        },
+        {
+          "s": 0.4635,
+          "n": 692,
+          "delta_true": 0.0942,
+          "residual_rate": 0.19805,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.8019,
+          "analytic_power": 0.800395
+        },
+        {
+          "s": 0.4635,
+          "n": 692,
+          "delta_true": 0.17,
+          "residual_rate": 0.899325,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0505,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 0.4635,
+          "n": 692,
+          "delta_true": -0.17,
+          "residual_rate": 0.89925,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.051725,
+          "analytic_power": 0.05
+        },
+        {
+          "s": 1.7282,
+          "n": 136,
+          "delta_true": 0.0,
+          "residual_rate": 0.029375,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 136,
+          "delta_true": 0.085,
+          "residual_rate": 0.0358,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 136,
+          "delta_true": 0.0942,
+          "residual_rate": 0.03655,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 136,
+          "delta_true": 0.17,
+          "residual_rate": 0.050925,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 136,
+          "delta_true": -0.17,
+          "residual_rate": 0.053325,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 191,
+          "delta_true": 0.0,
+          "residual_rate": 0.035825,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 191,
+          "delta_true": 0.085,
+          "residual_rate": 0.04645,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 191,
+          "delta_true": 0.0942,
+          "residual_rate": 0.0487,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 191,
+          "delta_true": 0.17,
+          "residual_rate": 0.07525,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 191,
+          "delta_true": -0.17,
+          "residual_rate": 0.07465,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 200,
+          "delta_true": 0.0,
+          "residual_rate": 0.037975,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 200,
+          "delta_true": 0.085,
+          "residual_rate": 0.04955,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 200,
+          "delta_true": 0.0942,
+          "residual_rate": 0.0504,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 200,
+          "delta_true": 0.17,
+          "residual_rate": 0.079025,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 200,
+          "delta_true": -0.17,
+          "residual_rate": 0.07895,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 207,
+          "delta_true": 0.0,
+          "residual_rate": 0.037475,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 207,
+          "delta_true": 0.085,
+          "residual_rate": 0.0482,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 207,
+          "delta_true": 0.0942,
+          "residual_rate": 0.0537,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 207,
+          "delta_true": 0.17,
+          "residual_rate": 0.082175,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 207,
+          "delta_true": -0.17,
+          "residual_rate": 0.0821,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 550,
+          "delta_true": 0.0,
+          "residual_rate": 0.048575,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 550,
+          "delta_true": 0.085,
+          "residual_rate": 0.096875,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 550,
+          "delta_true": 0.0942,
+          "residual_rate": 0.1039,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 550,
+          "delta_true": 0.17,
+          "residual_rate": 0.225025,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 550,
+          "delta_true": -0.17,
+          "residual_rate": 0.2271,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 692,
+          "delta_true": 0.0,
+          "residual_rate": 0.046275,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0001,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 692,
+          "delta_true": 0.085,
+          "residual_rate": 0.113025,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 5e-05,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 692,
+          "delta_true": 0.0942,
+          "residual_rate": 0.123825,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 0.0001,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 692,
+          "delta_true": 0.17,
+          "residual_rate": 0.28365,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 2.5e-05,
+          "analytic_power": 0.0
+        },
+        {
+          "s": 1.7282,
+          "n": 692,
+          "delta_true": -0.17,
+          "residual_rate": 0.2854,
+          "sum_masks_min": 1,
+          "sum_masks_max": 1,
+          "pair_overlap_rate": 0.0,
+          "mc_tost_rate": 2.5e-05,
+          "analytic_power": 0.0
+        }
+      ],
+      "finding": "D1：把第十九轮的正态 z/理论 σ 口径换成真实管线的 t 分位数/样本 sd 口径后，探索性兜底格依然大量出现，缺口结论**不是口径假象**；TOST 拒绝率与正态闭式 power 的最大偏差见字段（t 分位数使小 n 略保守）。D2：6 格在全部 90 个配置下 sum_masks≡1 且任意两格重叠率恒为 0，**完备且互斥** —— v19 只补了完备性，本轮把互斥性也钉死。",
+      "implication": "v19 登记第 6 格是必要的，且在真实 t 口径下同样必要；但 V25 只按字符串匹配统计该格，属于脆弱实现（见 D5）。解析 power 截断为 0 后，t 口径 MC 与正态闭式 power 的最大偏差见字段，属可接受范围；未截断时会出现负值（见 D6）。"
+    },
+    "sigma_uncertainty": {
+      "n_sim": 60000,
+      "seed": 20261220,
+      "df_r6": 72,
+      "ci_upper_factor": 1.1948977486624393,
+      "rows": [
+        {
+          "s": 0.2626,
+          "sigma_upper_planned": 0.31378,
+          "sigma_true": 0.2626,
+          "upper_distribution": {
+            "median": 0.312345,
+            "p90": 0.346343,
+            "p95": 0.355934,
+            "mean": 0.312685
+          },
+          "n_star": {
+            "delta_0.0": {
+              "planned_at_fixed_upper": 67,
+              "median": 67,
+              "p90": 80,
+              "p95": 84,
+              "p99": 92,
+              "max": 112
+            },
+            "delta_0.085": {
+              "planned_at_fixed_upper": 194,
+              "median": 192,
+              "p90": 231,
+              "p95": 243,
+              "p99": 265,
+              "max": 323
+            },
+            "delta_0.0942": {
+              "planned_at_fixed_upper": 243,
+              "median": 242,
+              "p90": 290,
+              "p95": 305,
+              "p99": 333,
+              "max": 405
+            }
+          }
+        },
+        {
+          "s": 0.4635,
+          "sigma_upper_planned": 0.553835,
+          "sigma_true": 0.4635,
+          "upper_distribution": {
+            "median": 0.551285,
+            "p90": 0.61179,
+            "p95": 0.629086,
+            "mean": 0.551956
+          },
+          "n_star": {
+            "delta_0.0": {
+              "planned_at_fixed_upper": 191,
+              "median": 189,
+              "p90": 232,
+              "p95": 244,
+              "p99": 271,
+              "max": 322
+            },
+            "delta_0.085": {
+              "planned_at_fixed_upper": 550,
+              "median": 544,
+              "p90": 668,
+              "p95": 704,
+              "p99": 781,
+              "max": 928
+            },
+            "delta_0.0942": {
+              "planned_at_fixed_upper": 692,
+              "median": 684,
+              "p90": 839,
+              "p95": 885,
+              "p99": 982,
+              "max": 1166
+            }
+          }
+        },
+        {
+          "s": 1.7282,
+          "sigma_upper_planned": 2.065022,
+          "sigma_true": 1.7282,
+          "upper_distribution": {
+            "median": 2.054643,
+            "p90": 2.278503,
+            "p95": 2.344322,
+            "mean": 2.056732
+          },
+          "n_star": {
+            "delta_0.0": {
+              "planned_at_fixed_upper": 2536,
+              "median": 2510,
+              "p90": 3086,
+              "p95": 3244,
+              "p99": 3626,
+              "max": 4261
+            },
+            "delta_0.085": {
+              "planned_at_fixed_upper": 7323,
+              "median": 7248,
+              "p90": 8910,
+              "p95": 9367,
+              "p99": 10469,
+              "max": 12302
+            },
+            "delta_0.0942": {
+              "planned_at_fixed_upper": 9209,
+              "median": 9114,
+              "p90": 11204,
+              "p95": 11779,
+              "p99": 13165,
+              "max": 15470
+            }
+          }
+        }
+      ],
+      "finding": "D3：v18/v19 把 σ CI 上界当固定数定 n*，但 Phase 0 只用 73 条臂估 σ，上界本身随机。两阶段 MC 给出 n* 的中位数/90/95/99 分位；**若按固定上界定预算，实际所需 n* 有约 10% 概率超过该值**。",
+      "rule": "预算应按 n* 分布的 p90 或 p95 留余量，或 Phase 0 追加 R6 臂数以压缩 σ 上界的不确定性；不得把固定上界下的 n* 当成硬预算上限。σ 情景 s≥1.7282 下 n* 远大于任何可行预算，维持「不可测」判定。"
+    },
+    "decision_matrix": {
+      "budgets": [
+        191,
+        200,
+        400,
+        550,
+        692,
+        1000
+      ],
+      "deltas": [
+        0.0,
+        0.085,
+        0.0942
+      ],
+      "sigma_upper": {
+        "s=0.2626": 0.31378,
+        "s=0.4635": 0.553835,
+        "s=1.7282": 2.065022
+      },
+      "rows": [
+        {
+          "budget_per_arm": 191,
+          "cells": {
+            "s=0.2626": {
+              "delta_max": 0.0845,
+              "delta_0.0": {
+                "power": 0.999,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.7959,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.7121,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            },
+            "s=0.4635": {
+              "delta_max": 0.00512,
+              "delta_0.0": {
+                "power": 0.8017,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.4259,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.366,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            },
+            "s=1.7282": {
+              "delta_max": null,
+              "delta_0.0": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.085": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            }
+          }
+        },
+        {
+          "budget_per_arm": 200,
+          "cells": {
+            "s=0.2626": {
+              "delta_max": 0.08645,
+              "delta_0.0": {
+                "power": 0.9994,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.8119,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.7294,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            },
+            "s=0.4635": {
+              "delta_max": 0.01921,
+              "delta_0.0": {
+                "power": 0.8245,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.4402,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.378,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            },
+            "s=1.7282": {
+              "delta_max": null,
+              "delta_0.0": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.085": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            }
+          }
+        },
+        {
+          "budget_per_arm": 400,
+          "cells": {
+            "s=0.2626": {
+              "delta_max": 0.11092,
+              "delta_0.0": {
+                "power": 1.0,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.9734,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.9389,
+                "verdict": "可交付"
+              }
+            },
+            "s=0.4635": {
+              "delta_max": 0.07036,
+              "delta_0.0": {
+                "power": 0.9906,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.683,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.5974,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            },
+            "s=1.7282": {
+              "delta_max": null,
+              "delta_0.0": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.085": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            }
+          }
+        },
+        {
+          "budget_per_arm": 550,
+          "cells": {
+            "s=0.2626": {
+              "delta_max": 0.11962,
+              "delta_0.0": {
+                "power": 1.0,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.9946,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.982,
+                "verdict": "可交付"
+              }
+            },
+            "s=0.4635": {
+              "delta_max": 0.08502,
+              "delta_0.0": {
+                "power": 0.9991,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.8002,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.7167,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            },
+            "s=1.7282": {
+              "delta_max": null,
+              "delta_0.0": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.085": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            }
+          }
+        },
+        {
+          "budget_per_arm": 692,
+          "cells": {
+            "s=0.2626": {
+              "delta_max": 0.12508,
+              "delta_0.0": {
+                "power": 1.0,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.9989,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.9946,
+                "verdict": "可交付"
+              }
+            },
+            "s=0.4635": {
+              "delta_max": 0.09424,
+              "delta_0.0": {
+                "power": 0.9999,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.8739,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.8004,
+                "verdict": "可交付"
+              }
+            },
+            "s=1.7282": {
+              "delta_max": null,
+              "delta_0.0": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.085": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.0,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            }
+          }
+        },
+        {
+          "budget_per_arm": 1000,
+          "cells": {
+            "s=0.2626": {
+              "delta_max": 0.13264,
+              "delta_0.0": {
+                "power": 1.0,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 1.0,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.9997,
+                "verdict": "可交付"
+              }
+            },
+            "s=0.4635": {
+              "delta_max": 0.10698,
+              "delta_0.0": {
+                "power": 1.0,
+                "verdict": "可交付"
+              },
+              "delta_0.085": {
+                "power": 0.9563,
+                "verdict": "可交付"
+              },
+              "delta_0.0942": {
+                "power": 0.9108,
+                "verdict": "可交付"
+              }
+            },
+            "s=1.7282": {
+              "delta_max": null,
+              "delta_0.0": {
+                "power": 0.1529,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.085": {
+                "power": 0.1008,
+                "verdict": "power 不足（须加预算或如实标注）"
+              },
+              "delta_0.0942": {
+                "power": 0.0916,
+                "verdict": "power 不足（须加预算或如实标注）"
+              }
+            }
+          }
+        }
+      ],
+      "rule": "Phase 0 回填 σ_CI_upper 后：① 选最接近且不高于算力上限的 B；② 查 δ_max(B, σ)；③ 拍板 δ_design ≤ δ_max 则按三档报告 power，否则如实标注 power 不足。三档敏感性（0 / 0.085 / 0.0942）必须同时报，拍板后不得看数据切换；不得降 δ_min、不得改拒绝域。",
+      "closes": "D4 把 v19 给出的 δ_max 规则展开成可直接查的 B × σ × δ 矩阵，「最高优先级待拍板项」至此不再需要额外计算即可判定。"
+    },
+    "D5": {
+      "id": "D5",
+      "severity": "medium",
+      "title": "V25 覆盖缺口报告依赖字符串匹配，脆弱且会静默失效",
+      "detail": "v19 的 `V25_coverage_residual.rate` 用 `sum(v for k,v in stability[\"distribution\"].items() if \"探索性\" in k)` 统计探索性格：① 分支标签一旦改写（或本地化/简写）就静默归零；② V18 bootstrap 的 `distribution` 只包含实际出现过的分支名，未出现的 5 格不会显式记为 0，无法核对 6 格是否都被观察；③ 只报一格占比，掩盖其余 5 格的分布，与 v19「完备划分」的语义不匹配。",
+      "fix": "改为**显式 6 格枚举 + 字符串常量集中定义**：在 `analyze_p2.py` 顶部定义 `BRANCH_LABELS`（与协议 6 格逐字一致），`V25_coverage_residual` 输出 `cell_distribution`（6 格全覆盖、缺失补 0）、`cells_observed` 与 `rate`（仍取探索性格占比以兼容旧断言），并新增 `V26_six_cell_partition` 校验 6 格计数总和≈1。不改任何格子的触发条件、不改 5 条 decision_rules、不改冻结字段。",
+      "why_it_matters": "第十九轮 C2 的教训就是「同名字段两种语义让静态 lint 放行」；V25 若靠模糊字符串匹配，等于把刚补上的完备性又交回给命名约定。"
+    },
+    "D6": {
+      "id": "D6",
+      "severity": "high",
+      "title": "闭式 TOST power 在拒绝域为空时产生负值，且已传播到 v19 独立模块",
+      "detail": "power = Φ((Δ−δ)/se − z_α) − Φ((−Δ−δ)/se + z_α) 在 Δ ≤ z_α·se（即 Δ − z_α·se ≤ 0，TOST 两个单侧拒绝域不可能同时成立）时，上项可能小于下项，闭式给出**负 power**。`mc_independent_v19.py` 与 `mc_robustness_v20.py` 第一版都未截断；v19 未暴露是因为它只在 n ≥ n_for_power 处取 power，本轮 D4 拍板矩阵在 B=200、s=1.7282、δ_design=0.085 处直接报出 **−0.5512** 这样的伪数值，15 个矩阵格受影响。",
+      "fix": "两个独立模块的 `power_analytic` 统一加 `if Δ ≤ z_α·se: return 0.0` 与 `max(0, min(1, ...))` 截断。`n_for_power` 与 `delta_max_for_budget` 的二分判定方向不变（负值<0.8 与 0<0.8 同向），故**预算曲面 67/191/… 全部数值不变**；只有拍板矩阵里原本为负的展示格改为 0 / power 不足。",
+      "why_it_matters": "这是第十五轮「两个错误互相抵消」的又一变体：公式在合法参数域外失效，但因为被用到的点都在有效域内，1,172 项自检全过也没查出来；直到把它展开成可查矩阵才暴露。"
+    }
+  },
+  "invariant": {
+    "checked_fields": 15,
+    "diffs": [],
+    "status": "unchanged",
+    "p2_prereg_still_valid": true
+  }
+}

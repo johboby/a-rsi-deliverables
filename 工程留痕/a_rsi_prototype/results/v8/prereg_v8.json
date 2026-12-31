@@ -1,0 +1,110 @@
+{
+  "schema": "A-RSI preregistration v8 / frozen before any new training run",
+  "frozen_at": "2026-12-11 09:37:28 UTC+08:00",
+  "primary_endpoint": "S32 Macro11 差值（A-RSI − 固定时刻随机刷新对照）",
+  "primary_contrast": "Fixed-4 或 Randomized（首次换池点 ≠ 3）",
+  "secondary_endpoints": [
+    "S23 Macro11 差值（matched window 6）",
+    "新题预算（实际换池次数 × 池规模）",
+    "每窗口 U_w / U_ct / U_corr 三流序列",
+    "4096 / 8192 / 16384 三档预算的增益与截断率"
+  ],
+  "arms": [
+    "A-RSI",
+    "Fixed-2",
+    "Fixed-3",
+    "Fixed-4",
+    "Fixed-5",
+    "Randomized-first-refresh"
+  ],
+  "seeds_per_arm_min": 3,
+  "exploratory_seeds_per_arm": 8,
+  "confirmatory_seeds_optimistic": 406,
+  "confirmatory_seeds_any_timing_effect": "按最小非零差值计算需 >10^5 每臂，现实不可行；故正式检验只能针对预设的最大预期对比（Fixed-5）",
+  "power_note": "Q.3 锚定 σ=0.4635、95% CI [0.263, 1.728]；上表 n 是双尾 α=0.05 / power=0.80 的每臂次数，不是论文实测显著性",
+  "exclusion_rules": [
+    "训练健康门失败窗口（≥97/100 有限非零梯度）按同池同 seed 重试一次",
+    "第二次失败即停跑；该臂不进入主终点，预登记窗口 6 共同比较作为兜底",
+    "LOCF 只作敏感性区间，不替代主终点"
+  ],
+  "fallback_estimands": [
+    "S23 matched-window comparison（含 No-Refresh 尚未停止时）",
+    "last-observation-carried-forward sensitivity interval"
+  ],
+  "multiplicity": {
+    "method": "Holm-Bonferroni",
+    "alpha": 0.05,
+    "family": "E25 五个固定/随机时刻对照",
+    "one_sided_rationale": "检验 detector 是否优于固定时刻，而非双向等价"
+  },
+  "power": {
+    "basis": {
+      "q3_sigma": 0.4635,
+      "q3_sigma_ci95": [
+        0.2626,
+        1.7282
+      ],
+      "t_df3": 3.1824,
+      "sigma_eval": 0.120208
+    },
+    "effects": [
+      {
+        "comparison": "A-RSI − Fixed-2",
+        "delta": 0.0083,
+        "n_per_arm_q3": 52246
+      },
+      {
+        "comparison": "A-RSI − Fixed-3",
+        "delta": 0.0,
+        "n_per_arm_q3": 1000000000
+      },
+      {
+        "comparison": "A-RSI − Fixed-4",
+        "delta": 0.0534,
+        "n_per_arm_q3": 1263
+      },
+      {
+        "comparison": "A-RSI − Fixed-5",
+        "delta": 0.0942,
+        "n_per_arm_q3": 406
+      },
+      {
+        "comparison": "A-RSI − Randomized",
+        "delta": 0.0616,
+        "n_per_arm_q3": 949
+      }
+    ],
+    "caveat": "Q.3 四种子是 plateau check，不是主训练臂终点 σ_train；95% CI [0.263, 1.728] 很宽，需在真实栈上先收窄"
+  },
+  "three_factor_decomposition": {
+    "design": "2×2×2：池内容(reused/fresh) × 池大小(400/500) × 时机(fixed3/detector)",
+    "estimand": "各主效应与 content×size 交互，主终点 S23 与 S32",
+    "paper_basis": "One training run per policy. Replacement also shrinks the active pool from 500 to 400 tasks, so +2.05 is evidence for the combined policy, not for freshness alone."
+  },
+  "logging_contract": {
+    "dynamic_resampling": "correctness + termination 方差，排除 format，最多 6 轮",
+    "detector_reads": "重采样后组的 logged advantages（含三项）",
+    "streams": [
+      "U_corr",
+      "U_ct",
+      "U_full"
+    ],
+    "source": "Dynamic resampling checks variance in correctness plus termination reward and excludes the format term, with at most six resampling rounds. The final optimization reward and logged advantages include all three terms. The detector reads those logged advantages after resampling."
+  },
+  "reporting": {
+    "minimum": "Zero-data self-improvement results should report, at a minimum, the base model at the same relaxed limit, the truncation rate of every model, and the gain at two or more limits. A gain that falls sharply with the limit is partly a gain in finishing.",
+    "must_state": [
+      "评分口径（Table 7 vs Table 11）",
+      "每臂训练次数",
+      "新题预算",
+      "截断率",
+      "输出预算"
+    ]
+  },
+  "single_run_limitations": [
+    "Each policy arm was trained once（论文 Appendix U / 项目页）",
+    "Observed refreshes coincide with a three-window schedule",
+    "No 16k evaluation in the main comparison"
+  ],
+  "hash": "421ef3fbd61f066e"
+}

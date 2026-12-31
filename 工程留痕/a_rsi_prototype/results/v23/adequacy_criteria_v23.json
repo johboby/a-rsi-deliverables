@@ -1,0 +1,109 @@
+{
+  "matrix": [
+    {
+      "id": "A1",
+      "layer": "A 一手事实层",
+      "criterion": "论文 143 条一手事实有单一可信源与引用链",
+      "status": "PASS",
+      "evidence": "config_lock.py 143 条 + 13 组数字契约 consistent"
+    },
+    {
+      "id": "A2",
+      "layer": "A 一手事实层",
+      "criterion": "abs 页 7 条声明逐条对齐到协议/验收项",
+      "status": "PARTIAL",
+      "evidence": "C1–C6 已建验收项；A7 的 +3.27 出现 0 次（G2 撤回完整进入声明），进入的只有 800 新题预算口径与 S32 端点名"
+    },
+    {
+      "id": "A3",
+      "layer": "A 一手事实层",
+      "criterion": "公式由独立实现反查（不调用被测模块）",
+      "status": "PASS",
+      "evidence": "v19/v20/v21 三个独立 MC；v23 新增固定序列+Holm FWER"
+    },
+    {
+      "id": "B1",
+      "layer": "B 设计与协议层 L0",
+      "criterion": "判定体系完备且互斥",
+      "status": "PASS",
+      "evidence": "6 格 sum_masks≡1、任意两格重叠率=0（v20 t 口径）"
+    },
+    {
+      "id": "B2",
+      "layer": "B 设计与协议层 L0",
+      "criterion": "预算、样本量、σ 不确定性、拍板时序无回环",
+      "status": "PASS",
+      "evidence": "n(δ,σ) 曲面 / p90-p95 余量 / 两段式规则 / D4 步骤③作废"
+    },
+    {
+      "id": "B3",
+      "layer": "B 设计与协议层 L0",
+      "criterion": "结论等级与适用域绑定到「做了什么」",
+      "status": "PASS",
+      "evidence": "L0/L1/L2 注册表、conclusion_scope、E_timing/E_headline 分层"
+    },
+    {
+      "id": "B4",
+      "layer": "B 设计与协议层 L0",
+      "criterion": "多对比错误率在相关 p 值下有独立验证",
+      "status": "FAIL_BEFORE_V23",
+      "evidence": "第十七轮只验 Holm 算法一致性；v23 首次做 FWER 条件错误率 MC"
+    },
+    {
+      "id": "B5",
+      "layer": "B 设计与协议层 L0",
+      "criterion": "配对种子覆盖有显式记录",
+      "status": "FAIL_BEFORE_V23",
+      "evidence": "paired_diffs 静默取交集；v23 补 seed_coverage"
+    },
+    {
+      "id": "B6",
+      "layer": "B 设计与协议层 L0",
+      "criterion": "预注册冻结、统计契约逐字段零变更",
+      "status": "PASS",
+      "evidence": "15 字段 diffs=0；两个 hash 未变"
+    },
+    {
+      "id": "C1",
+      "layer": "C 确认性结论层 L1",
+      "criterion": "Phase 0 实测 σ/ρ/τ（≥73 独立 R6 臂）",
+      "status": "FAIL_REQUIRES_COMPUTE",
+      "evidence": "ρ=0 占位；σ 仅用 Q.3 情景"
+    },
+    {
+      "id": "C2",
+      "layer": "C 确认性结论层 L1",
+      "criterion": "δ_design / δ_min 基准 / 先验 DGP 看数据前拍板冻结",
+      "status": "FAIL_REQUIRES_DECISION",
+      "evidence": "still_pending_decisions 仍有 7 项"
+    },
+    {
+      "id": "C3",
+      "layer": "C 确认性结论层 L1",
+      "criterion": "真实训练栈执行（6 臂 × n* 次训练）",
+      "status": "FAIL_REQUIRES_COMPUTE",
+      "evidence": "runs/ 为空；run_manifest.json 未生成；trainer_command 占位"
+    },
+    {
+      "id": "C4",
+      "layer": "C 确认性结论层 L1",
+      "criterion": "E_timing 的确认性结论（G3 或 G_eq）",
+      "status": "NOT_AVAILABLE",
+      "evidence": "依赖 C1–C3；现只能按 L2 如实登记"
+    },
+    {
+      "id": "C5",
+      "layer": "C 确认性结论层 L1",
+      "criterion": "E_headline（+3.27）的验收",
+      "status": "OUT_OF_SCOPE",
+      "evidence": "P2 不设 St 基线臂；须另设协议，且非随机化"
+    }
+  ],
+  "n_criteria": 14,
+  "n_pass": 6,
+  "n_partial": 1,
+  "n_not_pass": 7,
+  "verdict": "**分层的回答**：设计/协议层（L0）**充分**且已用独立实现交叉复核；确认性结论层（L1）**不充分**，且缺的不是更多审查而是真实算力与拍板。A2 是唯一残留的 PARTIAL（A7 覆盖口径），已由 G2 撤回过度声明而非硬凑覆盖。v23 闭合 B4/B5 两个此前未验/未记录的缺口后，零算力可补的审查对象已穷尽：剩余 FAIL 全部标注 REQUIRES_COMPUTE / REQUIRES_DECISION / NOT_AVAILABLE / OUT_OF_SCOPE，继续加层只会把 L0 结论重复表述，不能提升结论等级。",
+  "answer": "不充分——若「充分」指拿到论文主张的确认性结论；充分——若指零算力可得的设计、协议、统计口径与一手事实核查。必须按 L0/L1/L2 分级回答，不能混成一句「已充分」。",
+  "usage": "任何「研究是否充分」的回答必须引用本矩阵并标注 L0/L1/L2 层级，不得用单句「已充分」概括"
+}

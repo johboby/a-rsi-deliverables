@@ -1,0 +1,47 @@
+{
+  "source": "[2610.38568] A-RSI: Adaptive Task Refresh for Zero-Data Multimodal Self-Improvement",
+  "url": "https://arxiv.org/abs/2610.38568",
+  "captured_in_round": 18,
+  "resolved": {
+    "arxiv_id": "arXiv:2610.38568",
+    "title": "A-RSI: Adaptive Task Refresh for Zero-Data Multimodal Self-Improvement",
+    "authors_20": "Yu Liu, Youxing Li, Yuedong Tan, Zhiwei Yang, Zihan Su, Hanqi Feng, Shaojie Zhang, Libin Liao, Zihao Wan, Chenxu Wu, Cong Cao, Fangfang Yuan, Yanbing Liu, Ziheng Chen, Pei Fu, Radu Timofte, Zongwei Wu, Nicu Sebe, Barnabas Poczos, Jian Luan",
+    "submitter": "Youxing Li Rick [view email]",
+    "submitted": "Wed, 28 Oct 2026 10:03:42 UTC",
+    "source_size": "13,832 KB",
+    "version": "v1（仅此一版；abs 页 Cite as 亦给 v1 写法）",
+    "subject": "Artificial Intelligence (cs.AI)",
+    "doi": "https://doi.org/10.48550/arXiv.2610.38568（arXiv-issued DOI via DataCite）",
+    "full_text_links": [
+      "View PDF",
+      "HTML (experimental)",
+      "TeX Source"
+    ],
+    "abstract_headline": "57.77 → 61.05 with 800 fresh tasks",
+    "abstract_delta_rounding": "abs 页舍入 Δ=3.28；Table 16 一手 +3.27（已 resolved，非新勘误）"
+  },
+  "dynamic_placeholder": {
+    "_definition": "抓取时客户端脚本尚未渲染的占位符。既不是字段为空，也不是未取得证据；不判空、不作否定性断言，也不能据此判定链接不存在。",
+    "items": [
+      "References & Citations 区块显示 Loading...",
+      "BibTeX formatted citation × loading...",
+      "Data provided by: 后为空（动态填充位）",
+      "Author / Venue / Institution / Topic 侧栏为 arXivLabs 折叠控件",
+      "Which authors of this paper are endorsers? 是查询入口，不是名单"
+    ]
+  },
+  "not_obtained": {
+    "_definition": "链接或控件存在，但目标内容 / 名单 / 记录未取得；只写「未取得证据」。",
+    "items": [
+      "view license 链接存在，许可类型目标页未取得",
+      "TeX Source 入口存在、内容被 robots 拒绝（第十轮已闭合）",
+      "Audio Summary 控件存在，音频内容未取得",
+      "endorsers 名单未取得",
+      "DataCite API 元数据记录（第十二轮两种入口抓取失败）",
+      "venue / v2 / 项目仓库代码（Code coming soon）",
+      "论文 License 字段",
+      "主训练臂 σ_train"
+    ]
+  },
+  "config_lock_boundary": "config_lock.py 143 条定义为 **PDF 正文 / Table / Appendix 的一手事实**；书目页的提交时间戳、文件大小、动态控件均不属此列，收在本快照而不塞进 config_lock，避免把『外部书目元数据』与『论文内事实』混为同一可信层级。"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "A-RSI P2 real-stack log contract / v1",
+  "note": "外部训练脚本必须按本 schema 落盘；缺字段或出现 forbidden_fields 的臂不得进入分析",
+  "per_arm_seed_files": {
+    "windows.json": {
+      "description": "每窗口训练日志；控制器只读这里，不得读任何评测分数",
+      "required_root_fields": ["arm_id", "seed", "pool_spec", "training_rollout_tokens", "windows"],
+      "per_window_required": ["w", "pool_id", "U_corr", "U_ct", "U_full", "a_w", "optimizer_steps_ok", "out_of", "reward_components"],
+      "per_window_optional": ["refresh_decision", "refresh_reason", "pool_id_after"],
+      "stream_definitions": {
+        "U_corr": "仅 correctness 奖励有非零组内优势的不同题数",
+        "U_ct": "correctness + termination 有非零组内优势的不同题数（Q.3 口径，排除 format）",
+        "U_full": "完整奖励（含 format）有非零组内优势的不同题数，仅作三流审计",
+        "a_w": "日志正确率（动态重采样口径，排除 format）"
+      },
+      "controller_stream": "U_ct",
+      "forbidden_fields": [
+        "val_score", "validation_score", "test_score", "benchmark_score",
+        "macro11", "accuracy_on_benchmark", "heldout_score"
+      ],
+      "forbidden_note": "C2：刷新决策日志中出现任何 val/test 分数即判契约违规；A2 一手声明为 without consulting validation or test scores"
+    },
+    "eval.json": {
+      "description": "评测结果，只在训练结束后读取，不参与任何刷新决策",
+      "required_fields": ["arm_id", "seed", "macro11", "per_benchmark", "eval_tokens", "n_benchmarks"],
+      "per_benchmark": "11 项名称 → 完整测试集准确率",
+      "eval_tokens": 8192
+    },
+    "contract_evidence.json": {
+      "description": "C1–C6 系统契约证据，缺任一项该臂作废",
+      "required": {
+        "C1": {"fields": ["solver_name", "solver_version", "n_recomputed", "n_consistent", "isolation_from_model_predictions"], "note": "参考答案由程序独立复算，与自洽/多数投票隔离"},
+        "C2": {"fields": ["log_field_audit_passed", "forbidden_fields_found"], "note": "刷新日志字段级审计；forbidden_fields_found 必须为空数组"},
+        "C3": {"fields": ["program_library_version", "task_generation_contract_hash", "renderer_version"], "note": "静态程序库与题目派生规则冻结"},
+        "C4": {"fields": ["reward_property_checks", "refresh_property_checks", "n_passed", "n_total"], "note": "奖励/刷新规则性质的自动验证结果"},
+        "C5": {"fields": ["n_sampled", "n_consistent", "independent_solver", "audit_scope"], "note": "生成参考答案的独立审计；audit_scope 不得写成『评测判官』"},
+        "C6": {"fields": ["external_training_examples", "human_answer_labels", "data_flow_proof"], "note": "前两项必须为 0 / false"}
+      }
+    }
+  },
+  "run_level_required": [
+    "run_manifest.json",
+    "preflight_result.json",
+    "prereg_p2.json",
+    "analysis_report.json"
+  ],
+  "health_gate": {
+    "source": "a_rsi_paper.pdf §28",
+    "rule": "每 100 optimizer steps 中 ≥97 正常；二次失败停跑",
+    "on_failure": "写 stop_reason 到 windows.json，并在 run_manifest.json 标记 stopped=true"
+  }
+}

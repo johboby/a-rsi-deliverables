@@ -1,0 +1,172 @@
+{
+  "kind": "预演 / 自检结果，不是真实栈结论",
+  "generated_from": "results/v8/metrics_v8.json + config_lock.PAPER",
+  "baseline_alignment": {
+    "v8_max_abs_delta": 0.0942,
+    "v8_holm_n_reject": 0,
+    "v8_e26_timing_effect": 0.0,
+    "v8_e27_full_dominant": "acc",
+    "v8_e27_ct_dominant": "U",
+    "v8_e27_ct_acc_only": 0,
+    "v8_prereg_hash": "421ef3fbd61f066e"
+  },
+  "gate_rehearsal": [
+    {
+      "gate": "G0",
+      "week": "W2",
+      "input": {
+        "repo_public": false
+      },
+      "go": false,
+      "blocking": false,
+      "decision": "No-Go 但不阻塞：按 A 档继续，实现相关结论标注「代码未公开，实现未核对」",
+      "note": "当前 Code coming soon；元数据项仍写「未取得证据」，不判空"
+    },
+    {
+      "gate": "G1",
+      "week": "W5",
+      "input": {
+        "ct_acc_only": 0,
+        "three_stream_monotone": true
+      },
+      "go": true,
+      "blocking": false,
+      "decision": "Go：三流口径可在当前日志上复现",
+      "note": "原型层预演；真实栈日志字段与 Q.3 描述是否一致仍待核对"
+    },
+    {
+      "gate": "G2",
+      "week": "W9",
+      "input": {
+        "max_abs_delta": 0.0942,
+        "threshold": 0.17
+      },
+      "go": false,
+      "blocking": false,
+      "decision": "No-Go：全部标探索性，P3 缩减为 R2 + R6，不追加确认性臂",
+      "note": "v8 原型最大 |δ| = 0.0942 < 0.17，预演为 No-Go"
+    },
+    {
+      "gate": "G3",
+      "scenarios": [
+        {
+          "scenario": "σ 收窄到 CI 下界",
+          "sigma": 0.2626,
+          "gate": "G3",
+          "week": "W14",
+          "input": {
+            "sigma_ci_upper": 0.2626,
+            "n_main": 148,
+            "sigma_limit": 0.5,
+            "n_limit": 200
+          },
+          "go": true,
+          "blocking": true,
+          "decision": "Go：启动 C 档确认性实验（只做预设最大对比）",
+          "note": "唯一阻塞门；σ 未收窄前不得宣称「检测器选时更优」"
+        },
+        {
+          "scenario": "σ = Q.3 点估计",
+          "sigma": 0.4635,
+          "gate": "G3",
+          "week": "W14",
+          "input": {
+            "sigma_ci_upper": 0.4635,
+            "n_main": 406,
+            "sigma_limit": 0.5,
+            "n_limit": 200
+          },
+          "go": false,
+          "blocking": true,
+          "decision": "No-Go：不启动 C 档，结题明写「选时优势在当前算力下不可测」",
+          "note": "唯一阻塞门；σ 未收窄前不得宣称「检测器选时更优」"
+        },
+        {
+          "scenario": "σ 落到 CI 上界",
+          "sigma": 1.7282,
+          "gate": "G3",
+          "week": "W14",
+          "input": {
+            "sigma_ci_upper": 1.7282,
+            "n_main": 5310,
+            "sigma_limit": 0.5,
+            "n_limit": 200
+          },
+          "go": false,
+          "blocking": true,
+          "decision": "No-Go：不启动 C 档，结题明写「选时优势在当前算力下不可测」",
+          "note": "唯一阻塞门；σ 未收窄前不得宣称「检测器选时更优」"
+        }
+      ],
+      "blocking": true,
+      "summary": "三种 σ 情景中仅「收窄到 CI 下界 0.2626」通过（n=148/臂）；点估计 0.4635 需 406/臂，按 G3 判据不通过"
+    }
+  ],
+  "power_recomputed": {
+    "sigma_eval": 0.120208,
+    "sigmas": [
+      0.2626,
+      0.4635,
+      1.7282
+    ],
+    "table": [
+      {
+        "delta": 0.0942,
+        "label": "R1 最乐观对比 Fixed-5",
+        "n_sigma_low": 148,
+        "n_sigma_point": 406,
+        "n_sigma_high": 5310
+      },
+      {
+        "delta": 0.17,
+        "label": "§26 同权重评测差",
+        "n_sigma_low": 46,
+        "n_sigma_point": 125,
+        "n_sigma_high": 1631
+      },
+      {
+        "delta": 0.5,
+        "label": "§26 单次 sd",
+        "n_sigma_low": 6,
+        "n_sigma_point": 15,
+        "n_sigma_high": 189
+      },
+      {
+        "delta": 3.27,
+        "label": "主增益",
+        "n_sigma_low": 1,
+        "n_sigma_point": 1,
+        "n_sigma_high": 5
+      }
+    ],
+    "matches_prereg": true
+  },
+  "arm_accounting": {
+    "B_exclusive": 51,
+    "B_with_R6_reuse": 48,
+    "note": "R6 若复用 R1 的 A-RSI 臂则为 48；否则 51"
+  },
+  "hash_reciprocal": {
+    "algorithm": "sha256(sorted JSON without hash)[:16]",
+    "prereg_hash": "dfe29ca653d5d60b",
+    "self_check": "test_v10.py 从落盘文件重算并比对"
+  },
+  "closure_status": {
+    "closed_this_round": [
+      "abs 页 20 位作者展开列表",
+      "HTML 实验版可访问（章节 1–32）",
+      "Vision-Zero 论文内参考文献条目（PDF p21，ICLR 2026）",
+      "TeX Source 入口存在 / robots 禁止抓取",
+      "13 条 arXiv 编号扫描复核"
+    ],
+    "still_open": [
+      "view license 目标 URL / 许可类型",
+      "endorsers 具体名单",
+      "DOI 注册状态两种抓取口径不一致",
+      "Comments / Journal-ref / A-RSI 会议 venue",
+      ".tex 的 \\institute 原文（TeX Source 内容不可取）",
+      "主训练臂终点 σ_train（R6 待测）",
+      "项目仓库代码（Code coming soon）"
+    ]
+  }
+}

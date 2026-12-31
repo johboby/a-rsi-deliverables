@@ -1,0 +1,1503 @@
+{
+  "config": {
+    "delta": 0.0942,
+    "eval_noise": 0.17,
+    "sigma_scenarios": [
+      0.2626,
+      0.4635,
+      1.7282
+    ],
+    "g3_sigma_limit": 0.5,
+    "g3_n_limit": 200,
+    "prereg_hash": "dfe29ca653d5d60b",
+    "generated_at": "2026-12-11 11:25:27 UTC+08:00"
+  },
+  "ci_upper": {
+    "n_r6": [
+      3,
+      4,
+      5,
+      8,
+      10,
+      20,
+      30,
+      50,
+      100,
+      200,
+      400,
+      800
+    ],
+    "factor": [
+      6.284735,
+      3.728547,
+      2.873556,
+      2.035272,
+      1.82561,
+      1.460572,
+      1.344315,
+      1.246133,
+      1.161675,
+      1.108925,
+      1.074559,
+      1.051565
+    ],
+    "upper_by_sigma": {
+      "0.2626": [
+        1.650371,
+        0.979117,
+        0.754596,
+        0.534462,
+        0.479405,
+        0.383546,
+        0.353017,
+        0.327235,
+        0.305056,
+        0.291204,
+        0.282179,
+        0.276141
+      ],
+      "0.4635": [
+        2.912975,
+        1.728182,
+        1.331893,
+        0.943349,
+        0.84617,
+        0.676975,
+        0.62309,
+        0.577583,
+        0.538436,
+        0.513987,
+        0.498058,
+        0.4874
+      ],
+      "1.7282": [
+        10.861279,
+        6.443675,
+        4.966079,
+        3.517357,
+        3.15502,
+        2.52416,
+        2.323245,
+        2.153568,
+        2.007607,
+        1.916444,
+        1.857053,
+        1.817314
+      ]
+    },
+    "min_arms_for_upper_lt_0_5": {
+      "0.2626": 10,
+      "0.4635": 362,
+      "1.7282": null
+    },
+    "sigma_upper_max_for_200": 0.314016
+  },
+  "g3_table": [
+    {
+      "label": "CI 下界 0.2626",
+      "s": 0.2626,
+      "n_r6": 3,
+      "sigma_ci_upper": 1.650371,
+      "n_point": 148,
+      "n_conservative": 4844,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "CI 下界 0.2626",
+      "s": 0.2626,
+      "n_r6": 10,
+      "sigma_ci_upper": 0.479405,
+      "n_point": 148,
+      "n_conservative": 433,
+      "go_original": true,
+      "go_amended": false
+    },
+    {
+      "label": "CI 下界 0.2626",
+      "s": 0.2626,
+      "n_r6": 30,
+      "sigma_ci_upper": 0.353017,
+      "n_point": 148,
+      "n_conservative": 247,
+      "go_original": true,
+      "go_amended": false
+    },
+    {
+      "label": "CI 下界 0.2626",
+      "s": 0.2626,
+      "n_r6": 100,
+      "sigma_ci_upper": 0.305056,
+      "n_point": 148,
+      "n_conservative": 191,
+      "go_original": true,
+      "go_amended": true
+    },
+    {
+      "label": "CI 下界 0.2626",
+      "s": 0.2626,
+      "n_r6": 400,
+      "sigma_ci_upper": 0.282179,
+      "n_point": 148,
+      "n_conservative": 167,
+      "go_original": true,
+      "go_amended": true
+    },
+    {
+      "label": "Q.3 点估计 0.4635",
+      "s": 0.4635,
+      "n_r6": 3,
+      "sigma_ci_upper": 2.912975,
+      "n_point": 406,
+      "n_conservative": 15037,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "Q.3 点估计 0.4635",
+      "s": 0.4635,
+      "n_r6": 10,
+      "sigma_ci_upper": 0.84617,
+      "n_point": 406,
+      "n_conservative": 1293,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "Q.3 点估计 0.4635",
+      "s": 0.4635,
+      "n_r6": 30,
+      "sigma_ci_upper": 0.62309,
+      "n_point": 406,
+      "n_conservative": 713,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "Q.3 点估计 0.4635",
+      "s": 0.4635,
+      "n_r6": 100,
+      "sigma_ci_upper": 0.538436,
+      "n_point": 406,
+      "n_conservative": 539,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "Q.3 点估计 0.4635",
+      "s": 0.4635,
+      "n_r6": 400,
+      "sigma_ci_upper": 0.498058,
+      "n_point": 406,
+      "n_conservative": 465,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "CI 上界 1.7282",
+      "s": 1.7282,
+      "n_r6": 3,
+      "sigma_ci_upper": 10.861279,
+      "n_point": 5310,
+      "n_conservative": 208714,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "CI 上界 1.7282",
+      "s": 1.7282,
+      "n_r6": 10,
+      "sigma_ci_upper": 3.15502,
+      "n_point": 5310,
+      "n_conservative": 17635,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "CI 上界 1.7282",
+      "s": 1.7282,
+      "n_r6": 30,
+      "sigma_ci_upper": 2.323245,
+      "n_point": 5310,
+      "n_conservative": 9574,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "CI 上界 1.7282",
+      "s": 1.7282,
+      "n_r6": 100,
+      "sigma_ci_upper": 2.007607,
+      "n_point": 5310,
+      "n_conservative": 7156,
+      "go_original": false,
+      "go_amended": false
+    },
+    {
+      "label": "CI 上界 1.7282",
+      "s": 1.7282,
+      "n_r6": 400,
+      "sigma_ci_upper": 1.857053,
+      "n_point": 5310,
+      "n_conservative": 6127,
+      "go_original": false,
+      "go_amended": false
+    }
+  ],
+  "feasibility_grid": {
+    "sigmas": [
+      0.2,
+      0.2626,
+      0.3,
+      0.35,
+      0.4635,
+      0.6,
+      0.8,
+      1.0,
+      1.7282
+    ],
+    "n_r6_grid": [
+      3,
+      5,
+      8,
+      10,
+      20,
+      30,
+      50,
+      100,
+      200,
+      400,
+      800
+    ],
+    "cells": [
+      {
+        "s_obs": 0.2,
+        "n_r6": 3,
+        "sigma_ci_upper": 1.256947,
+        "n_conservative": 2821,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 5,
+        "sigma_ci_upper": 0.574711,
+        "n_conservative": 610,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 8,
+        "sigma_ci_upper": 0.407054,
+        "n_conservative": 319,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.365122,
+        "n_conservative": 262,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 20,
+        "sigma_ci_upper": 0.292114,
+        "n_conservative": 177,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 30,
+        "sigma_ci_upper": 0.268863,
+        "n_conservative": 154,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.249227,
+        "n_conservative": 136,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.232335,
+        "n_conservative": 122,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.221785,
+        "n_conservative": 113,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.214912,
+        "n_conservative": 108,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.210313,
+        "n_conservative": 104,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 3,
+        "sigma_ci_upper": 1.650371,
+        "n_conservative": 4844,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 5,
+        "sigma_ci_upper": 0.754596,
+        "n_conservative": 1033,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 8,
+        "sigma_ci_upper": 0.534462,
+        "n_conservative": 531,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.479405,
+        "n_conservative": 433,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 20,
+        "sigma_ci_upper": 0.383546,
+        "n_conservative": 286,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 30,
+        "sigma_ci_upper": 0.353017,
+        "n_conservative": 247,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.327235,
+        "n_conservative": 215,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.305056,
+        "n_conservative": 191,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.291204,
+        "n_conservative": 176,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.282179,
+        "n_conservative": 167,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.276141,
+        "n_conservative": 161,
+        "go_amended": true,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 3,
+        "sigma_ci_upper": 1.88542,
+        "n_conservative": 6315,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 5,
+        "sigma_ci_upper": 0.862067,
+        "n_conservative": 1341,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 8,
+        "sigma_ci_upper": 0.610582,
+        "n_conservative": 686,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.547683,
+        "n_conservative": 557,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 20,
+        "sigma_ci_upper": 0.438171,
+        "n_conservative": 366,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 30,
+        "sigma_ci_upper": 0.403295,
+        "n_conservative": 314,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.37384,
+        "n_conservative": 273,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.348503,
+        "n_conservative": 241,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.332677,
+        "n_conservative": 222,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.322368,
+        "n_conservative": 210,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.3,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.315469,
+        "n_conservative": 202,
+        "go_amended": false,
+        "go_original": true
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 3,
+        "sigma_ci_upper": 2.199657,
+        "n_conservative": 8586,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 5,
+        "sigma_ci_upper": 1.005744,
+        "n_conservative": 1815,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 8,
+        "sigma_ci_upper": 0.712345,
+        "n_conservative": 924,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.638964,
+        "n_conservative": 748,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 20,
+        "sigma_ci_upper": 0.5112,
+        "n_conservative": 488,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 30,
+        "sigma_ci_upper": 0.47051,
+        "n_conservative": 418,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.436147,
+        "n_conservative": 363,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.406586,
+        "n_conservative": 319,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.388124,
+        "n_conservative": 293,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.376096,
+        "n_conservative": 276,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.35,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.368048,
+        "n_conservative": 266,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 3,
+        "sigma_ci_upper": 2.912975,
+        "n_conservative": 15037,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 5,
+        "sigma_ci_upper": 1.331893,
+        "n_conservative": 3164,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 8,
+        "sigma_ci_upper": 0.943349,
+        "n_conservative": 1600,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.84617,
+        "n_conservative": 1293,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 20,
+        "sigma_ci_upper": 0.676975,
+        "n_conservative": 837,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 30,
+        "sigma_ci_upper": 0.62309,
+        "n_conservative": 713,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.577583,
+        "n_conservative": 616,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.538436,
+        "n_conservative": 539,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.513987,
+        "n_conservative": 493,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.498058,
+        "n_conservative": 465,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.4874,
+        "n_conservative": 446,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 3,
+        "sigma_ci_upper": 3.770841,
+        "n_conservative": 25180,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 5,
+        "sigma_ci_upper": 1.724133,
+        "n_conservative": 5285,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 8,
+        "sigma_ci_upper": 1.221163,
+        "n_conservative": 2664,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 10,
+        "sigma_ci_upper": 1.095366,
+        "n_conservative": 2149,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 20,
+        "sigma_ci_upper": 0.876343,
+        "n_conservative": 1385,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 30,
+        "sigma_ci_upper": 0.806589,
+        "n_conservative": 1177,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.74768,
+        "n_conservative": 1015,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.697005,
+        "n_conservative": 885,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.665355,
+        "n_conservative": 809,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.644735,
+        "n_conservative": 761,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.6,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.630939,
+        "n_conservative": 730,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 3,
+        "sigma_ci_upper": 5.027788,
+        "n_conservative": 44745,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 5,
+        "sigma_ci_upper": 2.298845,
+        "n_conservative": 9375,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 8,
+        "sigma_ci_upper": 1.628218,
+        "n_conservative": 4716,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 10,
+        "sigma_ci_upper": 1.460488,
+        "n_conservative": 3799,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 20,
+        "sigma_ci_upper": 1.168457,
+        "n_conservative": 2441,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 30,
+        "sigma_ci_upper": 1.075452,
+        "n_conservative": 2072,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 50,
+        "sigma_ci_upper": 0.996907,
+        "n_conservative": 1784,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.92934,
+        "n_conservative": 1554,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 200,
+        "sigma_ci_upper": 0.88714,
+        "n_conservative": 1418,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 400,
+        "sigma_ci_upper": 0.859647,
+        "n_conservative": 1333,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 0.8,
+        "n_r6": 800,
+        "sigma_ci_upper": 0.841252,
+        "n_conservative": 1278,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 3,
+        "sigma_ci_upper": 6.284735,
+        "n_conservative": 69899,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 5,
+        "sigma_ci_upper": 2.873556,
+        "n_conservative": 14634,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 8,
+        "sigma_ci_upper": 2.035272,
+        "n_conservative": 7354,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 10,
+        "sigma_ci_upper": 1.82561,
+        "n_conservative": 5922,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 20,
+        "sigma_ci_upper": 1.460572,
+        "n_conservative": 3800,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 30,
+        "sigma_ci_upper": 1.344315,
+        "n_conservative": 3223,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 50,
+        "sigma_ci_upper": 1.246133,
+        "n_conservative": 2773,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 100,
+        "sigma_ci_upper": 1.161675,
+        "n_conservative": 2413,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 200,
+        "sigma_ci_upper": 1.108925,
+        "n_conservative": 2201,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 400,
+        "sigma_ci_upper": 1.074559,
+        "n_conservative": 2069,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.0,
+        "n_r6": 800,
+        "sigma_ci_upper": 1.051565,
+        "n_conservative": 1982,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 3,
+        "sigma_ci_upper": 10.861279,
+        "n_conservative": 208714,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 5,
+        "sigma_ci_upper": 4.966079,
+        "n_conservative": 43654,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 8,
+        "sigma_ci_upper": 3.517357,
+        "n_conservative": 21912,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 10,
+        "sigma_ci_upper": 3.15502,
+        "n_conservative": 17635,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 20,
+        "sigma_ci_upper": 2.52416,
+        "n_conservative": 11297,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 30,
+        "sigma_ci_upper": 2.323245,
+        "n_conservative": 9574,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 50,
+        "sigma_ci_upper": 2.153568,
+        "n_conservative": 8231,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 100,
+        "sigma_ci_upper": 2.007607,
+        "n_conservative": 7156,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 200,
+        "sigma_ci_upper": 1.916444,
+        "n_conservative": 6523,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 400,
+        "sigma_ci_upper": 1.857053,
+        "n_conservative": 6127,
+        "go_amended": false,
+        "go_original": false
+      },
+      {
+        "s_obs": 1.7282,
+        "n_r6": 800,
+        "sigma_ci_upper": 1.817314,
+        "n_conservative": 5869,
+        "go_amended": false,
+        "go_original": false
+      }
+    ],
+    "delta": 0.0942,
+    "n_budget": 200,
+    "n_go_amended": 11,
+    "n_go_original": 24,
+    "n_cells": 99
+  },
+  "rho_sensitivity": {
+    "delta": 0.0942,
+    "sigma_train": 0.4635,
+    "sigma_eval": 0.120208,
+    "rows": [
+      {
+        "rho": 0.0,
+        "n_conservative": 406,
+        "n_optimistic": 406,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.2,
+        "n_conservative": 330,
+        "n_optimistic": 325,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.3,
+        "n_conservative": 292,
+        "n_optimistic": 284,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.5,
+        "n_conservative": 216,
+        "n_optimistic": 203,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.7,
+        "n_conservative": 140,
+        "n_optimistic": 122,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.9,
+        "n_conservative": 64,
+        "n_optimistic": 41,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.95,
+        "n_conservative": 45,
+        "n_optimistic": 21,
+        "n_independent": 406
+      },
+      {
+        "rho": 0.99,
+        "n_conservative": 30,
+        "n_optimistic": 5,
+        "n_independent": 406
+      }
+    ],
+    "note": "独立公式每臂 406；配对在 ρ=0 且只缩放 train 噪声时仍接近 406（因 σ_eval 不相关），ρ→1 时收敛到 2z²σ_eval²/δ² 的地板，不会降到 0"
+  },
+  "p2_dryrun": {
+    "kind": "P2 原型层预演 / 复用 v8 E25 的 8 配对种子，未重跑训练",
+    "design_check": {
+      "n_arms": 6,
+      "equal_new_task_budget": true,
+      "new_tasks_per_arm": 800,
+      "refreshes_per_arm": 2,
+      "first_refresh_by_arm": {
+        "A-RSI": 3,
+        "Fixed-2": 2,
+        "Fixed-3": 3,
+        "Fixed-4": 4,
+        "Fixed-5": 5,
+        "Randomized": 4
+      },
+      "arms_with_first_refresh_outside_window3": [
+        "Fixed-2",
+        "Fixed-4",
+        "Fixed-5",
+        "Randomized"
+      ],
+      "structurally_separable": [
+        "A-RSI − Fixed-2",
+        "A-RSI − Fixed-4",
+        "A-RSI − Fixed-5",
+        "A-RSI − Randomized"
+      ],
+      "primary_comparison": "A-RSI − Fixed-5",
+      "holm_n_reject": 0
+    },
+    "health_gate": {
+      "n_halted_arms": 0,
+      "window6_fallback_triggered": false,
+      "locf_sensitivity_triggered": false,
+      "status": "全部 8 配对种子完成，健康门与兜底口径均未触发；这是原型结果，不能推断真实栈的停跑率"
+    },
+    "noise_ruler": {
+      "same_weight_eval_noise": 0.17,
+      "single_run_sd": 0.52,
+      "max_abs_delta": 0.0942,
+      "all_deltas_below_eval_noise": true,
+      "all_deltas_below_single_sd": true,
+      "note": "第四轮定级：机制级差值多数落在 §26 观测噪声带内，极窄 paired CI 只反映技能初值差异，不是训练稳定性证据"
+    },
+    "graded_comparisons": [
+      {
+        "comparison": "A-RSI − Fixed-2",
+        "mean_diff": 0.0083,
+        "ci95": [
+          -0.0004,
+          0.0171
+        ],
+        "p_raw": 0.990221,
+        "p_holm": 1.0,
+        "holm_reject": false,
+        "n_needed_q3": 52246,
+        "noise_level": "below_same_weight_eval_noise",
+        "below_same_weight_eval_noise": true,
+        "below_single_run_sd": true,
+        "grade": "不可测",
+        "grade_reason": "每臂需 52,246 次 > 10³",
+        "per_seed": [
+          0.012,
+          0.0026,
+          0.0222,
+          -0.0159,
+          0.0064,
+          0.0022,
+          0.0144,
+          0.0228
+        ]
+      },
+      {
+        "comparison": "A-RSI − Fixed-3",
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_raw": 1.0,
+        "p_holm": 1.0,
+        "holm_reject": false,
+        "n_needed_q3": 1000000000,
+        "noise_level": "below_same_weight_eval_noise",
+        "below_same_weight_eval_noise": true,
+        "below_single_run_sd": true,
+        "grade": "不可测",
+        "grade_reason": "每臂需 1,000,000,000 次 > 10³",
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "comparison": "A-RSI − Fixed-4",
+        "mean_diff": 0.0534,
+        "ci95": [
+          0.0486,
+          0.0581
+        ],
+        "p_raw": 0.937146,
+        "p_holm": 1.0,
+        "holm_reject": false,
+        "n_needed_q3": 1263,
+        "noise_level": "below_same_weight_eval_noise",
+        "below_same_weight_eval_noise": true,
+        "below_single_run_sd": true,
+        "grade": "不可测",
+        "grade_reason": "每臂需 1,263 次 > 10³",
+        "per_seed": [
+          0.0549,
+          0.0525,
+          0.0457,
+          0.066,
+          0.0531,
+          0.0491,
+          0.0596,
+          0.046
+        ]
+      },
+      {
+        "comparison": "A-RSI − Fixed-5",
+        "mean_diff": 0.0942,
+        "ci95": [
+          0.0835,
+          0.105
+        ],
+        "p_raw": 0.889365,
+        "p_holm": 1.0,
+        "holm_reject": false,
+        "n_needed_q3": 406,
+        "noise_level": "below_same_weight_eval_noise",
+        "below_same_weight_eval_noise": true,
+        "below_single_run_sd": true,
+        "grade": "探索性",
+        "grade_reason": "|δ|=0.0942 < 0.17 且 Holm 后不拒绝；最乐观仍需 406 次/臂",
+        "per_seed": [
+          0.0925,
+          0.0935,
+          0.0985,
+          0.118,
+          0.0825,
+          0.1125,
+          0.0853,
+          0.0709
+        ]
+      },
+      {
+        "comparison": "A-RSI − Randomized",
+        "mean_diff": 0.0616,
+        "ci95": [
+          0.0428,
+          0.0804
+        ],
+        "p_raw": 0.927519,
+        "p_holm": 1.0,
+        "holm_reject": false,
+        "n_needed_q3": 949,
+        "noise_level": "below_same_weight_eval_noise",
+        "below_same_weight_eval_noise": true,
+        "below_single_run_sd": true,
+        "grade": "探索性",
+        "grade_reason": "|δ|=0.0616 < 0.17 且 Holm 后不拒绝；最乐观仍需 949 次/臂",
+        "per_seed": [
+          0.0549,
+          0.0525,
+          0.0457,
+          0.066,
+          0.0531,
+          0.1125,
+          0.0853,
+          0.0228
+        ]
+      }
+    ],
+    "grade_tally": {
+      "确认性": 0,
+      "探索性": 2,
+      "不可测": 3
+    },
+    "rho_trap": {
+      "rows": [
+        {
+          "comparison": "A-RSI − Fixed-2",
+          "n_pairs": 8,
+          "mean_diff": 0.0083,
+          "sd_diff": 0.012611,
+          "implied_rho": 0.99963,
+          "naive_paired_n": 1
+        },
+        {
+          "comparison": "A-RSI − Fixed-3",
+          "n_pairs": 8,
+          "mean_diff": 0.0,
+          "sd_diff": 0.0,
+          "implied_rho": 1.0,
+          "naive_paired_n": 1
+        },
+        {
+          "comparison": "A-RSI − Fixed-4",
+          "n_pairs": 8,
+          "mean_diff": 0.0534,
+          "sd_diff": 0.006896,
+          "implied_rho": 0.999889,
+          "naive_paired_n": 1
+        },
+        {
+          "comparison": "A-RSI − Fixed-5",
+          "n_pairs": 8,
+          "mean_diff": 0.0942,
+          "sd_diff": 0.015502,
+          "implied_rho": 0.999441,
+          "naive_paired_n": 1
+        },
+        {
+          "comparison": "A-RSI − Randomized",
+          "n_pairs": 8,
+          "mean_diff": 0.0616,
+          "sd_diff": 0.027071,
+          "implied_rho": 0.998294,
+          "naive_paired_n": 1
+        }
+      ],
+      "mean_implied_rho": 0.999451,
+      "interpretation": "原型里 8 个配对种子的 sd_diff 只有 0.02–0.03，相对 σ_train=0.4635 反推出的 ρ≈0.998。若据此按配对功效砍样本量，每臂会掉到个位数——这显然是**共享技能初值**造成的人为相关，第四轮已明确警告『极窄 CI 只反映技能初值差异，不是训练稳定性证据』。真实栈 ρ 必须由 R6 用同 seed 配对臂实测，在 ρ 未取得前预注册一律用 ρ=0 的保守口径。",
+      "verdict": "不得用原型 ρ 修订功效表"
+    },
+    "gates": {
+      "G2_original": {
+        "gate": "G2",
+        "version": "prereg_v10 (original)",
+        "max_abs_delta": 0.0942,
+        "threshold": 0.17,
+        "go": false,
+        "criterion": "至少一个预设对比 |δ| ≥ 0.17 且方向一致"
+      },
+      "G2_amended": {
+        "gate": "G2",
+        "version": "amendment v12 (descriptive)",
+        "max_abs_delta": 0.0942,
+        "eval_noise_floor": 0.17,
+        "sigma_train": 0.4635,
+        "above_eval_noise": false,
+        "delta_over_sigma_train": 0.2032,
+        "decision": "descriptive_only",
+        "blocking": false,
+        "go": null,
+        "criterion": "只报告分级；确认性 Go/No-Go 的唯一决定权归 G3",
+        "reason": "0.17 是 §26 同权重两次**评测**差（测量分辨率），不是训练端点效应量。|δ|≥0.17 只说明效应大于测量噪声，不说明大于训练随机性 σ_train=0.4635；据此升级为确认性主张是量纲错配。"
+      },
+      "G3_scenarios": [
+        {
+          "scenario": "σ 收窄到 CI 下界",
+          "s_obs": 0.2626,
+          "n_r6": 10,
+          "sigma_ci_upper": 0.479405,
+          "n_point": 148,
+          "n_conservative": 433,
+          "go_original": true,
+          "go_amended": false,
+          "obstruction_original": "无"
+        },
+        {
+          "scenario": "Q.3 点估计",
+          "s_obs": 0.4635,
+          "n_r6": 10,
+          "sigma_ci_upper": 0.84617,
+          "n_point": 406,
+          "n_conservative": 1293,
+          "go_original": false,
+          "go_amended": false,
+          "obstruction_original": "A2 小样本膨胀：上界被 CI 放大，点估计再小也过不了"
+        },
+        {
+          "scenario": "Q.3 点估计（R6 仅 3 臂）",
+          "s_obs": 0.4635,
+          "n_r6": 3,
+          "sigma_ci_upper": 2.912975,
+          "n_point": 406,
+          "n_conservative": 15037,
+          "go_original": false,
+          "go_amended": false,
+          "obstruction_original": "A2 小样本膨胀：上界被 CI 放大，点估计再小也过不了"
+        },
+        {
+          "scenario": "σ 落到 CI 上界",
+          "s_obs": 1.7282,
+          "n_r6": 30,
+          "sigma_ci_upper": 2.323245,
+          "n_point": 5310,
+          "n_conservative": 9574,
+          "go_original": false,
+          "go_amended": false,
+          "obstruction_original": "A1 概念错置：真 σ≥0.5，多跑臂不会让 σ 变小"
+        }
+      ]
+    },
+    "prereg_hash_unchanged": "dfe29ca653d5d60b",
+    "verdict": "P2 原型层预演：Holm 后 0/5 显著，最大 |δ|=0.0942 低于 §26 的 0.17；分级 确认性 0 / 探索性 2 / 不可测 3。按 amendment v12，G2 降为描述性门，G3 改用保守 n 判定；R6 仅 3 臂时即便 σ 点估计落在 0.2626，原始 G3 也因 6.28 倍CI 放大必然 No-Go。**全部为原型层预演，不是真实栈结论**。真实栈仍需按计划跑 6 臂 × 3 seeds。",
+    "paper_basis": {
+      "appendix_u": "Without a random-refresh control on a fixed three-window schedule, the contribution of history-dependent timing remains entangled with the use of fresh tasks.",
+      "project_page": "that the log picks a better moment than a fixed schedule",
+      "project_page_timing": "Both executed refreshes came after three windows, where a three-window schedule would also refresh.",
+      "n_min_3_demo": "Window 1 of at least 3 on this pool, too early to decide.",
+      "appendix_a3": "Those observed actions coincide with a fixed three-window schedule. Consequently, the existing trajectory does not establish an advantage of history-dependent timing over that schedule."
+    }
+  },
+  "amendment": {
+    "schema": "A-RSI statistical amendment v12 / separate from frozen prereg_v10",
+    "supersedes": [
+      "prereg_v10.json gates[G2]",
+      "prereg_v10.json gates[G3].checks",
+      "prereg_v10.json power.formula scope",
+      "A_RSI_G1判据修订.json (v11, 仍有效)"
+    ],
+    "prereg_hash_unchanged": "dfe29ca653d5d60b",
+    "g1_amendment_v11_unchanged": true,
+    "findings": {
+      "A1_conceptual": "G3 的『σ 95% CI 上界<0.5』检验的是 σ 的量级，不是估计精度。计划写『先收窄 σ』有误：增加训练臂只让估计更准，不会让 σ 变小。σ=1.7282 时任何 n_R6 都无解（min_r6_arms=None）。",
+      "A2_small_n": "R6 只要求 ≥3 臂，n=3 的 CI 放大因子 6.2847。即便 s=0.2626，上界 1.6504>0.5 → G3 结构性必然 No-Go。",
+      "B_paired": "功效表用独立双样本，R1 却是配对 seeds 设计；配对应为 n·(1−ρ)。ρ 未实测前一律用 ρ=0 保守口径；原型 ρ≈0.998 是人为相关，禁止用于砍样本量。",
+      "C_g2": "G2 的 0.17 是评测分辨率，不是训练端点效应量；通过它不授权确认性主张，G2 降为描述性门。"
+    },
+    "min_r6_arms_for_sigma_upper_lt_0_5": {
+      "0.2626": 10,
+      "0.4635": 362,
+      "1.7282": null
+    },
+    "sigma_upper_max_for_200_arm_budget": 0.314016,
+    "revised_g2": {
+      "role": "descriptive_only",
+      "blocking": false,
+      "reports": [
+        "|δ| vs 0.17 评测分辨率",
+        "δ/σ_train",
+        "方向一致性"
+      ],
+      "no_binary_decision": true,
+      "note": "确认性 Go/No-Go 的唯一决定权归 G3"
+    },
+    "revised_g3": {
+      "criterion": "required_n(δ, σ_CI_upper(s_obs, n_R6)) ≤ 200/臂",
+      "inputs": [
+        "σ_train 点估计 s_obs",
+        "独立主训练臂数 n_R6",
+        "δ=0.0942",
+        "σ_eval=0.1202",
+        "预算 200/臂"
+      ],
+      "decision": "Go 才启动 C 档；否则结题明写所需 n 与 σ 情景",
+      "r6_min_arms": "≥10（s=0.2626 时使 σ 上界<0.5 的最小整数）；s=0.4635 需 362 臂，s≥0.5 无解——如实报告而非硬凑"
+    },
+    "power_scope": {
+      "design": "R1 为配对 seeds",
+      "rho_status": "未实测；预注册用 ρ=0 保守口径",
+      "rho_measurement": "R6 的同 seed 配对臂顺便估计 ρ 与配对差 sd",
+      "table_recompute": "按 (σ_CI_upper, ρ) 二维网格重算，见 feasibility grid"
+    },
+    "scope": "只改统计层判据；不改主终点、不改档位、不改六个 RQ、不重算 prereg hash、不改动 v1–P1 任何结果",
+    "note": "冻结后判据变更走独立 amendment，保持可追溯（与 G1 v11 同纪律）"
+  },
+  "doi_evidence": {
+    "doi": "10.48550/arXiv.2610.38568",
+    "resolution": "https://doi.org/10.48550/arXiv.2610.38568 解析到 arXiv abs 页（标题、20 位作者、View license 导航元素）",
+    "pending_registration_text": "用户提供的 abs 页一手全文未显示该字样",
+    "datacite_api_record": "未取得（两种入口抓取均失败）",
+    "license": "View license 仍为导航元素，无许可文本；MM-Vet 的 CC BY-NC 4.0 是数据集许可，不是论文许可",
+    "status": "DOI 解析闭环成立；DataCite 元数据记录与许可类型仍写「未取得证据」"
+  }
+}

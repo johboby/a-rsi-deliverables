@@ -1,0 +1,1687 @@
+{
+  "config": {
+    "seeds": [
+      20261028,
+      20261129,
+      20261230,
+      20261331,
+      20261432,
+      20261533,
+      20261634,
+      20261735,
+      20261836,
+      20261937
+    ],
+    "n_seeds": 10,
+    "sigma_eval": 0.1202,
+    "Z_alpha": 1.959963984540054,
+    "Z_power": 0.8416212335729143
+  },
+  "e12_power": {
+    "grid": {
+      "sigmas_train": [
+        0.0,
+        0.3,
+        0.52,
+        0.8,
+        1.2,
+        2.0
+      ],
+      "sigma_eval": 0.1202,
+      "sigma_eval_source": "§26 同一 S_t 权重两次评测 54.55 / 54.72，差 0.17",
+      "sd_052_caveat": "§26 的 sample sd 0.52 来自 identical first-window data and seed 的四条 ladder-control 运行，是控制器变体离散度，不是跨训练种子方差；用它当 σ_train 会低估所需 n",
+      "effects": [
+        {
+          "label": "主增益 57.77→61.05",
+          "delta": 3.28
+        },
+        {
+          "label": "MiMo A-RSI − continued reuse",
+          "delta": 0.7
+        },
+        {
+          "label": "MiMo A-RSI − periodic",
+          "delta": 0.18
+        },
+        {
+          "label": "MiMo A-RSI − every-window",
+          "delta": 0.02
+        },
+        {
+          "label": "Table 5 ladder − random",
+          "delta": -0.82
+        },
+        {
+          "label": "v3 长复用 rollout − random",
+          "delta": -0.067
+        }
+      ],
+      "rows": [
+        {
+          "sigma_train": 0.0,
+          "sigma_total": 0.1202,
+          "n_per_arm": {
+            "主增益 57.77→61.05": 1,
+            "MiMo A-RSI − continued reuse": 1,
+            "MiMo A-RSI − periodic": 8,
+            "MiMo A-RSI − every-window": 568,
+            "Table 5 ladder − random": 1,
+            "v3 长复用 rollout − random": 51
+          }
+        },
+        {
+          "sigma_train": 0.3,
+          "sigma_total": 0.3232,
+          "n_per_arm": {
+            "主增益 57.77→61.05": 1,
+            "MiMo A-RSI − continued reuse": 4,
+            "MiMo A-RSI − periodic": 51,
+            "MiMo A-RSI − every-window": 4100,
+            "Table 5 ladder − random": 3,
+            "v3 长复用 rollout − random": 366
+          }
+        },
+        {
+          "sigma_train": 0.52,
+          "sigma_total": 0.5337,
+          "n_per_arm": {
+            "主增益 57.77→61.05": 1,
+            "MiMo A-RSI − continued reuse": 10,
+            "MiMo A-RSI − periodic": 139,
+            "MiMo A-RSI − every-window": 11179,
+            "Table 5 ladder − random": 7,
+            "v3 长复用 rollout − random": 997
+          }
+        },
+        {
+          "sigma_train": 0.8,
+          "sigma_total": 0.809,
+          "n_per_arm": {
+            "主增益 57.77→61.05": 1,
+            "MiMo A-RSI − continued reuse": 21,
+            "MiMo A-RSI − periodic": 318,
+            "MiMo A-RSI − every-window": 25684,
+            "Table 5 ladder − random": 16,
+            "v3 长复用 rollout − random": 2289
+          }
+        },
+        {
+          "sigma_train": 1.2,
+          "sigma_total": 1.206,
+          "n_per_arm": {
+            "主增益 57.77→61.05": 3,
+            "MiMo A-RSI − continued reuse": 47,
+            "MiMo A-RSI − periodic": 705,
+            "MiMo A-RSI − every-window": 57080,
+            "Table 5 ladder − random": 34,
+            "v3 长复用 rollout − random": 5087
+          }
+        },
+        {
+          "sigma_train": 2.0,
+          "sigma_total": 2.0036,
+          "n_per_arm": {
+            "主增益 57.77→61.05": 6,
+            "MiMo A-RSI − continued reuse": 129,
+            "MiMo A-RSI − periodic": 1945,
+            "MiMo A-RSI − every-window": 157545,
+            "Table 5 ladder − random": 94,
+            "v3 长复用 rollout − random": 14039
+          }
+        }
+      ],
+      "alpha": 0.05,
+      "power": 0.8,
+      "formula": "n = ceil(2 (z_{1-α/2}+z_{power})² (σ_train²+σ_eval²) / δ²)",
+      "verdict": "以 σ_train=0.52 为例：检出 +3.28 只需每臂 1 次运行，检出 +0.70 需约 10 次，+0.18 需约 140 次，+0.02 需约 11,000 次。论文每臂 1 次运行足以支持主增益方向，但完全不足以支持 MiMo 的 +0.02 / +0.18 或任何机制级小差值。"
+    },
+    "prototype_cross_seed": {
+      "n_seeds": 10,
+      "endpoints": [
+        58.7377,
+        58.7191,
+        58.7812,
+        58.7445,
+        58.7236,
+        58.7165,
+        58.7822,
+        58.7723,
+        58.7359,
+        58.7504
+      ],
+      "sd": 0.02478,
+      "range": 0.0657,
+      "section26_sd": 0.52,
+      "ratio_to_paper_sd": 0.0477,
+      "verdict": "原型跨 seed 方差远小于 §26 的 0.52，说明前四轮的 CI 只反映技能初值差异；真实训练随机性必须显式注入或实测。"
+    },
+    "power_curve_delta_070": [
+      {
+        "n_per_arm": 2,
+        "empirical_power": 0.2167,
+        "empirical_power_t_approx": 0.4067,
+        "theoretical_power": 0.2584,
+        "se_of_diff": 0.5337,
+        "mean_observed_diff": 0.699,
+        "sd_observed_diff": 0.5364,
+        "theoretical_n_for_80pct": 10
+      },
+      {
+        "n_per_arm": 3,
+        "empirical_power": 0.3367,
+        "empirical_power_t_approx": 0.3933,
+        "theoretical_power": 0.3618,
+        "se_of_diff": 0.4358,
+        "mean_observed_diff": 0.6712,
+        "sd_observed_diff": 0.4103,
+        "theoretical_n_for_80pct": 10
+      },
+      {
+        "n_per_arm": 5,
+        "empirical_power": 0.6133,
+        "empirical_power_t_approx": 0.5867,
+        "theoretical_power": 0.5453,
+        "se_of_diff": 0.3375,
+        "mean_observed_diff": 0.7338,
+        "sd_observed_diff": 0.325,
+        "theoretical_n_for_80pct": 10
+      },
+      {
+        "n_per_arm": 10,
+        "empirical_power": 0.8367,
+        "empirical_power_t_approx": 0.8433,
+        "theoretical_power": 0.8347,
+        "se_of_diff": 0.2387,
+        "mean_observed_diff": 0.7057,
+        "sd_observed_diff": 0.2309,
+        "theoretical_n_for_80pct": 10
+      },
+      {
+        "n_per_arm": 20,
+        "empirical_power": 0.99,
+        "empirical_power_t_approx": 0.9867,
+        "theoretical_power": 0.9856,
+        "se_of_diff": 0.1688,
+        "mean_observed_diff": 0.7064,
+        "sd_observed_diff": 0.1828,
+        "theoretical_n_for_80pct": 10
+      },
+      {
+        "n_per_arm": 40,
+        "empirical_power": 1.0,
+        "empirical_power_t_approx": 1.0,
+        "theoretical_power": 1.0,
+        "se_of_diff": 0.1193,
+        "mean_observed_diff": 0.6903,
+        "sd_observed_diff": 0.1092,
+        "theoretical_n_for_80pct": 10
+      },
+      {
+        "n_per_arm": 80,
+        "empirical_power": 1.0,
+        "empirical_power_t_approx": 1.0,
+        "theoretical_power": 1.0,
+        "se_of_diff": 0.0844,
+        "mean_observed_diff": 0.6965,
+        "sd_observed_diff": 0.0854,
+        "theoretical_n_for_80pct": 10
+      }
+    ],
+    "power_curve_delta_002": [
+      {
+        "n_per_arm": 3,
+        "empirical_power": 0.0067,
+        "empirical_power_t_approx": 0.04,
+        "theoretical_power": 0.0278,
+        "se_of_diff": 0.4358,
+        "mean_observed_diff": -0.0088,
+        "sd_observed_diff": 0.4103,
+        "theoretical_n_for_80pct": 11179
+      },
+      {
+        "n_per_arm": 10,
+        "empirical_power": 0.02,
+        "empirical_power_t_approx": 0.0333,
+        "theoretical_power": 0.0303,
+        "se_of_diff": 0.2387,
+        "mean_observed_diff": 0.0257,
+        "sd_observed_diff": 0.2309,
+        "theoretical_n_for_80pct": 11179
+      },
+      {
+        "n_per_arm": 40,
+        "empirical_power": 0.0167,
+        "empirical_power_t_approx": 0.02,
+        "theoretical_power": 0.0365,
+        "se_of_diff": 0.1193,
+        "mean_observed_diff": 0.0103,
+        "sd_observed_diff": 0.1092,
+        "theoretical_n_for_80pct": 11179
+      }
+    ],
+    "preregistration_template": "预登记：主终点 = Macro11(S32) 差值；每臂独立训练 ≥3 seeds；报告跨种子均值、sd、95% CI 与配对差值分布；对照臂提前停止时按 E13 的兜底口径处理；任何 |δ| < 0.5 的次要终点标注为『单次运行探索性』，不做显著性声明。"
+  },
+  "e13_fallback": {
+    "collapse_rate": 0.08,
+    "n_seeds": 10,
+    "no_refresh_halted": "10/10",
+    "no_refresh_last_windows": [
+      5,
+      6,
+      5,
+      6,
+      5,
+      3,
+      4,
+      5,
+      7,
+      4
+    ],
+    "estimators": [
+      {
+        "estimand": "full_pair_S32",
+        "n_pairs": 0,
+        "status": "NO_READING",
+        "description": "只在双方都到 S32 时计算；对照臂停止即无读数",
+        "consequence": "预注册主终点无读数（§23 ✗）"
+      },
+      {
+        "estimand": "common_window_6",
+        "n_pairs": 10,
+        "mean_diff": 0.1525,
+        "ci95": [
+          0.104,
+          0.2011
+        ],
+        "direction": "positive",
+        "noise_level": "below_same_weight_eval_noise",
+        "description": "统一窗口 6 比较；停止臂此前观测补到 w6"
+      },
+      {
+        "estimand": "locf_to_endpoint",
+        "n_pairs": 10,
+        "mean_diff": 0.3233,
+        "ci95": [
+          0.2145,
+          0.4321
+        ],
+        "direction": "positive",
+        "noise_level": "below_single_run_sd",
+        "description": "last-observation-carried-forward 到各自终点窗口"
+      },
+      {
+        "estimand": "drop_halted_arms",
+        "n_pairs": 0,
+        "status": "NO_READING",
+        "description": "只保留存活配对；引入选择偏差",
+        "consequence": "预注册主终点无读数（§23 ✗）"
+      }
+    ],
+    "fixed3_reference": {
+      "mean_diff": 0.4238,
+      "ci95": [
+        0.3948,
+        0.4527
+      ],
+      "n_pairs": 7
+    },
+    "spread_of_estimands": 0.1708,
+    "verdict": "同一批运行换一种兜底口径就能得到不同点估计；若不预登记，分析师自由度足以把「无读数」变成任意方向的结论。统一窗口 6 是偏差最小且始终可读数的口径。",
+    "prereg_template": "主终点：Macro11 在共同窗口 W=6 的差值（预注册、不随停止调整）。\n敏感性：同时报告 LOCF 到终点、完整配对（若有）、排除停止臂三种。\n停止规则：§28 健康门二次失败即停；停止臂不参与主终点以外的显著性声明。\n次要终点：所有 |δ|<0.5 的差值标注探索性，不做 p 值声明。"
+  },
+  "e14_divergence": {
+    "modes": [
+      {
+        "log_mode": "full",
+        "refresh_windows": [
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "n_refreshes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "endpoints": [
+          58.7377,
+          58.7191,
+          58.7812,
+          58.7445,
+          58.7236,
+          58.7165,
+          58.7822,
+          58.7723,
+          58.7359,
+          58.7504
+        ],
+        "trigger_reasons": [
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ]
+        ]
+      },
+      {
+        "log_mode": "resampled",
+        "refresh_windows": [
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "n_refreshes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "endpoints": [
+          58.7377,
+          58.7191,
+          58.7812,
+          58.7445,
+          58.7236,
+          58.7165,
+          58.7822,
+          58.7723,
+          58.7359,
+          58.7504
+        ],
+        "trigger_reasons": [
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ],
+          [
+            "+acc_rise",
+            "+acc_rise"
+          ]
+        ]
+      }
+    ],
+    "paired_diff": {
+      "comparison": "arsi: full − resampled",
+      "n_pairs": 10,
+      "mean_diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "win_rate": 0.0,
+      "direction": "not_distinguishable",
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "seeds_with_different_refresh_schedule": 0,
+    "n_seeds": 10,
+    "noise_level": "below_same_weight_eval_noise",
+    "grid_scan": {
+      "rhos": [
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "etas": [
+        0.02,
+        0.05,
+        0.08,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "grid": [
+        [
+          {
+            "rho": 0.7,
+            "eta": 0.02,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.05,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.08,
+            "full": [
+              3,
+              4
+            ],
+            "resampled": [
+              3
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.1,
+            "full": [
+              3,
+              4
+            ],
+            "resampled": [
+              3
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.15,
+            "full": [
+              3
+            ],
+            "resampled": [
+              3
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.2,
+            "full": [
+              3
+            ],
+            "resampled": [],
+            "same": false
+          }
+        ],
+        [
+          {
+            "rho": 0.75,
+            "eta": 0.02,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.05,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.08,
+            "full": [
+              3,
+              4
+            ],
+            "resampled": [
+              3
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.1,
+            "full": [
+              3,
+              4
+            ],
+            "resampled": [
+              3
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.15,
+            "full": [
+              3
+            ],
+            "resampled": [
+              3
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.2,
+            "full": [
+              3
+            ],
+            "resampled": [],
+            "same": false
+          }
+        ],
+        [
+          {
+            "rho": 0.8,
+            "eta": 0.02,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.05,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.08,
+            "full": [
+              3,
+              4
+            ],
+            "resampled": [
+              3
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.1,
+            "full": [
+              3,
+              4
+            ],
+            "resampled": [
+              3
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.15,
+            "full": [
+              3
+            ],
+            "resampled": [
+              3
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.2,
+            "full": [
+              3
+            ],
+            "resampled": [],
+            "same": false
+          }
+        ],
+        [
+          {
+            "rho": 0.85,
+            "eta": 0.02,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5
+            ],
+            "same": false
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.05,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4,
+              5
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.08,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4,
+              5
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.1,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4,
+              5
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.15,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              3,
+              4,
+              5
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.2,
+            "full": [
+              3,
+              4,
+              5
+            ],
+            "resampled": [
+              4,
+              5
+            ],
+            "same": false
+          }
+        ],
+        [
+          {
+            "rho": 0.9,
+            "eta": 0.02,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.05,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.08,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.1,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.15,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.2,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              4,
+              5,
+              6
+            ],
+            "same": false
+          }
+        ],
+        [
+          {
+            "rho": 0.95,
+            "eta": 0.02,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.05,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.08,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.1,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.15,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "same": true
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.2,
+            "full": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "resampled": [
+              4,
+              5,
+              6
+            ],
+            "same": false
+          }
+        ]
+      ],
+      "n_differing_cells": 19,
+      "n_cells": 36,
+      "differing_cells": [
+        {
+          "rho": 0.7,
+          "eta": 0.02,
+          "full": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "resampled": [
+            3,
+            4
+          ]
+        },
+        {
+          "rho": 0.7,
+          "eta": 0.05,
+          "full": [
+            3,
+            4,
+            5
+          ],
+          "resampled": [
+            3,
+            4
+          ]
+        },
+        {
+          "rho": 0.7,
+          "eta": 0.08,
+          "full": [
+            3,
+            4
+          ],
+          "resampled": [
+            3
+          ]
+        },
+        {
+          "rho": 0.7,
+          "eta": 0.1,
+          "full": [
+            3,
+            4
+          ],
+          "resampled": [
+            3
+          ]
+        },
+        {
+          "rho": 0.7,
+          "eta": 0.2,
+          "full": [
+            3
+          ],
+          "resampled": []
+        },
+        {
+          "rho": 0.75,
+          "eta": 0.02,
+          "full": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "resampled": [
+            3,
+            4
+          ]
+        },
+        {
+          "rho": 0.75,
+          "eta": 0.05,
+          "full": [
+            3,
+            4,
+            5
+          ],
+          "resampled": [
+            3,
+            4
+          ]
+        },
+        {
+          "rho": 0.75,
+          "eta": 0.08,
+          "full": [
+            3,
+            4
+          ],
+          "resampled": [
+            3
+          ]
+        },
+        {
+          "rho": 0.75,
+          "eta": 0.1,
+          "full": [
+            3,
+            4
+          ],
+          "resampled": [
+            3
+          ]
+        },
+        {
+          "rho": 0.75,
+          "eta": 0.2,
+          "full": [
+            3
+          ],
+          "resampled": []
+        },
+        {
+          "rho": 0.8,
+          "eta": 0.02,
+          "full": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "resampled": [
+            3,
+            4
+          ]
+        },
+        {
+          "rho": 0.8,
+          "eta": 0.05,
+          "full": [
+            3,
+            4,
+            5
+          ],
+          "resampled": [
+            3,
+            4
+          ]
+        },
+        {
+          "rho": 0.8,
+          "eta": 0.08,
+          "full": [
+            3,
+            4
+          ],
+          "resampled": [
+            3
+          ]
+        },
+        {
+          "rho": 0.8,
+          "eta": 0.1,
+          "full": [
+            3,
+            4
+          ],
+          "resampled": [
+            3
+          ]
+        },
+        {
+          "rho": 0.8,
+          "eta": 0.2,
+          "full": [
+            3
+          ],
+          "resampled": []
+        },
+        {
+          "rho": 0.85,
+          "eta": 0.02,
+          "full": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "resampled": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "rho": 0.85,
+          "eta": 0.2,
+          "full": [
+            3,
+            4,
+            5
+          ],
+          "resampled": [
+            4,
+            5
+          ]
+        },
+        {
+          "rho": 0.9,
+          "eta": 0.2,
+          "full": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "resampled": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "rho": 0.95,
+          "eta": 0.2,
+          "full": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "resampled": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "paper_point": {
+        "rho": 0.85,
+        "eta": 0.1,
+        "full": [
+          3,
+          4,
+          5
+        ],
+        "resampled": [
+          3,
+          4,
+          5
+        ],
+        "same": true
+      }
+    },
+    "note": "refresh=none 时两种口径端点完全相同（E9）；但即使让控制器真正参与换池（refresh=arsi），默认 (0.85,0.10) 下两种口径仍给出同一换池计划——因为 U 序列相同、a_w 分支未触发。口径分叉只在网格扫描的特定 (ρ,η) 上出现。"
+  },
+  "e15_dual_budget": {
+    "budgets": [
+      4096,
+      8192
+    ],
+    "results": {
+      "4096": {
+        "U": [
+          211,
+          261,
+          251,
+          211,
+          201,
+          192,
+          185,
+          182
+        ],
+        "acc": [
+          0.2128,
+          0.3613,
+          0.4572,
+          0.4934,
+          0.5034,
+          0.5219,
+          0.5322,
+          0.5428
+        ],
+        "retention_vs_w1": [
+          1.0,
+          1.237,
+          1.1896,
+          1.0,
+          0.9526,
+          0.91,
+          0.8768,
+          0.8626
+        ],
+        "trunc_rate": [
+          0.235,
+          0.235,
+          0.235,
+          0.235,
+          0.235,
+          0.235,
+          0.235,
+          0.235
+        ],
+        "eq4_fires": [
+          {
+            "window": 3,
+            "by_u": false,
+            "by_acc": true
+          },
+          {
+            "window": 4,
+            "by_u": true,
+            "by_acc": true
+          },
+          {
+            "window": 5,
+            "by_u": true,
+            "by_acc": false
+          }
+        ],
+        "min_retention": 0.8625592417061612
+      },
+      "8192": {
+        "U": [
+          261,
+          316,
+          278,
+          255,
+          229,
+          214,
+          221,
+          215
+        ],
+        "acc": [
+          0.3609,
+          0.5472,
+          0.6506,
+          0.7016,
+          0.7137,
+          0.7119,
+          0.7259,
+          0.7309
+        ],
+        "retention_vs_w1": [
+          1.0,
+          1.2107,
+          1.0651,
+          0.977,
+          0.8774,
+          0.8199,
+          0.8467,
+          0.8238
+        ],
+        "trunc_rate": [
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "eq4_fires": [
+          {
+            "window": 3,
+            "by_u": false,
+            "by_acc": true
+          },
+          {
+            "window": 4,
+            "by_u": true,
+            "by_acc": true
+          },
+          {
+            "window": 5,
+            "by_u": true,
+            "by_acc": false
+          },
+          {
+            "window": 6,
+            "by_u": true,
+            "by_acc": false
+          }
+        ],
+        "min_retention": 0.8199233716475096
+      }
+    },
+    "U_gap_w1": 50,
+    "same_refresh_decision": false,
+    "verdict": "训练 4096 与反事实 8192 给出不同的 U_w 序列：放宽训练预算让结构性长题重新获得组内方差，U 基线与保留率同时抬高，Eq.4 的 U 分支更难触发。**报告中必须注明 U_w 是哪个预算下的量**，否则 4096/8192 的口径差异会被误读为方法差异。",
+    "caveat": "反事实只改截断判定，未重算任务标签与学习动力学；不是重新训练。"
+  },
+  "e16_halflife_estimator": {
+    "collapses": [
+      0.0,
+      0.02,
+      0.05,
+      0.08,
+      0.12,
+      0.18
+    ],
+    "rows": [
+      {
+        "collapse_rate": 0.0,
+        "U": [
+          206,
+          259,
+          239,
+          215,
+          193,
+          189,
+          188,
+          183
+        ],
+        "observed": null,
+        "global": {
+          "lambda": 0.0386,
+          "intercept": 0.14251,
+          "predicted_085_window": 8.9,
+          "predicted_half_window": 22.65
+        },
+        "post_peak": {
+          "lambda": 0.05896,
+          "intercept": 0.2443,
+          "predicted_085_window": 7.9,
+          "predicted_half_window": 16.9
+        }
+      },
+      {
+        "collapse_rate": 0.02,
+        "U": [
+          206,
+          258,
+          214,
+          177,
+          158,
+          155,
+          151,
+          147
+        ],
+        "observed": 5,
+        "global": {
+          "lambda": 0.07288,
+          "intercept": 0.11928,
+          "predicted_085_window": 4.87,
+          "predicted_half_window": 12.15
+        },
+        "post_peak": {
+          "lambda": 0.08992,
+          "intercept": 0.20448,
+          "predicted_085_window": 5.08,
+          "predicted_half_window": 10.98
+        }
+      },
+      {
+        "collapse_rate": 0.05,
+        "U": [
+          206,
+          257,
+          179,
+          157,
+          136,
+          126,
+          111,
+          104
+        ],
+        "observed": 4,
+        "global": {
+          "lambda": 0.12118,
+          "intercept": 0.12418,
+          "predicted_085_window": 3.37,
+          "predicted_half_window": 7.74
+        },
+        "post_peak": {
+          "lambda": 0.13892,
+          "intercept": 0.21288,
+          "predicted_085_window": 3.7,
+          "predicted_half_window": 7.52
+        }
+      },
+      {
+        "collapse_rate": 0.08,
+        "U": [
+          206,
+          247,
+          168,
+          140,
+          109,
+          73,
+          47,
+          21
+        ],
+        "observed": 3,
+        "global": {
+          "lambda": 0.32179,
+          "intercept": 0.39581,
+          "predicted_085_window": 2.74,
+          "predicted_half_window": 4.38
+        },
+        "post_peak": {
+          "lambda": 0.37834,
+          "intercept": 0.67854,
+          "predicted_085_window": 3.22,
+          "predicted_half_window": 4.63
+        }
+      },
+      {
+        "collapse_rate": 0.12,
+        "U": [
+          206,
+          237,
+          150,
+          113,
+          58,
+          5,
+          7,
+          10
+        ],
+        "observed": 3,
+        "global": {
+          "lambda": 0.59117,
+          "intercept": 0.54776,
+          "predicted_085_window": 2.2,
+          "predicted_half_window": 3.1
+        },
+        "post_peak": {
+          "lambda": 0.66942,
+          "intercept": 0.93902,
+          "predicted_085_window": 2.65,
+          "predicted_half_window": 3.44
+        }
+      },
+      {
+        "collapse_rate": 0.18,
+        "U": [
+          206,
+          214,
+          129,
+          49,
+          4,
+          4,
+          7,
+          10
+        ],
+        "observed": 3,
+        "global": {
+          "lambda": 0.60956,
+          "intercept": 0.11392,
+          "predicted_085_window": 1.45,
+          "predicted_half_window": 2.32
+        },
+        "post_peak": {
+          "lambda": 0.62584,
+          "intercept": 0.19529,
+          "predicted_085_window": 1.57,
+          "predicted_half_window": 2.42
+        }
+      }
+    ],
+    "collapses_where_estimator_recovers_3": [
+      0.08,
+      0.12
+    ],
+    "estimator_definition": "对峰值后 log(U_w/U_peak) 做最小二乘，λ = −slope，t_0.85 = 1 + ln(1/0.85)/λ",
+    "verdict": "把 collapse_rate 换成『组内优势方差随暴露的衰减率』后，三窗口半衰期可以从窗口日志直接拟合出来，无需知道生成器的标定参数；这使 §23 的声明在真实栈上变成可证伪的测量。"
+  }
+}

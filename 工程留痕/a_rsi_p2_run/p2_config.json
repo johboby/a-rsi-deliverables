@@ -1,0 +1,252 @@
+{
+  "schema": "A-RSI P2 real-stack execution config / v16 protocol instantiation",
+  "created_at": "2026-12-12 10:51:13 CST",
+  "protocol_ref": "../A_RSI_统一执行协议.json",
+  "protocol_version": "v16",
+  "protocol_prereg_hash": "dfe29ca653d5d60b",
+  "status": "READY_FOR_EXTERNAL_TRAINER",
+  "not_a_result": "本文件是执行配置，不含任何训练或评测结果",
+  "_comment_preflight": "以下 16 个字段是 preflight_check_v16 的验收字段，请勿改名",
+  "delta_min_basis": "resolvability_0.17",
+  "delta_min": 0.17,
+  "delta_min_sensitivity_basis": "cross_model_0.18",
+  "circularity_declared": true,
+  "circularity_note": "δ_min=0.17 与 σ_eval=0.17/√2 同源；结论必须写成『测量分辨率基准下等效』，不得写成『科学上无意义』",
+  "fixed_sequence_order": [
+    "A-RSI − Fixed-5",
+    "A-RSI − Fixed-2",
+    "A-RSI − Fixed-3",
+    "A-RSI − Fixed-4",
+    "A-RSI − Randomized"
+  ],
+  "alpha_allocation": "固定序列 primary 独享 α=0.05；等效性终点与 superiority 拒绝域按 v16 分层判定；no_split",
+  "r6_arms": 73,
+  "r6_cohort": "independent_r6",
+  "r6_note": "Phase 0 独立队列，用于实测 σ_train 与配对 ρ；73 臂是 v13 在 G3（superiority）路径下使 σ CI 上界 ≤0.314016 的下界（s=0.2626 情景）。【v17 F1 修正】该阈值只属于 G3，不得套用到 G_eq（等效性）路径：v15 在 s=0.4635、R6=73 下 n_conservative=191 ≤200，G_eq 仍可交付。两条门须分别判定，见 decision_gates。",
+  "decision_gates": {
+    "_note": "v17 F1：v13 的 0.314016 与 v15 的 191 不是同一个阈值，分属两条路径，禁止互套",
+    "G3_superiority": {
+      "path": "确认性（阳性）：优势 ≥ δ_min",
+      "source": "v13 r6_refinement",
+      "sigma_ci_upper_limit": 0.314016,
+      "min_r6_arms": {
+        "s_0.2626": 73,
+        "s_0.30": 966,
+        "s_0.4635": null,
+        "s_ge_0.314016": null
+      },
+      "verdict_at_s_0.4635": "无解（G3 路径）",
+      "do_not_apply_to": [
+        "G_eq_equivalence"
+      ]
+    },
+    "G_eq_equivalence": {
+      "path": "确认性（阴性）/ TOST 等效性",
+      "source": "v15 conservative_tost（z=2.926405, R6=73, σ CI 上界传播）",
+      "n_conservative": {
+        "s_0.2626": 67,
+        "s_0.4635": 191,
+        "s_1.7282": 2536
+      },
+      "within_200": {
+        "s_0.2626": true,
+        "s_0.4635": true,
+        "s_1.7282": false
+      },
+      "verdict_at_s_0.4635": "191 ≤ 200，可交付（G_eq 路径）",
+      "do_not_apply_to": [
+        "G3_superiority"
+      ]
+    }
+  },
+  "rho_policy": "未实测前 ρ=0；Phase 0 后由同 seed 配对臂实测，禁止用 v8 原型的 ρ≈0.999451 砍样本量",
+  "sigma_upper_propagation": true,
+  "tost_z_basis": "z_(1-a)+z_(1-beta/2) = 2.926405",
+  "tost_power_formula": "two_sided_closed_form",
+  "g_eq_budget_basis": "corrected_v15_n",
+  "conclusion_policy": {
+    "grades": [
+      "确认性（阳性）",
+      "确认性（阴性）",
+      "确认性（小但显著）",
+      "探索性",
+      "不可测"
+    ],
+    "indeterminate_branch": true,
+    "stability_report": true
+  },
+  "prior_dgp": "real_stack_weak",
+  "prior_tau_over_se": 1.0,
+  "prior_tau_over_se_status": "PLANNING_PLACEHOLDER",
+  "prior_tau_over_se_policy": "该值只是设计规划值（matched prior 情景），必须在 Phase 0 结束后由 R6 实测 σ_train 与配对差 sd 回填，并重跑 preflight_check_v16；覆盖发生在看主实验数据之前，未覆盖不得进入 Phase 2",
+  "first_hand_delta_ci": [
+    0.0835,
+    0.105
+  ],
+  "first_hand_delta_ci_source": "a_rsi_prototype/results/v8/metrics_v8.json :: e25_identifying_timing.comparisons[A-RSI − Fixed-5]",
+  "first_hand_delta_ci_note": "原型层 CI，只用于溯源与 V19 检查，禁止当作真实栈先验或 δ_true",
+  "exclusivity_policy": "hierarchical_fourth_branch",
+  "exclusivity_n_critical": 206.19,
+  "exclusivity_note": "v16 G2：n≥207 时两拒绝域重叠。采用分层判定（v17 起五分支，含反向优势）（不改 α、n_eq 保持 136），优先级冻结为 small_but_significant；若档位 >206 且改用 split_0.025，须在 Phase 1 重跑 preflight 并把 n_eq 改为 167、n_crit 改为 280.1",
+  "fourth_branch_priority": "small_but_significant",
+  "system_contract": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": true
+  },
+  "_comment_design": "P2 主对照设计（等预算）",
+  "arms": [
+    {
+      "arm_id": "A-RSI",
+      "refresh": "eq4_log_controller",
+      "pool_size": 400,
+      "fresh_tasks": 800,
+      "refresh_count": 2
+    },
+    {
+      "arm_id": "Fixed-2",
+      "refresh": "fixed_window_2",
+      "pool_size": 400,
+      "fresh_tasks": 800,
+      "refresh_count": 2
+    },
+    {
+      "arm_id": "Fixed-3",
+      "refresh": "fixed_window_3",
+      "pool_size": 400,
+      "fresh_tasks": 800,
+      "refresh_count": 2
+    },
+    {
+      "arm_id": "Fixed-4",
+      "refresh": "fixed_window_4",
+      "pool_size": 400,
+      "fresh_tasks": 800,
+      "refresh_count": 2
+    },
+    {
+      "arm_id": "Fixed-5",
+      "refresh": "fixed_window_5",
+      "pool_size": 400,
+      "fresh_tasks": 800,
+      "refresh_count": 2
+    },
+    {
+      "arm_id": "Randomized",
+      "refresh": "randomized_moment",
+      "pool_size": 400,
+      "fresh_tasks": 800,
+      "refresh_count": 2
+    }
+  ],
+  "primary_comparison": "A-RSI − Fixed-5",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "seeds_note": "每臂起步 ≥3 个配对 seed；最终每臂独立训练臂数由 Phase 1 档位门决定，不是 3",
+  "equal_budget": "所有臂 800 道新题 / 2 次换池 / 400 题池；初始 500 题池到 400 的规模变化按 E26 三因素分解单独记录，不得混入时机效应",
+  "controller": {
+    "stream": "ct",
+    "stream_note": "Q.3 动态重采样检查 correctness+termination 方差、排除 format；full 流与 corr 流只作三流审计，不参与换池判定",
+    "n_min": 3,
+    "lag": 2,
+    "rho_threshold": 0.85,
+    "eta_threshold": 0.1,
+    "rule": "U_w ≤ 0.85·U_{w−2} OR a_w − a_{w−2} ≥ 0.10 → 整池换新",
+    "identification_note": "n_min=3 与 Fixed-3 首次换池点重合，结构上无法分离『检测器选时』与『最小观察期』；本设计只检验机制，不宣称验证选时优于固定计划"
+  },
+  "health_gate": {
+    "rule": "≥97/100 正常优化器步，二次失败停跑",
+    "source": "a_rsi_paper.pdf §28 Training Health Gate",
+    "on_stop": "记录停跑窗口与原因，按 No-Refresh 对照臂处理，不得静默丢弃"
+  },
+  "evaluation": {
+    "metric": "Macro11",
+    "definition": "11 项完整测试集准确率的等权均值",
+    "budget_tokens": 8192,
+    "training_rollout_tokens": 4096,
+    "note": "训练生成上限 4096（§3.2）与主表评测 8192（§26）是两个不同口径，不得混写"
+  },
+  "_comment_phases": "四个阶段；每阶段有硬门，未过不得进入下一阶段。v18 R1：Phase 0 只产出 σ/ρ/τ，δ_design 看数据前拍板",
+  "phases": [
+    {
+      "phase": 0,
+      "name": "R6 独立队列实测 σ_train 与 ρ",
+      "arms": 73,
+      "gate": "回填 prior_tau_over_se / rho_policy / sigma_train_measured，重跑 preflight；【v18 R1】不产出 δ_true、不判定 δ_true 是否非零",
+      "must_not_do": [
+        "判定 δ_true 是否非零",
+        "据主实验数据切换 δ_design 档位",
+        "把 v8 原型 δ=0.0942 当真实栈先验"
+      ],
+      "produces": [
+        "sigma_train_measured（点估计与 95% CI 上界）",
+        "同 seed 配对差 sd 与实测 ρ",
+        "prior_tau_over_se 回填"
+      ],
+      "produces_delta": false
+    },
+    {
+      "phase": 1,
+      "name": "档位与 G_eq / G3 决策门（单维：σ_CI_upper + 已拍板 δ_design）",
+      "gate": "n* = n(δ_design, σ_CI_upper)：δ_design=0 → 67/191/2,536；δ_design=0.085 → 194/550/7,323；δ_design=0.0942（仅对照）→ 243/692/9,209。G3 与 G_eq 各自独立判定、不得互套阈值。若 τ/se≪1 且主实验信息增益<10%，按 G3 优先投 R6 降噪、暂缓 Phase 2。Phase 0 不产出 δ，不得据主实验数据切换档位"
+    },
+    {
+      "phase": 2,
+      "name": "6 臂配对训练",
+      "gate": "每臂写全 logs_schema.json 字段；C1–C6 契约证据齐全；健康门通过"
+    },
+    {
+      "phase": 3,
+      "name": "固定序列 + TOST + 五判定分支分析（v17 F4）",
+      "gate": "V18 结论稳定性、V19 一手 CI 溯源、V20 系统契约、V21 五分支方向性、V22 数字契约、V23 叙述漂移、V24 Phase 0 不产出 δ —— 全过"
+    }
+  ],
+  "_comment_external": "训练本体由外部脚本提供；本执行包只负责编排、日志契约与分析，不加载模型权重",
+  "trainer_command": "python /path/to/your/train_qwen3vl.py --arm {arm_id} --seed {seed} --pool_spec {pool_spec} --out_dir {out_dir} --config {config_path}",
+  "trainer_command_note": "把 /path/to/your/train_qwen3vl.py 换成真实训练入口；必须实现 Qwen3-VL-8B-Instruct + GRPO + 11 基准评测，并按 logs_schema.json 落盘",
+  "required_external_dependencies": [
+    "Qwen3-VL-8B-Instruct 权重",
+    "vLLM / FSDP2 训练与 rollout 栈",
+    "11 套多模态基准与 8192-token 评测脚本",
+    "静态程序化任务生成器（几何/图表/表格/计数）与独立重算求解器",
+    "GPU 集群与调度器（SLURM 或等价）"
+  ],
+  "paths": {
+    "runs": "runs/",
+    "logs": "runs/{arm_id}/seed_{seed}/windows.json",
+    "eval": "runs/{arm_id}/seed_{seed}/eval.json",
+    "contract": "runs/{arm_id}/seed_{seed}/contract_evidence.json",
+    "analysis": "analysis_report.json"
+  },
+  "budget_design_version": "v18",
+  "delta_design": 0.085,
+  "delta_design_source": "δ_min / 2 = 0.17/2；纯由 δ_min 派生，零外部数据、非先验、非效应量估计，仅用于样本量预算",
+  "delta_design_status": "PENDING_DECISION_HIGHEST_PRIORITY",
+  "delta_v8_observation": 0.0942,
+  "delta_v8_role": "v8 原型层 E25 观测值；G3 判定不可当真实栈先验，仅作敏感性对照，不作判据",
+  "budget_surface_n_for_80pct": {
+    "delta_0": {
+      "s_0.2626": 67,
+      "s_0.4635": 191,
+      "s_1.7282": 2536
+    },
+    "delta_design_0.085": {
+      "s_0.2626": 194,
+      "s_0.4635": 550,
+      "s_1.7282": 7323
+    },
+    "delta_v8_0.0942": {
+      "s_0.2626": 243,
+      "s_0.4635": 692,
+      "s_1.7282": 9209
+    }
+  },
+  "budget_selection_rule": "n* = n(δ_design, σ_CI_upper)；δ_design 看数据前拍板后不得切换；Phase 0 只回填 σ/ρ，不判定 δ_true（v18 R1）",
+  "budget_cost_note": "δ_design=0.085 且 s≈0.4635 → 550 臂/策略 × 6 = 3,300 次训练；δ_design=0（TOST 标称乐观点）才是 191 ≤ 200"
+}

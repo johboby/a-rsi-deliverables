@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-RSI AuditStudio · 研究可复现性审计平台 MVP</title>
+<style>
+:root{--bg:#f4f7fb;--sf:#fff;--sf2:#eef3f9;--ink:#18222e;--ink2:#4b5a6b;--mu:#8493a5;
+--line:#dce4ee;--ac:#2563a8;--ac2:#0e7c6b;--warn:#c2410c;--dg:#b4232c;--ok:#1a7f4b;
+--chip:#e3edf9;--sh:0 2px 14px rgba(28,45,70,.08);
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"WenQuanYi Micro Hei",monospace;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","WenQuanYi Micro Hei","Microsoft YaHei",sans-serif}
+html[data-theme="dark"]{--bg:#0f1620;--sf:#1a2430;--sf2:#222f3e;--ink:#e8eef5;--ink2:#b7c4d3;
+--mu:#8b9bad;--line:#2e3d4e;--ac:#63a8ee;--ac2:#4fd0b4;--warn:#f0a35c;--dg:#f2838c;
+--ok:#68d39b;--chip:#24384f;--sh:0 2px 16px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--ac)}code{font-family:var(--mono);font-size:.86em;background:var(--sf2);padding:1px 5px;border-radius:4px;color:var(--ac2)}
+strong{color:var(--ink)}table{border-collapse:collapse;width:100%;font-size:12.8px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sf2);font-weight:650}tbody tr:nth-child(even){background:color-mix(in srgb,var(--sf2) 45%,transparent)}
+.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--sf) 93%,transparent);backdrop-filter:blur(10px);
+ border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:9px 16px;min-height:56px}
+.brand{font-weight:750;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.brand small{font-weight:400;color:var(--mu);font-size:11.5px;margin-left:7px}
+.badge{font-size:10.5px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--ac);font-weight:700;white-space:nowrap}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--sf);color:var(--ink2);border-radius:8px;padding:6px 11px;
+ cursor:pointer;font-size:12.5px;white-space:nowrap;font-family:var(--sans)}
+.btn:hover{border-color:var(--ac);color:var(--ac)}.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs{display:flex;gap:4px;padding:10px 16px 0;max-width:1500px;margin:0 auto;overflow-x:auto}
+.tab{border:1px solid var(--line);border-bottom:none;background:var(--sf2);color:var(--mu);
+ border-radius:9px 9px 0 0;padding:8px 15px;cursor:pointer;font-size:13px;white-space:nowrap;font-family:var(--sans)}
+.tab.on{background:var(--sf);color:var(--ac);font-weight:700;border-bottom:1px solid var(--sf);margin-bottom:-1px}
+.wrap{max-width:1500px;margin:0 auto;padding:0 16px 70px}
+.panel{display:none;background:var(--sf);border:1px solid var(--line);border-radius:0 12px 12px 12px;
+ padding:18px 20px 26px;box-shadow:var(--sh)}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.tabs{padding-left:10px}.wrap{padding:0 10px 60px}.panel{padding:14px}}
+/* v27 R1：真实 Chromium 390px 视口抓到 .top 撑宽 110px（jsdom 不做布局、看不见）。
+   窄屏让头部换行并压缩副标题/徽章，而不是用 overflow-x:hidden 掩盖。 */
+@media(max-width:640px){.top{flex-wrap:wrap;min-height:auto;padding:8px 10px;gap:6px}
+ .brand{font-size:13.5px}.brand small{display:none}
+ .badge{font-size:9.5px;padding:2px 7px}
+ .btn{padding:5px 8px;font-size:11.5px}}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:11px;padding:14px;box-shadow:var(--sh)}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--ac)}
+label.f{display:block;font-size:12px;color:var(--mu);margin:11px 0 4px;font-weight:600}
+input[type=number],input[type=text],select{width:100%;border:1px solid var(--line);background:var(--sf2);
+ color:var(--ink);border-radius:7px;padding:7px 9px;font-size:13px;font-family:var(--mono);outline:none}
+input:focus,select:focus{border-color:var(--ac)}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.6px;color:var(--ink2);margin:7px 0}
+.chk input{accent-color:var(--ac);width:15px;height:15px}
+.hint{font-size:11.4px;color:var(--mu);line-height:1.6;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.kpi .n{font-size:20px;font-weight:750;font-family:var(--mono);color:var(--ac);letter-spacing:-.02em}
+.kpi .n.red{color:var(--dg)}.kpi .n.green{color:var(--ok)}.kpi .n.orange{color:var(--warn)}
+.kpi .l{font-size:11px;color:var(--mu);margin-top:1px}.kpi .d{font-size:10.6px;color:var(--ink2);margin-top:4px;line-height:1.45}
+h2.sec{font-size:17px;margin:24px 0 9px;padding-bottom:7px;border-bottom:2px solid var(--ac)}
+h3.sub{font-size:14px;margin:18px 0 8px;color:var(--ac)}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ac)}
+.tag.red{background:color-mix(in srgb,var(--dg) 12%,var(--sf));color:var(--dg)}
+.tag.green{background:color-mix(in srgb,var(--ok) 12%,var(--sf));color:var(--ok)}
+.tag.orange{background:color-mix(in srgb,var(--warn) 12%,var(--sf));color:var(--warn)}
+.tag.purple{background:color-mix(in srgb,#8b5cf6 12%,var(--sf));color:#8b5cf6}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:7px;margin:10px 0}
+.pfi{display:flex;gap:8px;align-items:flex-start;font-size:11.8px;border:1px solid var(--line);
+ border-radius:7px;padding:7px 9px;background:var(--sf)}
+.pfi .ic{font-weight:750;font-family:var(--mono);font-size:11px;flex:none;width:30px}
+.pfi.ok .ic{color:var(--ok)}.pfi.no{border-color:color-mix(in srgb,var(--dg) 40%,var(--line));
+ background:color-mix(in srgb,var(--dg) 5%,var(--sf))}.pfi.no .ic{color:var(--dg)}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px;margin:10px 0}
+.cell{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12px;opacity:.62}
+.cell.on{opacity:1;border-color:var(--ac);background:var(--chip);box-shadow:var(--sh)}
+.cell .cid{font-family:var(--mono);font-size:10.5px;color:var(--mu)}
+.cell .cn{font-weight:650;font-size:12.4px;margin-top:2px}
+.cell.expl .cn{color:var(--warn)}
+.vizbox{border:1px solid var(--line);border-radius:11px;padding:14px;overflow-x:auto;margin:12px 0}
+.vizbox h4{margin:0 0 3px;font-size:13.4px}.vizbox .desc{font-size:11.3px;color:var(--mu);margin:0 0 10px}
+svg{display:block;max-width:100%}
+.bar{display:grid;grid-template-columns:180px 1fr 62px;gap:9px;align-items:center;font-size:12px;margin:6px 0}
+.bar .tr{height:13px;background:var(--sf2);border-radius:4px;overflow:hidden}
+.bar .fi{height:100%;border-radius:4px;background:var(--ac)}
+.bar .v{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--ink2)}
+@media(max-width:640px){.bar{grid-template-columns:118px 1fr 54px;font-size:11.2px}}
+.note{background:var(--chip);border-left:4px solid var(--ac);border-radius:0 9px 9px 0;
+ padding:10px 14px;font-size:12.6px;color:var(--ink2);margin:12px 0}
+.note.warn{background:color-mix(in srgb,var(--warn) 6%,var(--sf));border-left-color:var(--warn)}
+details{border:1px solid var(--line);border-radius:9px;padding:0 13px;margin:9px 0}
+summary{cursor:pointer;padding:10px 0;font-weight:650;font-size:13px}
+.mono{font-family:var(--mono);font-size:11.6px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-size:11.3px;color:var(--mu)}
+@media print{.top,.tabs{display:none}.panel{display:block!important;border:none;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">A-RSI AuditStudio <small>研究可复现性审计平台</small></div>
+  <span class="badge" id="verBadge">MVP v26</span>
+  <div class="spacer"></div>
+  <span class="badge" id="kernelBadge">内核待检</span>
+  <button class="btn" id="themeBtn">◐ 主题</button>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-p="p1">① 协议校验台</button>
+  <button class="tab" data-p="p2">② 一手事实核查</button>
+  <button class="tab" data-p="p3">③ 报告生成</button>
+  <button class="tab" data-p="p4">④ 内核自检</button>
+</div>
+<div class="wrap">
+
+<!-- ============ ① 协议校验台 ============ -->
+<section class="panel on" id="p1">
+<div class="grid">
+  <div class="card">
+    <h3>实验配置</h3>
+    <label class="f">δ_min 基准（看数据前写死）</label>
+    <select id="fBasis"></select>
+    <div class="hint" id="basisHint"></div>
+    <label class="f">δ_design（设计情景，非估计）</label>
+    <select id="fDesign">
+      <option value="0">0 · 标称乐观点</option>
+      <option value="0.085" selected>0.085 · δ_min/2（推荐）</option>
+      <option value="0.0942">0.0942 · v8 原型观测（仅对照）</option>
+    </select>
+    <label class="f">σ 情景（Q.3 plateau check）</label>
+    <select id="fSigma"></select>
+    <label class="f">预算 B（每策略臂数）</label>
+    <input type="number" id="fBudget" value="550" min="1" max="20000" step="1">
+    <label class="f">α 方案（n ≥ 207 必填）</label>
+    <select id="fAlpha">
+      <option value="">未声明</option>
+      <option value="现状（两终点各 0.05）">现状（各 0.05）</option>
+      <option value="分割（各 0.025，严格 FWER=0.05）" selected>分割（各 0.025）</option>
+    </select>
+    <label class="f">90% CI（配对差 δ）</label>
+    <div style="display:flex;gap:6px"><input type="number" id="f90a" value="0.02" step="0.01"><input type="number" id="f90b" value="0.08" step="0.01"></div>
+    <label class="f">95% CI（配对差 δ）</label>
+    <div style="display:flex;gap:6px"><input type="number" id="f95a" value="0.01" step="0.01"><input type="number" id="f95b" value="0.09" step="0.01"></div>
+    <div style="margin-top:13px">
+      <label class="chk"><input type="checkbox" id="cV8"> 用 v8 原型 CI 作先验（禁止）</label>
+      <label class="chk"><input type="checkbox" id="cTwoCI" checked> 90%/95% CI 双报</label>
+      <label class="chk"><input type="checkbox" id="cCells" checked> 6 格显式枚举 + V26</label>
+      <label class="chk"><input type="checkbox" id="cC16" checked> C1–C6 契约证据</label>
+      <label class="chk"><input type="checkbox" id="cSeed" checked> 配对种子覆盖显式报告</label>
+      <label class="chk"><input type="checkbox" id="cEst" checked> E_timing / E_headline 分层</label>
+      <label class="chk"><input type="checkbox" id="cP90" checked> 预算按 p90/p95 留余量</label>
+      <label class="chk"><input type="checkbox" id="cLint" checked> 24 条报告 lint</label>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:15px;flex-wrap:wrap">
+      <button class="btn pri" id="btnRun">运行校验</button>
+      <button class="btn" id="btnReset">载入种子案例</button>
+    </div>
+    <div class="hint" id="runNote">种子案例：A-RSI − Fixed-5，δ_design=0.085，σ≈0.4635，B=550。</div>
+  </div>
+
+  <div>
+    <div class="cards" id="kpis"></div>
+    <div class="note warn" id="gateNote"></div>
+
+    <h2 class="sec">预算曲面 n(δ, σ)</h2>
+    <div class="vizbox"><h4>达到 80% TOST power 所需每策略臂数</h4>
+      <p class="desc">σ 用 95% CI 上界（R6=73 臂）传播 · 点击格子载入对应 δ 情景与 σ 情景</p>
+      <div id="surface"></div>
+      <div class="hint">σ 上界 ×1.77 使 n ×2.85；δ_design 0→0.085 使 n ×2.9 —— 两条轴同等重要。</div>
+    </div>
+
+    <div class="vizbox"><h4>TOST power 曲线（当前 σ 上界）</h4>
+      <p class="desc">三条 δ_true 曲线 · 虚线为 80% 目标 · 竖线为当前预算 B</p>
+      <div id="powerCurve"></div>
+    </div>
+
+    <h2 class="sec">20 条 pre-flight 检查</h2>
+    <div id="pfOut"></div>
+
+    <h2 class="sec">6 格判定分区</h2>
+    <div class="cells" id="cellOut"></div>
+    <div class="note" id="cellNote"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ ② 一手事实核查 ============ -->
+<section class="panel" id="p2">
+  <div class="note"><b>种子案例</b>：arXiv:2610.38568 · A-RSI。以下事实全部来自一手 PDF / abs 页快照 / 协议产物；
+   标「动态占位符」的字段不作空值或否定性断言。此页只读，不联网。</div>
+  <h2 class="sec">abs 页主张核验（A1–A8）</h2>
+  <div class="note" id="coverageNote"></div>
+  <div id="absClaims"></div>
+  <div class="note warn" id="contrastNote"></div>
+  <h2 class="sec">冻结预注册 → 当前协议：16 条取代清单</h2>
+  <div class="note warn" id="reconNote"></div>
+  <div id="reconTable"></div>
+  <h2 class="sec">14 条充分性判据矩阵</h2>
+  <div id="adequacy"></div>
+  <h2 class="sec">一手事实库分组</h2>
+  <div id="factGroups"></div>
+</section>
+
+<!-- ============ ③ 报告生成 ============ -->
+<section class="panel" id="p3">
+  <div class="note"><b>交付形态</b>：把当前配置、pre-flight、判定格与预算曲面导出为
+   <b>单文件自包含 HTML 报告</b>（零外部请求，可离线打开与分享）。不改任何冻结文件、不重跑训练。</div>
+  <div class="cards" id="reportKpis"></div>
+  <h2 class="sec">导出前检查</h2>
+  <div id="exportLint"></div>
+  <div style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap">
+    <button class="btn pri" id="btnExport">生成并下载自包含报告</button>
+    <button class="btn" id="btnPreview">预览报告摘要</button>
+  </div>
+  <div id="preview"></div>
+  <h2 class="sec">报告纪律（必须随报告一起说）</h2>
+  <div id="discipline"></div>
+</section>
+
+<!-- ============ ④ 内核自检 ============ -->
+<section class="panel" id="p4">
+  <div class="note warn"><b>为什么要有这一页</b>：产品化把计算内核从 Python 搬到浏览器 JS。
+   本页用 <b>Python 一手内核实算的期望值网格</b>（<code>results/v26/expected_kernel.json</code>）
+   逐格对标 JS 内核，拦住「文档 → 产品」的口径迁移（R3 家族第六形态）。
+   <b>数字不写死在 UI 里</b>，全部来自期望值文件。</div>
+  <div class="cards" id="selfKpis"></div>
+  <div style="margin:14px 0"><button class="btn pri" id="btnSelf">运行内核交叉核验</button></div>
+  <div id="selfOut"></div>
+  <h2 class="sec">已发现并修掉的内核漂移</h2>
+  <div id="kernelFindings"></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>/*__KERNEL__*/</script>
+<script>window.MVP_DATA=/*__DATA__*/;</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

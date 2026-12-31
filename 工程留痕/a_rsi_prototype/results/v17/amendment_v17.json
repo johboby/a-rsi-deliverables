@@ -1,0 +1,81 @@
+{
+  "schema": "A-RSI comprehensive audit amendment v17",
+  "scope": "全案（十六轮 + P2 执行包）横切审查，非新增局部实验",
+  "prereg_v10_hash_unchanged": "dfe29ca653d5d60b",
+  "p2_prereg_hash_unchanged": "85fa3ded8fbbf9ac",
+  "previous_amendments_still_valid": [
+    "v11 G1",
+    "v12 统计层",
+    "v13 功效层",
+    "v14 统一协议",
+    "v15 TOST 勘误",
+    "v16 溯源与互斥边界"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "跨门口径串用",
+      "detail": "G3 superiority 阈值 0.314016 被写进走 G_eq 路径的 P2 配置",
+      "fix": "拆两套决策门限表 + P17 断言"
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "title": "档位 verdict 只看 δ_true=0",
+      "detail": "4 个『可交付』格子在观测 δ 下 power 0.378–0.729",
+      "fix": "双口径 verdict + README 拆维度"
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "title": "分析管线 se 口径混用",
+      "detail": "样本 sd 的 CI 判定与理论 σ 的 power 并列，同一报告自相矛盾",
+      "fix": "se_basis 标注 + power 降级为设计上下文 + 一致性警示"
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "title": "方向性遗漏",
+      "detail": "mean=-0.30 落『探索性』，+0.30 落『确认性（阳性）』",
+      "fix": "补第五分支『确认性（反向优势）』+ V21 lint"
+    },
+    {
+      "id": "F5",
+      "severity": "high",
+      "title": "缺跨文件数字契约",
+      "detail": "config_lock 143 条只覆盖论文一手事实，协议级数字无自动断言",
+      "fix": "consistency_v17.py 13 组契约可复跑 + V22 lint"
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "title": "陈旧文档未标记",
+      "detail": "A_RSI_迭代改进报告.md 是第二轮历史报告，含已校正的 +3.28",
+      "fix": "加作废头注 + 总览卡列历史文档清单"
+    }
+  ],
+  "verified_ok": [
+    "analyze_p2.holm 与标准 Holm step-down：4 组 p 值的 p_holm / reject 完全一致",
+    "analyze_p2 对 tost_power_correct 的实参顺序 (delta_min, sigma_train, n, delta_true) 正确",
+    "run_p2.decide_refresh 已为同池内 w vs w−2 比较（换池重置 pool_windows）",
+    "preflight_p2 的 16 项配置校验为 compliant 16/16，配置 hash 可复算",
+    "dryrun 的 C2 负例（注入 val_score）被正确拦截，三流嵌套校验生效",
+    "冻结 prereg_v10 hash 与 P2 预注册 hash 在四处引用中一致"
+  ],
+  "digital_contract": {
+    "size": 13,
+    "status": "consistent",
+    "failed": []
+  },
+  "changes": {
+    "A1": "新建全案数字契约 consistency_v17.py（13 组当前有效数字可复跑断言）",
+    "A2": "修复 analyze_p2：五分支 / se_basis / design_power_context / 口径警示",
+    "A3": "修复 p2_config：拆 G3 与 G_eq 两套门限表，r6_note 加适用路径限定",
+    "A4": "修复 README Phase 1：σ 情景与 δ_true 敏感性拆维度，双口径 verdict",
+    "A5": "协议升级 v17：18 pre-flight / 22 lint；统计契约对 P2 冻结预注册零变更",
+    "A6": "陈旧文档加作废头注；总览卡新增历史文档清单与执行态索引"
+  },
+  "statistical_contract_invariant": "v17 相对 v16 **不改**：δ_min=0.17、主对比 A-RSI − Fixed-5、固定序列顺序、TOST z=2.926405、α 方案 hierarchical_fourth_branch、四条判定规则、停跑条件、C1–C6。第五分支只新增负向大效应的归类，不改变任何已冻结的拒绝域或 α 分配。由 `assert_statistical_contract_unchanged()` 逐字段比对。",
+  "discipline": "v1–v16 工程文件与历史 JSON 保留原样留痕；本轮只新增 v17 模块、修订 P2 执行包（当前有效工程）并在报告里逐项列改动。P2 预注册 prereg_p2.json 不改写（hash 不变），因 v17 对其统计契约零变更。"
+}

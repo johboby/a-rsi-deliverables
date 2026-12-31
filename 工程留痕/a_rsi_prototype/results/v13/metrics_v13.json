@@ -1,0 +1,532 @@
+{
+  "config": {
+    "delta_observed": 0.0942,
+    "delta_min": 0.17,
+    "sigma_scenarios": [
+      0.2626,
+      0.4635,
+      1.7282
+    ],
+    "B_arms": 51,
+    "B_arms_reuse": 48,
+    "prereg_hash": "dfe29ca653d5d60b",
+    "generated_at": "2026-12-11 12:30:16 UTC+08:00"
+  },
+  "q3_selfcheck": {
+    "s_point": 0.4635,
+    "n_seeds": 4,
+    "df": 3,
+    "chi2_lo": 0.215795,
+    "chi2_hi": 9.348404,
+    "reconstructed_ci": [
+      0.2626,
+      1.7282
+    ],
+    "q3_ci": [
+      0.2626,
+      1.7282
+    ],
+    "matches": true,
+    "interpretation": "逐位吻合 ⇒ v12 的 χ² 上界公式与 Q.3 一手区间一致；且四种子给出的确实是 plateau check 的 σ 区间，不是主训练臂终点方差（后者 n 应为训练臂数而非 4）"
+  },
+  "multiplicity": {
+    "delta": 0.0942,
+    "sigma_train": 0.4635,
+    "n_family": 5,
+    "rows": [
+      {
+        "scheme": "primary 独享 α=0.05（固定序列，推荐）",
+        "alpha": 0.05,
+        "z": 2.8016,
+        "n_per_arm": 406,
+        "ratio_to_primary": 1.0
+      },
+      {
+        "scheme": "α/2",
+        "alpha": 0.025,
+        "z": 3.083,
+        "n_per_arm": 492,
+        "ratio_to_primary": 1.2118
+      },
+      {
+        "scheme": "α/4",
+        "alpha": 0.0125,
+        "z": 3.3393,
+        "n_per_arm": 577,
+        "ratio_to_primary": 1.4212
+      },
+      {
+        "scheme": "α/5（把 primary 塞进 Holm family）",
+        "alpha": 0.01,
+        "z": 3.4175,
+        "n_per_arm": 604,
+        "ratio_to_primary": 1.4877
+      }
+    ],
+    "finding": "前轮把预设 primary（A-RSI − Fixed-5）也放进 5 个对比的 Holm family，最严档 α=0.01 会把 n 从 406 抬到 604（×1.488）。这是无谓损失：固定序列检验让 primary 独享 α=0.05，只有它显著才依次检 4 个 secondary，family 结构更清晰且省 1.488 倍。",
+    "recommendation": "amendment v13：R1 明确「单一 primary + 4 个 secondary 固定序列」；primary 用 α=0.05 双尾，secondary 按 Holm 在剩余 4 个上做；不改主终点、不改 δ、不改 σ。",
+    "caveat": "固定序列要求预注册写死检验顺序；顺序事后调整会破坏 FWER"
+  },
+  "posthoc_power": {
+    "sigma_train": 0.4635,
+    "rows": [
+      {
+        "delta": 0.0083,
+        "n_per_arm": 52246,
+        "is_observed": false,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 0.0534,
+        "n_per_arm": 1263,
+        "is_observed": false,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 0.0616,
+        "n_per_arm": 949,
+        "is_observed": false,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 0.0942,
+        "n_per_arm": 406,
+        "is_observed": true,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 0.17,
+        "n_per_arm": 125,
+        "is_observed": false,
+        "is_noise_floor": true
+      },
+      {
+        "delta": 0.25,
+        "n_per_arm": 58,
+        "is_observed": false,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 0.5,
+        "n_per_arm": 15,
+        "is_observed": false,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 1.0,
+        "n_per_arm": 4,
+        "is_observed": false,
+        "is_noise_floor": false
+      },
+      {
+        "delta": 3.27,
+        "n_per_arm": 1,
+        "is_observed": false,
+        "is_noise_floor": false
+      }
+    ],
+    "observed_delta": 0.0942,
+    "observed_delta_ci": [
+      0.0752,
+      0.113
+    ],
+    "finding": "406 次/臂是用 v8 观测到的 δ=0.0942 反算的。在已知 Holm 后 0/5 不显著之后，post-hoc power 与 p 值单调对应，不提供独立信息（Hoenig & Heisey 的经典结论）。功效只对**预设的 δ_min** 有意义；表中 n 随 δ 从 52,246 落到 1，说明「406」不是稳健计划数字。",
+    "reframe": "把问题从『要跑多少次』翻转为『这个预算能回答什么』→ MDE"
+  },
+  "mde_table": {
+    "sigmas": [
+      0.2626,
+      0.4635,
+      1.7282
+    ],
+    "budgets": [
+      3,
+      10,
+      48,
+      51,
+      99,
+      100,
+      200,
+      406
+    ],
+    "rows": [
+      {
+        "sigma_train": 0.2626,
+        "budget": 3,
+        "mde_80pct": 0.6606
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 10,
+        "mde_80pct": 0.3618
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 48,
+        "mde_80pct": 0.1652
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 51,
+        "mde_80pct": 0.1602
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 99,
+        "mde_80pct": 0.115
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 100,
+        "mde_80pct": 0.1144
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 200,
+        "mde_80pct": 0.0809
+      },
+      {
+        "sigma_train": 0.2626,
+        "budget": 406,
+        "mde_80pct": 0.0568
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 3,
+        "mde_80pct": 1.0953
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 10,
+        "mde_80pct": 0.5999
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 48,
+        "mde_80pct": 0.2738
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 51,
+        "mde_80pct": 0.2657
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 99,
+        "mde_80pct": 0.1907
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 100,
+        "mde_80pct": 0.1897
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 200,
+        "mde_80pct": 0.1341
+      },
+      {
+        "sigma_train": 0.4635,
+        "budget": 406,
+        "mde_80pct": 0.0942
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 3,
+        "mde_80pct": 3.9628
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 10,
+        "mde_80pct": 2.1705
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 48,
+        "mde_80pct": 0.9907
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 51,
+        "mde_80pct": 0.9611
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 99,
+        "mde_80pct": 0.6898
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 100,
+        "mde_80pct": 0.6864
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 200,
+        "mde_80pct": 0.4853
+      },
+      {
+        "sigma_train": 1.7282,
+        "budget": 406,
+        "mde_80pct": 0.3406
+      }
+    ],
+    "b_arms": 51,
+    "b_arms_reuse": 48,
+    "key_readings": {
+      "B_51_arms_sigma_point": 0.2657,
+      "B_51_arms_sigma_low": 0.1602,
+      "200_arms_sigma_point": 0.1341,
+      "200_arms_sigma_low": 0.0809
+    },
+    "interpretation": "B 档 51 臂在 σ=0.4635 下 MDE=0.2657；若 σ 收窄到 0.2626，MDE=0.1602 **已小于 §26 的 0.17**。也就是说 σ 是否收窄，直接决定 B 档预算能不能回答『选时优势是否大于测量噪声』——这比『需要 406 次』有用得多。"
+  },
+  "joint_conservative": {
+    "delta_low": 0.0752,
+    "delta_point": 0.0942,
+    "rows": [
+      {
+        "s_obs": 0.2626,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.4794,
+        "n_point_delta_point_sigma": 148,
+        "n_point_delta_upper_sigma": 433,
+        "n_joint_conservative": 679
+      },
+      {
+        "s_obs": 0.2626,
+        "n_r6": 100,
+        "sigma_ci_upper": 0.3051,
+        "n_point_delta_point_sigma": 148,
+        "n_point_delta_upper_sigma": 191,
+        "n_joint_conservative": 299
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 10,
+        "sigma_ci_upper": 0.8462,
+        "n_point_delta_point_sigma": 406,
+        "n_point_delta_upper_sigma": 1293,
+        "n_joint_conservative": 2028
+      },
+      {
+        "s_obs": 0.4635,
+        "n_r6": 362,
+        "sigma_ci_upper": 0.5,
+        "n_point_delta_point_sigma": 406,
+        "n_point_delta_upper_sigma": 468,
+        "n_joint_conservative": 735
+      }
+    ],
+    "finding": "把 δ 的 CI 下界 0.0752 与 σ 的 CI 上界联合代入，n 从 406 涨到 299~2,028：679（s=0.2626,n_R6=10）、299（s=0.2626,n_R6=100）、735（s=0.4635,n_R6=362）、2,028（s=0.4635,n_R6=10）。点估计口径系统性低估所需算力。",
+    "ssr_warning": "δ 与 σ 都来自同一批 v8 原型；真实栈若用同一批训练臂既估 σ（R6）又读终点（R1），构成内部 pilot 的样本量重估（SSR），会扰动 type I error。处置：blinded SSR（只用合并方差、不看组间标签）或独立 R6 队列；功效表须声明 σ 的来源队列。"
+  },
+  "equivalence": {
+    "delta_min": 0.17,
+    "delta_min_source": "§26 同权重两次评测差 0.17（测量分辨率）",
+    "alpha": 0.05,
+    "ci_reported": "90% CI（双单侧各 5%）",
+    "test": "TOST 双单侧等效性",
+    "hypotheses": {
+      "H0": "|δ| ≥ 0.17",
+      "H1": "|δ| < 0.17"
+    },
+    "rows": [
+      {
+        "sigma_train": 0.2626,
+        "rho": 0.0,
+        "sd_diff": 0.4084,
+        "n_per_arm": 36,
+        "power_at_B_51": 0.9078
+      },
+      {
+        "sigma_train": 0.2626,
+        "rho": 0.3,
+        "sd_diff": 0.3542,
+        "n_per_arm": 27,
+        "power_at_B_51": 0.9627
+      },
+      {
+        "sigma_train": 0.2626,
+        "rho": 0.5,
+        "sd_diff": 0.3128,
+        "n_per_arm": 21,
+        "power_at_B_51": 0.9873
+      },
+      {
+        "sigma_train": 0.2626,
+        "rho": 0.9,
+        "sd_diff": 0.2066,
+        "n_per_arm": 10,
+        "power_at_B_51": 1.0
+      },
+      {
+        "sigma_train": 0.4635,
+        "rho": 0.0,
+        "sd_diff": 0.6772,
+        "n_per_arm": 99,
+        "power_at_B_51": 0.5588
+      },
+      {
+        "sigma_train": 0.4635,
+        "rho": 0.3,
+        "sd_diff": 0.5742,
+        "n_per_arm": 71,
+        "power_at_B_51": 0.6807
+      },
+      {
+        "sigma_train": 0.4635,
+        "rho": 0.5,
+        "sd_diff": 0.4937,
+        "n_per_arm": 53,
+        "power_at_B_51": 0.7923
+      },
+      {
+        "sigma_train": 0.4635,
+        "rho": 0.9,
+        "sd_diff": 0.2681,
+        "n_per_arm": 16,
+        "power_at_B_51": 0.998
+      },
+      {
+        "sigma_train": 1.7282,
+        "rho": 0.0,
+        "sd_diff": 2.4499,
+        "n_per_arm": 1285,
+        "power_at_B_51": 0.1252
+      },
+      {
+        "sigma_train": 1.7282,
+        "rho": 0.3,
+        "sd_diff": 2.0519,
+        "n_per_arm": 901,
+        "power_at_B_51": 0.1461
+      },
+      {
+        "sigma_train": 1.7282,
+        "rho": 0.5,
+        "sd_diff": 1.7365,
+        "n_per_arm": 646,
+        "power_at_B_51": 0.1721
+      },
+      {
+        "sigma_train": 1.7282,
+        "rho": 0.9,
+        "sd_diff": 0.7914,
+        "n_per_arm": 134,
+        "power_at_B_51": 0.4559
+      }
+    ],
+    "headline": {
+      "sigma_point_rho0_n": 99,
+      "sigma_low_rho0_n": 36,
+      "superiority_n": 406,
+      "B_51_power_sigma_point": 0.5588,
+      "B_51_power_sigma_low": 0.9078
+    },
+    "interpretation": "superiority（H0: δ≤0）用观测 δ=0.0942 需 406 次/臂；等效性（H0: |δ|≥0.17）在 σ=0.4635、ρ=0 下只需 99 次/臂，σ 收窄到 0.2626 时 B 档 51 臂即有 90.8% power。**结题不等于没跑出来**：可以交付一条预先定义、可检验的阴性结论。",
+    "caveat": "等效性 ≠ 选时无用；只等于「当前测量精度下检测不到 ≥0.17 的优势」。δ_min 必须在看数据前由外部依据定死（此处用 §26 一手测量分辨率），事后按结果调整 δ_min 会让结论失效。ρ 未实测前一律用 ρ=0。"
+  },
+  "r6_refinement": {
+    "sigma_upper_target": 0.314016,
+    "budget_arms": 200,
+    "rows": [
+      {
+        "s_obs": 0.2,
+        "min_n_r6": 16,
+        "asymptotic_upper": 0.2
+      },
+      {
+        "s_obs": 0.2626,
+        "min_n_r6": 73,
+        "asymptotic_upper": 0.2626
+      },
+      {
+        "s_obs": 0.3,
+        "min_n_r6": 966,
+        "asymptotic_upper": 0.3
+      },
+      {
+        "s_obs": 0.4635,
+        "min_n_r6": null,
+        "asymptotic_upper": 0.4635
+      },
+      {
+        "s_obs": 1.7282,
+        "min_n_r6": null,
+        "asymptotic_upper": 1.7282
+      }
+    ],
+    "interpretation": "v12 说「R6 ≥~100 独立臂」是估算；精算为：要使 σ_CI_upper ≤ 0.314016（200 臂预算允许的上界），s=0.2626 需 73 臂、s=0.30 需 966 臂、s=0.4635 无解。σ≥0.314016 时 C 档 superiority 永远不可负担。"
+  },
+  "negative_prereg": {
+    "schema": "A-RSI negative-result preregistration v13 / separate from frozen prereg_v10",
+    "prereg_hash_unchanged": "dfe29ca653d5d60b",
+    "prior_amendments_still_valid": [
+      "G1 amendment v11 (C0–C3)",
+      "statistical amendment v12 (G2/G3)"
+    ],
+    "rationale": "v12 结论是「结题是默认结局」但未定义结题交付什么。v13 把「不显著」改写为一条预先定义、可检验、可发表的等效性结论，使零算力/低算力档位也有可交付的科学输出。",
+    "primary_superiority_endpoint": {
+      "comparison": "A-RSI − Fixed-5",
+      "alpha": 0.05,
+      "sided": "two-sided",
+      "multiplicity": "固定序列：primary 独享 α；4 个 secondary 依次 Holm",
+      "delta_for_power": "不得使用观测 δ；按预设 δ_min 或报告 MDE",
+      "status_if_underpowered": "标为探索性，不宣称 superiority"
+    },
+    "equivalence_endpoint": {
+      "hypotheses": {
+        "H0": "|δ| ≥ 0.17",
+        "H1": "|δ| < 0.17"
+      },
+      "delta_min": 0.17,
+      "delta_min_source": "§26 同权重两次评测差 0.17（测量分辨率）",
+      "test": "TOST 双单侧等效性",
+      "alpha": 0.05,
+      "ci": "90% CI（双单侧各 5%）",
+      "n_per_arm_rho0_sigma_point": 99,
+      "n_per_arm_rho0_sigma_low": 36,
+      "rho_policy": "ρ 未实测前用 ρ=0；由 R6 同 seed 配对臂实测",
+      "decision_rules": [
+        "90% CI 完全落在 (−0.17, 0.17) → 交付「等效性成立」",
+        "90% CI 跨过任一边界 → 交付「不确定」，不宣称 superiority",
+        "90% CI 完全落在 (0.17, ∞) → 交付「优势 ≥0.17」并转 superiority"
+      ],
+      "interpretation_limit": "等效性 ≠ 选时无用；只等于「当前测量精度下检测不到 ≥0.17 的优势」。δ_min 必须在看数据前由外部依据定死（此处用 §26 一手测量分辨率），事后按结果调整 δ_min 会让结论失效。ρ 未实测前一律用 ρ=0。"
+    },
+    "reporting_additions": [
+      "MDE（给定预算与实测 σ 下 80% power 可检出效应）",
+      "δ 的 95% CI 与 σ 的 95% CI 上界，联合保守 n",
+      "σ 的来源队列（是否 blinded SSR / 独立 R6 队列）",
+      "ρ 的点估计与 CI；未取得则用 ρ=0",
+      "结论分级仍为三级：确认性 / 探索性 / 不可测；等效性结论作为「确认性（阴性）」子类登记"
+    ],
+    "scope": "只新增阴性结论终点与多重性口径；不改主终点、不改档位、不改六个 RQ、不重算 prereg hash、不改动 v1–v12 任何结果",
+    "note": "冻结后变更走独立文件，保持可追溯（v11/v12/v13 同一纪律）"
+  },
+  "amendment": {
+    "schema": "A-RSI power/multiplicity amendment v13",
+    "supersedes": [
+      "prereg_v10.json statistics.multiplicity",
+      "plan_v10 power 表的 δ 口径说明"
+    ],
+    "prereg_hash_unchanged": "dfe29ca653d5d60b",
+    "v11_v12_still_valid": true,
+    "changes": {
+      "C1_multiplicity": "amendment v13：R1 明确「单一 primary + 4 个 secondary 固定序列」；primary 用 α=0.05 双尾，secondary 按 Holm 在剩余 4 个上做；不改主终点、不改 δ、不改 σ。",
+      "C2_posthoc_power": "删除「用观测 δ=0.0942 反算所需 n」作为计划数字的表述；改为按预设 δ_min 算功效 + 按预算报告 MDE",
+      "C3_ssr": "δ 与 σ 都来自同一批 v8 原型；真实栈若用同一批训练臂既估 σ（R6）又读终点（R1），构成内部 pilot 的样本量重估（SSR），会扰动 type I error。处置：blinded SSR（只用合并方差、不看组间标签）或独立 R6 队列；功效表须声明 σ 的来源队列。",
+      "R6_refinement": "v12 说「R6 ≥~100 独立臂」是估算；精算为：要使 σ_CI_upper ≤ 0.314016（200 臂预算允许的上界），s=0.2626 需 73 臂、s=0.30 需 966 臂、s=0.4635 无解。σ≥0.314016 时 C 档 superiority 永远不可负担。"
+    },
+    "things_not_changed": [
+      "主终点 S32 Macro11",
+      "primary 对比 Fixed-5",
+      "tier B 51/48 臂",
+      "六个 RQ",
+      "G1 C0–C3",
+      "G2 描述性门",
+      "G3' 保守 n 判据"
+    ]
+  }
+}

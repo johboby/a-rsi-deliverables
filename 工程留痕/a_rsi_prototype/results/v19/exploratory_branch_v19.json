@@ -1,0 +1,16 @@
+{
+  "label": "探索性：显著非零但 90%CI 跨等效边界",
+  "status": "exploratory_not_confirmatory",
+  "registered_in_protocol": "v19 首次登记（代码 v16 起已存在，未登记）",
+  "condition": "95%CI 排除 0（方向可靠非零），且 90%CI 既不在 (−Δ,Δ) 内、也未整体越过 ±Δ",
+  "why_it_matters": "δ_true 恰在 δ_min 边界附近时最可能落入此格；第十七轮 F4 只补了反向优势，未补这个中间带",
+  "must_not": [
+    "不得当作确认性主结论",
+    "不得与等效性/优势结论并列报出",
+    "不得据此声称 A-RSI 优于或等价于 Fixed-5"
+  ],
+  "n_branches_confirmatory": 5,
+  "n_branches_total": 6,
+  "partition": "5 条 decision_rules（确认性/不确定）+ 1 条探索性兜底 = 完备划分",
+  "decision_rules_text_unchanged": true
+}

@@ -1,0 +1,102 @@
+{
+  "arm_id": "A-RSI",
+  "seed": 303,
+  "pool_spec": {
+    "pool_size": 400
+  },
+  "training_rollout_tokens": 4096,
+  "synthetic": true,
+  "synthetic_tag": "SYNTHETIC_PLACEHOLDER — NOT EXPERIMENT RESULTS",
+  "windows": [
+    {
+      "w": 1,
+      "pool_id": "P0",
+      "U_corr": 193,
+      "U_ct": 207,
+      "U_full": 219,
+      "a_w": 0.52,
+      "optimizer_steps_ok": 100,
+      "out_of": 100,
+      "reward_components": {
+        "correctness": 0.6,
+        "termination": 0.3,
+        "format": 0.1
+      }
+    },
+    {
+      "w": 2,
+      "pool_id": "P0",
+      "U_corr": 173,
+      "U_ct": 187,
+      "U_full": 199,
+      "a_w": 0.532,
+      "optimizer_steps_ok": 100,
+      "out_of": 100,
+      "reward_components": {
+        "correctness": 0.6,
+        "termination": 0.3,
+        "format": 0.1
+      }
+    },
+    {
+      "w": 3,
+      "pool_id": "P0",
+      "U_corr": 153,
+      "U_ct": 167,
+      "U_full": 179,
+      "a_w": 0.544,
+      "optimizer_steps_ok": 100,
+      "out_of": 100,
+      "reward_components": {
+        "correctness": 0.6,
+        "termination": 0.3,
+        "format": 0.1
+      }
+    },
+    {
+      "w": 4,
+      "pool_id": "P0",
+      "U_corr": 133,
+      "U_ct": 147,
+      "U_full": 159,
+      "a_w": 0.556,
+      "optimizer_steps_ok": 100,
+      "out_of": 100,
+      "reward_components": {
+        "correctness": 0.6,
+        "termination": 0.3,
+        "format": 0.1
+      }
+    },
+    {
+      "w": 5,
+      "pool_id": "P0",
+      "U_corr": 113,
+      "U_ct": 127,
+      "U_full": 139,
+      "a_w": 0.568,
+      "optimizer_steps_ok": 100,
+      "out_of": 100,
+      "reward_components": {
+        "correctness": 0.6,
+        "termination": 0.3,
+        "format": 0.1
+      }
+    },
+    {
+      "w": 6,
+      "pool_id": "P0",
+      "U_corr": 93,
+      "U_ct": 107,
+      "U_full": 119,
+      "a_w": 0.58,
+      "optimizer_steps_ok": 100,
+      "out_of": 100,
+      "reward_components": {
+        "correctness": 0.6,
+        "termination": 0.3,
+        "format": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "A-RSI first-hand provenance & exclusivity amendment v16",
+  "prereg_hash_unchanged": "dfe29ca653d5d60b",
+  "prior_amendments_still_valid": [
+    "G1 v11",
+    "统计层 v12",
+    "功效层 v13",
+    "统一协议 v14",
+    "TOST 勘误 v15"
+  ],
+  "status": "v16 为当前有效版；v13–v15 的 δ CI 与互斥性结论有边界修正",
+  "corrections": {
+    "G1_delta_ci": {
+      "was": [
+        0.0752,
+        0.113
+      ],
+      "now": [
+        0.0835,
+        0.105
+      ],
+      "source": "results/v8/metrics_v8.json :: e25_identifying_timing.comparisons[A-RSI − Fixed-5]",
+      "width_ratio": 1.7581,
+      "joint_n_reduction_pct": "~19%",
+      "also_note": "该 CI 属原型层，不可当真实栈先验（G3）"
+    },
+    "G2_exclusivity": {
+      "was": "两拒绝域互斥，FWER 不叠加，无需 Bonferroni（v14）",
+      "now": "只在 n < 206.19 成立；n ≥ 207 时重叠",
+      "mc_evidence": {
+        "n_400_both": 0.5194,
+        "n_692_both": 0.8581,
+        "n_136_both": 0.0
+      },
+      "new_branch": "确认性（小但显著）"
+    },
+    "G3_prior": {
+      "was": "δ_true 敏感性用 v8 观测值 0.0942 与 CI",
+      "now": "先验须声明 DGP 来源；v8 原型先验不可迁移到真实栈",
+      "sd_ratio": 52.7,
+      "shrink_v8_narrow_n200": 0.0089
+    },
+    "G4_contract": {
+      "was": "纯统计协议，18 条 lint",
+      "now": "统计 + 系统契约双轨，新增 C1–C6",
+      "n_gaps": 6
+    }
+  },
+  "new_reporting_checks": [
+    "V19 一手 CI 溯源",
+    "V20 系统契约 C1–C6"
+  ],
+  "new_preflight_checks": [
+    "P13 先验 DGP 来源",
+    "P14 互斥临界 n",
+    "P15 第四分支优先级",
+    "P16 系统契约冻结"
+  ],
+  "scope": "只做一手溯源、互斥边界、先验可迁移性、契约对齐与协议升级；不改主终点、不改六个 RQ、不改冻结预注册、不改动 v1–v15 工程文件（留痕）",
+  "discipline": "v13/v14/v15 的 TOST 数字作废（v15 已声明）；本轮进一步修正v13–v15 的 δ CI 引用与 v14 互斥性结论的适用边界。历史自检保留旧断言；当前有效数字以 v16 为准。"
+}

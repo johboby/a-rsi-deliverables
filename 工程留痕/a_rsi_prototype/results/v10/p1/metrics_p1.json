@@ -1,0 +1,1117 @@
+{
+  "config": {
+    "seed": 20261028,
+    "n_windows": 8,
+    "epsilon": 1e-09,
+    "lambda_fmt": 0.1,
+    "lambda_stop": 0.3,
+    "generated_at": "2026-12-11 10:58:00 UTC+08:00"
+  },
+  "p1_windows": [
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 363,
+          "U_full": 363,
+          "U_ct": 268,
+          "U_corr": 206
+        },
+        "ct_resample": {
+          "n_kept": 268,
+          "U_full": 268,
+          "U_ct": 268,
+          "U_corr": 206
+        },
+        "corr_only": {
+          "n_kept": 206,
+          "U_full": 206,
+          "U_ct": 206,
+          "U_corr": 206
+        }
+      },
+      "format_extra_groups": 95,
+      "ct_rescued_groups": 62,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": 0.000275,
+      "cov_ct_fmt_min": -0.0234375,
+      "cov_ct_fmt_max": 0.01875,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.31716417910447764,
+      "window": 1
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 376,
+          "U_full": 376,
+          "U_ct": 305,
+          "U_corr": 252
+        },
+        "ct_resample": {
+          "n_kept": 305,
+          "U_full": 305,
+          "U_ct": 305,
+          "U_corr": 252
+        },
+        "corr_only": {
+          "n_kept": 252,
+          "U_full": 252,
+          "U_ct": 252,
+          "U_corr": 252
+        }
+      },
+      "format_extra_groups": 71,
+      "ct_rescued_groups": 53,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": -4.297e-05,
+      "cov_ct_fmt_min": -0.0140625,
+      "cov_ct_fmt_max": 0.0125,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.4426229508196721,
+      "window": 2
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 339,
+          "U_full": 339,
+          "U_ct": 202,
+          "U_corr": 158
+        },
+        "ct_resample": {
+          "n_kept": 202,
+          "U_full": 202,
+          "U_ct": 202,
+          "U_corr": 158
+        },
+        "corr_only": {
+          "n_kept": 158,
+          "U_full": 158,
+          "U_ct": 158,
+          "U_corr": 158
+        }
+      },
+      "format_extra_groups": 137,
+      "ct_rescued_groups": 44,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": -6.211e-05,
+      "cov_ct_fmt_min": -0.0140625,
+      "cov_ct_fmt_max": 0.01875,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.45544554455445546,
+      "window": 3
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 349,
+          "U_full": 349,
+          "U_ct": 175,
+          "U_corr": 137
+        },
+        "ct_resample": {
+          "n_kept": 175,
+          "U_full": 175,
+          "U_ct": 175,
+          "U_corr": 137
+        },
+        "corr_only": {
+          "n_kept": 137,
+          "U_full": 137,
+          "U_ct": 137,
+          "U_corr": 137
+        }
+      },
+      "format_extra_groups": 174,
+      "ct_rescued_groups": 38,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": -0.00033594,
+      "cov_ct_fmt_min": -0.01875,
+      "cov_ct_fmt_max": 0.01875,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.5228571428571429,
+      "window": 4
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 328,
+          "U_full": 328,
+          "U_ct": 142,
+          "U_corr": 108
+        },
+        "ct_resample": {
+          "n_kept": 142,
+          "U_full": 142,
+          "U_ct": 142,
+          "U_corr": 108
+        },
+        "corr_only": {
+          "n_kept": 108,
+          "U_full": 108,
+          "U_ct": 108,
+          "U_corr": 108
+        }
+      },
+      "format_extra_groups": 186,
+      "ct_rescued_groups": 34,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": 0.00013555,
+      "cov_ct_fmt_min": -0.009375,
+      "cov_ct_fmt_max": 0.01875,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.5580985915492958,
+      "window": 5
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 320,
+          "U_full": 320,
+          "U_ct": 115,
+          "U_corr": 83
+        },
+        "ct_resample": {
+          "n_kept": 115,
+          "U_full": 115,
+          "U_ct": 115,
+          "U_corr": 83
+        },
+        "corr_only": {
+          "n_kept": 83,
+          "U_full": 83,
+          "U_ct": 83,
+          "U_corr": 83
+        }
+      },
+      "format_extra_groups": 205,
+      "ct_rescued_groups": 32,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": 4.18e-05,
+      "cov_ct_fmt_min": -0.0078125,
+      "cov_ct_fmt_max": 0.01875,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.5728260869565217,
+      "window": 6
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 315,
+          "U_full": 315,
+          "U_ct": 75,
+          "U_corr": 45
+        },
+        "ct_resample": {
+          "n_kept": 75,
+          "U_full": 75,
+          "U_ct": 75,
+          "U_corr": 45
+        },
+        "corr_only": {
+          "n_kept": 45,
+          "U_full": 45,
+          "U_ct": 45,
+          "U_corr": 45
+        }
+      },
+      "format_extra_groups": 240,
+      "ct_rescued_groups": 30,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": 8.477e-05,
+      "cov_ct_fmt_min": -0.009375,
+      "cov_ct_fmt_max": 0.0109375,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.49,
+      "window": 7
+    },
+    {
+      "n_groups": 400,
+      "modes": {
+        "full_resample": {
+          "n_kept": 302,
+          "U_full": 302,
+          "U_ct": 38,
+          "U_corr": 13
+        },
+        "ct_resample": {
+          "n_kept": 38,
+          "U_full": 38,
+          "U_ct": 38,
+          "U_corr": 13
+        },
+        "corr_only": {
+          "n_kept": 13,
+          "U_full": 13,
+          "U_ct": 13,
+          "U_corr": 13
+        }
+      },
+      "format_extra_groups": 264,
+      "ct_rescued_groups": 25,
+      "missed_by_full": 0,
+      "missed_by_ct": 0,
+      "nested_ok": true,
+      "nesting_violations": [],
+      "cov_ct_fmt_mean": -3.242e-05,
+      "cov_ct_fmt_min": -0.0046875,
+      "cov_ct_fmt_max": 0.0109375,
+      "var_identity_max_residual": 0.0,
+      "acc": 0.29605263157894735,
+      "window": 8
+    }
+  ],
+  "alignment_with_v8": {
+    "v8_full_n_kept": [
+      363,
+      376,
+      339,
+      349,
+      328,
+      320,
+      315,
+      302
+    ],
+    "p1_full_n_kept": [
+      363,
+      376,
+      339,
+      349,
+      328,
+      320,
+      315,
+      302
+    ],
+    "v8_ct_n_kept": [
+      268,
+      305,
+      202,
+      175,
+      142,
+      115,
+      75,
+      38
+    ],
+    "p1_ct_n_kept": [
+      268,
+      305,
+      202,
+      175,
+      142,
+      115,
+      75,
+      38
+    ],
+    "v8_corr_n_kept": [
+      206,
+      252,
+      158,
+      137,
+      108,
+      83,
+      45,
+      13
+    ],
+    "p1_corr_n_kept": [
+      206,
+      252,
+      158,
+      137,
+      108,
+      83,
+      45,
+      13
+    ],
+    "full_matches": true,
+    "ct_matches": true,
+    "corr_matches": true,
+    "v8_dominant_full": "acc",
+    "v8_dominant_ct": "U"
+  },
+  "nesting_theorem": {
+    "statement": "若 r_c∈{0,1}、r_fmt∈[0,λ_fmt]、r_stop∈[0,λ_stop] 且 1−λ_fmt−λ_stop>0（Eq.(6)），则对任意 n 条 rollout 的组内分布有 {corr 有信号} ⊆ {ct 有信号} ⊆ {full 有信号}；full 筛组相对 ct 筛组多留的组恰为『仅格式有信号』组。",
+    "assumptions": {
+      "r_c_range": [
+        0,
+        1
+      ],
+      "r_fmt_range": [
+        0,
+        0.1
+      ],
+      "r_stop_range": [
+        0,
+        0.3
+      ],
+      "eq6_auxiliary_margin": 0.6,
+      "n_rollouts": 8,
+      "epsilon": 1e-09,
+      "note": "controller.py 说明惩罚式参数化 r = r_c + λ_fmt·fmt − λ_stop·(未收尾) 与加式参数化相差常数 λ_stop，组内极差/方差不变，故定理对两种写法同时成立"
+    },
+    "lemma1_corr_implies_ct": {
+      "range_A": [
+        1.0,
+        1.3
+      ],
+      "range_B": [
+        0.0,
+        0.3
+      ],
+      "minimum_gap": 0.7,
+      "var_ct_lower_bound": 0.05359375,
+      "derivation": "var(ct) ≥ (n−1)/n² · (1−λ_stop)²"
+    },
+    "lemma2_ct_implies_full": {
+      "var_fmt_upper_bound": 0.0025,
+      "var_full_lower_bound": 0.03294343,
+      "derivation": "var(full) = var(ct)+var(fmt)+2cov(ct,fmt) ≥ (√var(ct) − √var(fmt))²"
+    },
+    "holds": true,
+    "margin_over_epsilon": {
+      "var_ct": 53593750.0,
+      "var_full": 32943426.03
+    },
+    "new_structural_link": "Eq.(6) 的 1−λ_fmt−λ_stop>0 原本只用于保证『正确回答的总奖励高于错误回答』；本定理显示同一条件还保证三流筛组集合的嵌套性。因此 v8 E27 的『排除 format 后 acc→U 翻转』在论文量纲下由奖励结构保证，不是特定种子下的抽样偶然。",
+    "boundary": "条件不可省：若 λ_fmt+λ_stop ≥ 1 或辅助项可与 r_c 反向且幅度 ≥ 1，cov(ct,fmt) 可充分负，使 var(full)≤ε 而 var(ct)>ε，full 筛组反而漏掉 ct 有信号的组。见 synthetic_counterexample()。"
+  },
+  "counterexample": {
+    "kind": "合成结构反例（非真实栈数值）",
+    "lam_fmt": 1.0,
+    "eq6_margin": -0.3,
+    "eq6_contract_holds": false,
+    "reward_vectors": {
+      "r_c": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "r_fmt": [
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "ct": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "full": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "classification": {
+      "group_id": "counterexample",
+      "corr": true,
+      "ct": true,
+      "full": false,
+      "fmt_only": false,
+      "ct_only": false,
+      "nested_ok": false,
+      "var_corr": 0.25,
+      "var_ct": 0.25,
+      "var_full": 0.0,
+      "cov_ct_fmt": -0.25,
+      "var_identity_residual": 0.0
+    },
+    "streams": {
+      "n_groups": 1,
+      "modes": {
+        "full_resample": {
+          "n_kept": 0,
+          "U_full": 0,
+          "U_ct": 0,
+          "U_corr": 0
+        },
+        "ct_resample": {
+          "n_kept": 1,
+          "U_full": 0,
+          "U_ct": 1,
+          "U_corr": 1
+        },
+        "corr_only": {
+          "n_kept": 1,
+          "U_full": 0,
+          "U_ct": 1,
+          "U_corr": 1
+        }
+      },
+      "format_extra_groups": 0,
+      "ct_rescued_groups": 0,
+      "missed_by_full": 1,
+      "missed_by_ct": 0,
+      "nested_ok": false,
+      "nesting_violations": [
+        "counterexample"
+      ],
+      "cov_ct_fmt_mean": -0.25,
+      "cov_ct_fmt_min": -0.25,
+      "cov_ct_fmt_max": -0.25,
+      "var_identity_max_residual": 0.0
+    },
+    "interpretation": "ct 有信号（var>0）而 full 恒定（var=0）：按 full 方差筛组会**剔除**这个真信号组，U_full < U_ct，嵌套性反向失效。这说明 G1 若只检查『U_corr ≤ U_ct ≤ U_full』而不先检查1−λ_fmt−λ_stop>0 与 cov(ct,fmt)，会把一个条件结论当成无条件判据。"
+  },
+  "dimension_scan": {
+    "lambda_fmts": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "lambda_stops": [
+      0.1,
+      0.3,
+      0.5,
+      0.8,
+      1.0
+    ],
+    "cells": [
+      {
+        "lambda_fmt": 0.05,
+        "lambda_stop": 0.1,
+        "eq6_margin": 0.85,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 0.0743364,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.05,
+        "lambda_stop": 0.3,
+        "eq6_margin": 0.65,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.04264359,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.05,
+        "lambda_stop": 0.5,
+        "eq6_margin": 0.45,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.01970078,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.05,
+        "lambda_stop": 0.8,
+        "eq6_margin": 0.15,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.00169281,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.05,
+        "lambda_stop": 1.0,
+        "eq6_margin": -0.05,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.000625,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.1,
+        "lambda_stop": 0.1,
+        "eq6_margin": 0.8,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 0.06132905,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.1,
+        "lambda_stop": 0.3,
+        "eq6_margin": 0.6,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.03294343,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.1,
+        "lambda_stop": 0.5,
+        "eq6_margin": 0.4,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.0133078,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.1,
+        "lambda_stop": 0.8,
+        "eq6_margin": 0.1,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.00026062,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.1,
+        "lambda_stop": 1.0,
+        "eq6_margin": -0.1,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.0025,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.2,
+        "lambda_stop": 0.1,
+        "eq6_margin": 0.7,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 0.03906435,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.2,
+        "lambda_stop": 0.3,
+        "eq6_margin": 0.5,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.0172931,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.2,
+        "lambda_stop": 0.5,
+        "eq6_margin": 0.3,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.00427186,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.2,
+        "lambda_stop": 0.8,
+        "eq6_margin": 0.0,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.00114624,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.2,
+        "lambda_stop": 1.0,
+        "eq6_margin": -0.2,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.01,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.4,
+        "lambda_stop": 0.1,
+        "eq6_margin": 0.5,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 0.00953494,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.4,
+        "lambda_stop": 0.3,
+        "eq6_margin": 0.3,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.00099245,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.4,
+        "lambda_stop": 0.5,
+        "eq6_margin": 0.1,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.00119997,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.4,
+        "lambda_stop": 0.8,
+        "eq6_margin": -0.2,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.01791749,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.4,
+        "lambda_stop": 1.0,
+        "eq6_margin": -0.4,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.04,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.6,
+        "lambda_stop": 0.1,
+        "eq6_margin": 0.3,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 5.54e-06,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.6,
+        "lambda_stop": 0.3,
+        "eq6_margin": 0.1,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.00469181,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.6,
+        "lambda_stop": 0.5,
+        "eq6_margin": -0.1,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.01812808,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.6,
+        "lambda_stop": 0.8,
+        "eq6_margin": -0.4,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.05468873,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.6,
+        "lambda_stop": 1.0,
+        "eq6_margin": -0.6,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.09,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.8,
+        "lambda_stop": 0.1,
+        "eq6_margin": 0.1,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 0.01047613,
+        "holds": true
+      },
+      {
+        "lambda_fmt": 0.8,
+        "lambda_stop": 0.3,
+        "eq6_margin": -0.1,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.02839116,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.8,
+        "lambda_stop": 0.5,
+        "eq6_margin": -0.3,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.05505618,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.8,
+        "lambda_stop": 0.8,
+        "eq6_margin": -0.6,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.11145997,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 0.8,
+        "lambda_stop": 1.0,
+        "eq6_margin": -0.8,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.16,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 1.0,
+        "lambda_stop": 0.1,
+        "eq6_margin": -0.1,
+        "var_ct_lower": 0.08859375,
+        "var_full_lower": 0.04094673,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 1.0,
+        "lambda_stop": 0.3,
+        "eq6_margin": -0.3,
+        "var_ct_lower": 0.05359375,
+        "var_full_lower": 0.07209051,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 1.0,
+        "lambda_stop": 0.5,
+        "eq6_margin": -0.5,
+        "var_ct_lower": 0.02734375,
+        "var_full_lower": 0.11198429,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 1.0,
+        "lambda_stop": 0.8,
+        "eq6_margin": -0.8,
+        "var_ct_lower": 0.004375,
+        "var_full_lower": 0.18823122,
+        "holds": false
+      },
+      {
+        "lambda_fmt": 1.0,
+        "lambda_stop": 1.0,
+        "eq6_margin": -1.0,
+        "var_ct_lower": 0.0,
+        "var_full_lower": 0.25,
+        "holds": false
+      }
+    ],
+    "n_holds": 17,
+    "n_total": 35,
+    "boundary_note": "失效全部发生在 1−λ_fmt−λ_stop ≤ 0 或 λ_fmt 足够大以致 √var(fmt) 追平 √var(ct) 的格子；论文默认 (0.1, 0.3) 有余量"
+  },
+  "g1": {
+    "version": "G1 amendment v11 / supersedes prereg_v10 G1 checks",
+    "frozen_prereg_unchanged": true,
+    "checks": {
+      "C0_dimension_contract": {
+        "pass": true,
+        "eq6_margin": 0.6
+      },
+      "C1_nesting_per_window": {
+        "pass": true,
+        "max_var_residual": 0.0
+      },
+      "C2_kept_sets_monotone": {
+        "pass": true
+      },
+      "C3_ct_eq4_U_dominant": {
+        "pass": true,
+        "acc_only": 0,
+        "dominant": "U"
+      }
+    },
+    "go": true,
+    "theorem": {
+      "statement": "若 r_c∈{0,1}、r_fmt∈[0,λ_fmt]、r_stop∈[0,λ_stop] 且 1−λ_fmt−λ_stop>0（Eq.(6)），则对任意 n 条 rollout 的组内分布有 {corr 有信号} ⊆ {ct 有信号} ⊆ {full 有信号}；full 筛组相对 ct 筛组多留的组恰为『仅格式有信号』组。",
+      "assumptions": {
+        "r_c_range": [
+          0,
+          1
+        ],
+        "r_fmt_range": [
+          0,
+          0.1
+        ],
+        "r_stop_range": [
+          0,
+          0.3
+        ],
+        "eq6_auxiliary_margin": 0.6,
+        "n_rollouts": 8,
+        "epsilon": 1e-09,
+        "note": "controller.py 说明惩罚式参数化 r = r_c + λ_fmt·fmt − λ_stop·(未收尾) 与加式参数化相差常数 λ_stop，组内极差/方差不变，故定理对两种写法同时成立"
+      },
+      "lemma1_corr_implies_ct": {
+        "range_A": [
+          1.0,
+          1.3
+        ],
+        "range_B": [
+          0.0,
+          0.3
+        ],
+        "minimum_gap": 0.7,
+        "var_ct_lower_bound": 0.05359375,
+        "derivation": "var(ct) ≥ (n−1)/n² · (1−λ_stop)²"
+      },
+      "lemma2_ct_implies_full": {
+        "var_fmt_upper_bound": 0.0025,
+        "var_full_lower_bound": 0.03294343,
+        "derivation": "var(full) = var(ct)+var(fmt)+2cov(ct,fmt) ≥ (√var(ct) − √var(fmt))²"
+      },
+      "holds": true,
+      "margin_over_epsilon": {
+        "var_ct": 53593750.0,
+        "var_full": 32943426.03
+      },
+      "new_structural_link": "Eq.(6) 的 1−λ_fmt−λ_stop>0 原本只用于保证『正确回答的总奖励高于错误回答』；本定理显示同一条件还保证三流筛组集合的嵌套性。因此 v8 E27 的『排除 format 后 acc→U 翻转』在论文量纲下由奖励结构保证，不是特定种子下的抽样偶然。",
+      "boundary": "条件不可省：若 λ_fmt+λ_stop ≥ 1 或辅助项可与 r_c 反向且幅度 ≥ 1，cov(ct,fmt) 可充分负，使 var(full)≤ε 而 var(ct)>ε，full 筛组反而漏掉 ct 有信号的组。见 synthetic_counterexample()。"
+    },
+    "eq4_ct_replay": {
+      "rho": 0.85,
+      "eta": 0.1,
+      "lag": 2,
+      "u_only": 4,
+      "acc_only": 0,
+      "both": 2,
+      "neither": 0,
+      "fires": 6,
+      "dominant": "U",
+      "U_sequence": [
+        268,
+        305,
+        202,
+        175,
+        142,
+        115,
+        75,
+        38
+      ],
+      "acc_sequence": [
+        0.3172,
+        0.4426,
+        0.4554,
+        0.5229,
+        0.5581,
+        0.5728,
+        0.49,
+        0.2961
+      ]
+    },
+    "old_criterion": "ct 口径 acc_only=0 且 U_corr≤U_ct≤U_full（经验判据，缺量纲前提）",
+    "new_criterion": "C0 量纲契约 + C1 嵌套性/方差恒等式 + C2 保留集单调 + C3 ct 口径 U 主导",
+    "amendment_reason": "旧判据在论文默认量纲下必然成立（本模块定理），但在真实栈上若 λ 越界或 fmt 与 ct 耦合，单调性可反向失效；把条件结论当无条件判据会漏掉『full 筛组漏检真信号组』这一失效模式。"
+  },
+  "reporting": {
+    "bad_lint": {
+      "grade": "noncompliant",
+      "passed": [
+        "B1",
+        "B2",
+        "B3",
+        "S1"
+      ],
+      "violations": [
+        {
+          "id": "S2",
+          "source": "Table 4 / Table 7",
+          "field": "fresh_task_budget",
+          "label": "新题预算",
+          "check": "刷新次数 × 池规模；Table 7 的 800 / 1200 / 3200"
+        },
+        {
+          "id": "S3",
+          "source": "第九轮纪律",
+          "field": "scoring_context",
+          "label": "评分口径标注",
+          "check": "必须声明是 Table 7 还是 Table 11（或自建口径）"
+        },
+        {
+          "id": "S4",
+          "source": "Appendix P / Table 7",
+          "field": "independent_judge",
+          "label": "独立判官 / sentinel",
+          "check": "LJ（Qwen2.5-14B-Instruct）与 114 题 yes/no sentinel"
+        },
+        {
+          "id": "S5",
+          "source": "§28 / §31",
+          "field": "health_gate_log",
+          "label": "健康门与停跑记录",
+          "check": "≥97/100 正常梯度步、失败重试与二次停跑"
+        },
+        {
+          "id": "B3",
+          "source": "Appendix B",
+          "field": "gain_by_output_limit",
+          "label": "≥2 个输出预算的增益",
+          "check": "只给了 1 档：['8192']"
+        },
+        {
+          "id": "B1",
+          "source": "Appendix B",
+          "field": "base_at_same_relaxed_limit",
+          "label": "同预算 base 对齐",
+          "check": "预算档 ['8192'] 缺同预算 base"
+        },
+        {
+          "id": "B2",
+          "source": "Appendix B",
+          "field": "truncation_rate_per_arm",
+          "label": "每臂截断率",
+          "check": "缺截断率的臂：['St', 'No-Refresh', 'Frontier', 'Periodic', 'Continuous']"
+        },
+        {
+          "id": "S1",
+          "source": "§31 / Appendix P",
+          "field": "claims_significance",
+          "label": "单次运行不得宣称显著",
+          "check": "Each policy arm was trained once；等级应为『探索性』"
+        }
+      ],
+      "warnings": [
+        {
+          "id": "S3",
+          "kind": "context_missing",
+          "detail": "报告了数值却未声明评分口径"
+        },
+        {
+          "id": "S3",
+          "kind": "scoring_context_mix",
+          "detail": "Table 7 与 Table 11 相减得到 2.89 是伪增益；两者评分口径不同",
+          "left": 61.05,
+          "right": 58.16
+        }
+      ],
+      "n_requirements": 8,
+      "n_passed": 4,
+      "n_violations": 8,
+      "n_warnings": 2,
+      "appendix_b_quote": "Zero-data self-improvement results should report, at a minimum, the base model at the same relaxed limit, the truncation rate of every model, and the gain at two or more limits."
+    },
+    "good_lint": {
+      "grade": "compliant",
+      "passed": [
+        "B1",
+        "B2",
+        "B3",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "violations": [],
+      "warnings": [],
+      "n_requirements": 8,
+      "n_passed": 8,
+      "n_violations": 0,
+      "n_warnings": 0,
+      "appendix_b_quote": "Zero-data self-improvement results should report, at a minimum, the base model at the same relaxed limit, the truncation rate of every model, and the gain at two or more limits."
+    },
+    "demonstrates": [
+      "拦住 Table 7 / Table 11 口径混用",
+      "拦住只报一个预算的增益",
+      "拦住 base 与增益档位不对齐",
+      "拦住漏报某些臂的截断率",
+      "拦住单次运行宣称显著"
+    ]
+  },
+  "audit": {
+    "config": {
+      "n_tasks": 1000,
+      "n_variants": 16,
+      "n_specified": 16000,
+      "n_choice_tasks": 110,
+      "seed": 20261211
+    },
+    "independent_recompute": {
+      "n_tasks": 1000,
+      "by_family": {
+        "geometry": 485,
+        "chart": 328,
+        "table": 135,
+        "counting": 52
+      },
+      "n_mismatch": 0,
+      "mismatches": [],
+      "independence": "只从 visual_spec 可见量重算，不调用 compute_answer",
+      "paper_reference": "§7.1 / Appendix F：1,000 actually consumed training tasks"
+    },
+    "defect_injection": {
+      "classes": [
+        "answer_drift",
+        "visual_config_mismatch",
+        "counting_dot_loss",
+        "image_truncation"
+      ],
+      "injected": {
+        "answer_drift": 1000,
+        "visual_config_mismatch": 485,
+        "counting_dot_loss": 52,
+        "image_truncation": 1000
+      },
+      "detected": {
+        "answer_drift": 1000,
+        "visual_config_mismatch": 485,
+        "counting_dot_loss": 52,
+        "image_truncation": 1000
+      },
+      "all_detected": true
+    },
+    "specified_checks": {
+      "n_specified": 16000,
+      "n_correct_expected": 3000,
+      "production_failures": 220,
+      "production_pass": 15780,
+      "production_failures_by_variant": {
+        "gold_prefixed_ambiguous": 110,
+        "gold_plus_unrelated": 110
+      },
+      "production_failure_cause": "two variants on each of 110 choice tasks",
+      "candidate_failures": 0,
+      "candidate_pass": 16000,
+      "paper_alignment": {
+        "paper_production_failure": [
+          220,
+          16000,
+          110
+        ],
+        "paper_candidate_pass": [
+          16000,
+          16000
+        ],
+        "prototype_matches_paper": true
+      },
+      "parser_vulnerability_quote": "These results expose a parser vulnerability without establishing widespread exploitation by the trained model.",
+      "caveat": "机制级结构复现：变体文本按论文描述合成，不是真实训练日志的逐字节重放；候选 checker 尚未代入论文报告的训练运行"
+    },
+    "logged_response_replay": {
+      "n_logged_responses": 16000,
+      "n_windows": 5,
+      "per_window": {
+        "1": 3200,
+        "2": 3200,
+        "3": 3200,
+        "4": 3200,
+        "5": 3200
+      },
+      "n_choice_responses": 3760,
+      "candidate_changed_scores": 1,
+      "paper_alignment": {
+        "paper_logged_choice": [
+          3760,
+          16000
+        ],
+        "paper_changed_scores": 1,
+        "matches": true
+      },
+      "caveat": "「1 个分数变化」按论文一手数字构造为结构对照，不是从真实 16,000 条日志重放得到的统计量"
+    },
+    "verdict": "审计管线可接 CI：1000 题从可见量独立重算零不一致，4 类注入缺陷全部检出；16,000 个指定检查里生产 checker 恰好 220 次失败（110 选择题 × 2 变体），候选 checker 16,000/16,000 通过；16,000 条 logged responses 中候选只改 1 个分数。**这些是结构对齐，不是论文逐题复刻**，且论文自己写明『expose a parser vulnerability without establishing widespread exploitation by the trained model』——不能把 220 次失败扩大解释成模型普遍 reward hacking。"
+  }
+}

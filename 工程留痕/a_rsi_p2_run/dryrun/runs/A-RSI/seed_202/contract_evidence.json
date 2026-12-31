@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "synthetic_tag": "SYNTHETIC_PLACEHOLDER — NOT EXPERIMENT RESULTS",
+  "C1": {
+    "solver_name": "independent_symbolic_solver",
+    "solver_version": "dryrun-0",
+    "n_recomputed": 1000,
+    "n_consistent": 1000,
+    "isolation_from_model_predictions": true
+  },
+  "C2": {
+    "log_field_audit_passed": true,
+    "forbidden_fields_found": []
+  },
+  "C3": {
+    "program_library_version": "dryrun-0",
+    "task_generation_contract_hash": "dryrun",
+    "renderer_version": "dryrun-0"
+  },
+  "C4": {
+    "reward_property_checks": 4,
+    "refresh_property_checks": 4,
+    "n_passed": 4,
+    "n_total": 4
+  },
+  "C5": {
+    "n_sampled": 1000,
+    "n_consistent": 1000,
+    "independent_solver": "dryrun_symbolic",
+    "audit_scope": "generated reference answers"
+  },
+  "C6": {
+    "external_training_examples": 0,
+    "human_answer_labels": false,
+    "data_flow_proof": "dryrun placeholder"
+  }
+}

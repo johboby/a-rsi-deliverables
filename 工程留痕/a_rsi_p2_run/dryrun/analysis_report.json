@@ -1,0 +1,682 @@
+{
+  "schema": "A-RSI P2 analysis report",
+  "status": "SYNTHETIC_DRYRUN",
+  "synthetic_placeholder": true,
+  "conclusion_for_external_use": false,
+  "warning": "输入为合成占位数据，仅用于验证接口与统计管线；不得当作实验结论、不得引用其中数值",
+  "statistical_protocol_version": "v16",
+  "statistical_protocol_note": "P2 预注册冻结的统计契约版本；v17 对其零变更",
+  "audit_version": "v17",
+  "audit_note": "全案审查守门器版本（数字契约 / 五分支 / se 口径 / 双门）",
+  "prereg_v10_hash": "dfe29ca653d5d60b",
+  "delta_min": 0.17,
+  "rho_policy": "未实测前 ρ=0",
+  "sigma_ci_upper_scenarios": {
+    "s_0.2626_R6_73": 0.31378,
+    "s_0.4635_R6_73": 0.553835,
+    "s_1.7282_R6_73": 2.065022
+  },
+  "primary": {
+    "comparison": "A-RSI − Fixed-5",
+    "n_pairs": 3,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "mean_diff": -0.000733,
+    "sd_paired": 0.000252,
+    "se": 0.000145,
+    "p_two_sided": 0.037086,
+    "alpha": 0.05,
+    "rule": "固定序列 primary 独享 α=0.05，不纳入 5 对比 Holm family",
+    "significant": true
+  },
+  "secondary": {
+    "gate": "仅当 primary 显著才依次检验",
+    "primary_significant": true,
+    "tested": true,
+    "rows": [
+      {
+        "comparison": "A-RSI − Fixed-2",
+        "n_pairs": 3,
+        "mean_diff": -0.000133,
+        "p_raw": 0.455669,
+        "holm": {
+          "p_raw": 0.455669,
+          "p_holm": 0.455669,
+          "threshold": 0.05,
+          "reject": false
+        },
+        "tested": true
+      },
+      {
+        "comparison": "A-RSI − Fixed-3",
+        "n_pairs": 3,
+        "mean_diff": -0.000333,
+        "p_raw": 0.148743,
+        "holm": {
+          "p_raw": 0.148743,
+          "p_holm": 0.297487,
+          "threshold": 0.025,
+          "reject": false
+        },
+        "tested": true
+      },
+      {
+        "comparison": "A-RSI − Fixed-4",
+        "n_pairs": 3,
+        "mean_diff": -0.000533,
+        "p_raw": 0.066861,
+        "holm": {
+          "p_raw": 0.066861,
+          "p_holm": 0.200583,
+          "threshold": 0.016667,
+          "reject": false
+        },
+        "tested": true
+      },
+      {
+        "comparison": "A-RSI − Randomized",
+        "n_pairs": 3,
+        "mean_diff": -0.000933,
+        "p_raw": 0.023388,
+        "holm": {
+          "p_raw": 0.023388,
+          "p_holm": 0.093551,
+          "threshold": 0.0125,
+          "reject": false
+        },
+        "tested": true
+      }
+    ],
+    "conclusion_status": "门控后的条件性/探索性结论（v23 S1）",
+    "must_not": "不得与 primary 确认性结论并列宣称；Holm 只保证无条件 family FWER"
+  },
+  "seed_coverage": {
+    "planned_seeds": 3,
+    "matched_seeds": 3,
+    "coverage_rate": 1.0,
+    "missing_by_arm": {},
+    "note": "v23 S2：paired_diffs 取种子交集；缺种子时 n_pairs 静默下降，须显式记录，不得把覆盖缺口误读为统计结论"
+  },
+  "seed_coverage_warning": null,
+  "family_error_context": {
+    "basis": "a_rsi_prototype/adequacy_audit_v23.py 独立 MC（全局零假设、6 臂配对、rho=0.5）",
+    "fwer_any": 0.04864,
+    "unconditional_holm_secondary_fwer": 0.0404,
+    "conditional_secondary_error_given_primary": 0.198808,
+    "secondary_status": "门控后的条件性/探索性结论",
+    "not_a_conclusion": true,
+    "note": "Holm 本身有效（无条件 FWER≤0.05），但 primary 显著后的条件误拒率约为 4×α；secondary 不得与 primary 确认性结论并列宣称"
+  },
+  "classification_v17": {
+    "branch": "确认性（小但显著）：δ 可靠非零但 < δ_min",
+    "ci90": [
+      -0.001158,
+      -0.000309
+    ],
+    "ci95": [
+      -0.001358,
+      -0.000108
+    ],
+    "tost_equivalence": true,
+    "superiority_nonzero": true,
+    "positive_ge_delta_min": false,
+    "negative_ge_delta_min": false,
+    "se_basis": "样本配对差 sd / √n（t 分位数，df=n−1）",
+    "n_branches": 5,
+    "n_branches_confirmatory": 5,
+    "n_branches_total": 6,
+    "exploratory_branch_registered": true,
+    "coverage_partition": "5 条 decision_rules + 1 条探索性兜底 = 完备划分（v19 登记）",
+    "note": "等效性 ≠ 选时无用；δ_min 基准为测量分辨率基准，与 σ_eval 同源（v14 D1）；第五分支由 v17 F4 补入；v19 独立 MC 反查登记第 6 格「探索性：显著非零但 90%CI 跨等效边界」，它非确认性结论，只作兜底分类并强制报告占比"
+  },
+  "classification_v16_alias": {
+    "branch": "确认性（小但显著）：δ 可靠非零但 < δ_min",
+    "ci90": [
+      -0.001158,
+      -0.000309
+    ],
+    "ci95": [
+      -0.001358,
+      -0.000108
+    ],
+    "tost_equivalence": true,
+    "superiority_nonzero": true,
+    "positive_ge_delta_min": false,
+    "negative_ge_delta_min": false,
+    "se_basis": "样本配对差 sd / √n（t 分位数，df=n−1）",
+    "n_branches": 5,
+    "n_branches_confirmatory": 5,
+    "n_branches_total": 6,
+    "exploratory_branch_registered": true,
+    "coverage_partition": "5 条 decision_rules + 1 条探索性兜底 = 完备划分（v19 登记）",
+    "note": "等效性 ≠ 选时无用；δ_min 基准为测量分辨率基准，与 σ_eval 同源（v14 D1）；第五分支由 v17 F4 补入；v19 独立 MC 反查登记第 6 格「探索性：显著非零但 90%CI 跨等效边界」，它非确认性结论，只作兜底分类并强制报告占比"
+  },
+  "design_power_context": {
+    "value": 0.0,
+    "basis": "理论 σ_train=0.4635 情景（正态分位数），仅作设计阶段上下文",
+    "not_a_conclusion": true,
+    "note": "与 classify 的样本 sd / t 分位数 CI 不同口径，禁止并列解读"
+  },
+  "se_basis_consistency_warning": {
+    "code": "W_SE_BASIS_MISMATCH",
+    "message": "CI 判定为确认性，但设计阶段理论 power<0.5。这不是统计矛盾，而是两个 se 口径不同：CI 用样本 sd，power 用 σ_train 情景。报告须以 CI 判定为准，并把 design_power_context 明确标为设计上下文。",
+    "action": "禁止把 design_power 写进结论摘要"
+  },
+  "decision_gates": {
+    "_note": "v17 F1：v13 的 0.314016 与 v15 的 191 不是同一个阈值，分属两条路径，禁止互套",
+    "G3_superiority": {
+      "path": "确认性（阳性）：优势 ≥ δ_min",
+      "source": "v13 r6_refinement",
+      "sigma_ci_upper_limit": 0.314016,
+      "min_r6_arms": {
+        "s_0.2626": 73,
+        "s_0.30": 966,
+        "s_0.4635": null,
+        "s_ge_0.314016": null
+      },
+      "verdict_at_s_0.4635": "无解（G3 路径）",
+      "do_not_apply_to": [
+        "G_eq_equivalence"
+      ]
+    },
+    "G_eq_equivalence": {
+      "path": "确认性（阴性）/ TOST 等效性",
+      "source": "v15 conservative_tost（z=2.926405, R6=73, σ CI 上界传播）",
+      "n_conservative": {
+        "s_0.2626": 67,
+        "s_0.4635": 191,
+        "s_1.7282": 2536
+      },
+      "within_200": {
+        "s_0.2626": true,
+        "s_0.4635": true,
+        "s_1.7282": false
+      },
+      "verdict_at_s_0.4635": "191 ≤ 200，可交付（G_eq 路径）",
+      "do_not_apply_to": [
+        "G3_superiority"
+      ]
+    }
+  },
+  "V18_conclusion_stability": {
+    "B": 2000,
+    "branch_agreement_pct": 88.8,
+    "distribution": {
+      "确认性（小但显著）：δ 可靠非零但 < δ_min": 0.888,
+      "确认性（阴性）：等效性成立": 0.112
+    },
+    "interpretation": "一致比例低 → 单次实验结论不稳定，不得只报一个终点"
+  },
+  "V19_first_hand_ci_provenance": {
+    "passed": true,
+    "first_hand_delta_ci": [
+      0.0835,
+      0.105
+    ],
+    "source": "a_rsi_prototype/results/v8/metrics_v8.json :: e25_identifying_timing.comparisons[A-RSI − Fixed-5]",
+    "note": "v13–v15 的 [0.0752, 0.1130] 作废；该 CI 属原型层，不作真实栈先验"
+  },
+  "V20_system_contract": {
+    "passed": true,
+    "n_audited": 18,
+    "checks": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ]
+  },
+  "contract_audit": {
+    "A-RSI/seed_101": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "A-RSI/seed_202": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "A-RSI/seed_303": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-2/seed_101": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-2/seed_202": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-2/seed_303": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-3/seed_101": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-3/seed_202": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-3/seed_303": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-4/seed_101": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-4/seed_202": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-4/seed_303": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-5/seed_101": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-5/seed_202": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Fixed-5/seed_303": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Randomized/seed_101": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Randomized/seed_202": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    },
+    "Randomized/seed_303": {
+      "compliant": true,
+      "checks": {
+        "C2_no_val_test_in_refresh_log": true,
+        "C1_present": true,
+        "C2_present": true,
+        "C3_present": true,
+        "C4_present": true,
+        "C5_present": true,
+        "C6_present": true,
+        "C2_self_declared": true,
+        "C6_zero_external": true,
+        "C5_is_answer_audit": true
+      },
+      "violations": [],
+      "on_violation": "该臂结果不得进入 analysis_report.json"
+    }
+  },
+  "controller_summary": {
+    "A-RSI": {
+      "n_refreshes_by_seed": [
+        2,
+        2,
+        2
+      ],
+      "stream": "U_ct",
+      "note": "只看训练日志；三流 U_corr/U_ct/U_full 嵌套已由 audit_logs 校验"
+    },
+    "Fixed-2": {
+      "n_refreshes_by_seed": [
+        2,
+        2,
+        2
+      ],
+      "stream": "U_ct",
+      "note": "只看训练日志；三流 U_corr/U_ct/U_full 嵌套已由 audit_logs 校验"
+    },
+    "Fixed-3": {
+      "n_refreshes_by_seed": [
+        2,
+        2,
+        2
+      ],
+      "stream": "U_ct",
+      "note": "只看训练日志；三流 U_corr/U_ct/U_full 嵌套已由 audit_logs 校验"
+    },
+    "Fixed-4": {
+      "n_refreshes_by_seed": [
+        2,
+        2,
+        2
+      ],
+      "stream": "U_ct",
+      "note": "只看训练日志；三流 U_corr/U_ct/U_full 嵌套已由 audit_logs 校验"
+    },
+    "Fixed-5": {
+      "n_refreshes_by_seed": [
+        2,
+        2,
+        2
+      ],
+      "stream": "U_ct",
+      "note": "只看训练日志；三流 U_corr/U_ct/U_full 嵌套已由 audit_logs 校验"
+    },
+    "Randomized": {
+      "n_refreshes_by_seed": [
+        2,
+        2,
+        2
+      ],
+      "stream": "U_ct",
+      "note": "只看训练日志；三流 U_corr/U_ct/U_full 嵌套已由 audit_logs 校验"
+    }
+  },
+  "conclusion_registry": {
+    "version": "v22",
+    "level": "L0_design_and_protocol_dryrun",
+    "requires_training": false,
+    "declared_at": "SYNTHETIC dry-run：任何等级均不得对外声明",
+    "zero_compute_wording": "预算不足 → 按 L2 如实登记「E_timing 未获确认性结论」；不得写「已按 G_eq 结题」",
+    "timing_rule": "δ_design 须在 Stage 0 看数据前冻结；Phase 0 后只核对、不得重选",
+    "must_not_claim_when_L0_or_L2": [
+      "A-RSI 与 Fixed-5 的相对优劣",
+      "等效性成立",
+      "选时无用",
+      "论文 +3.27 被验收或被否定",
+      "任何真实 Macro11 数值"
+    ],
+    "note": "v22：结论等级绑定到「做了什么」，拆掉「预算不可负担 → 按 G_eq 结题」的执行回环"
+  },
+  "estimand_contract": {
+    "version": "v21",
+    "primary_estimand": "E_timing = A-RSI(S32) − Fixed-5(S32)，配对 macro11 差",
+    "primary_measurement": "primary.mean_diff（来自 paired_diffs）",
+    "status": "confirmatory",
+    "headline_estimand": {
+      "definition": "E_headline = S32 − St = +3.27（Table 16 舍入前口径）",
+      "status": "descriptive_only_not_measured_here",
+      "note": "P2 不设 St 基线臂，不测续训前后增益；57.77 是 100 GRPO updates 后的 St，S0=56.65 才是公开基座"
+    },
+    "prohibition": "禁止用 +3.27 讨论 δ，或用 δ 的等效/优势结论评价 +3.27；E_headline 不得进入五判定分支或 Holm/TOST",
+    "conclusion_scope": "「结题 / 不可测」结论仅适用于 E_timing",
+    "g4_correction": "第十六轮 G4 的「A7 完整进入协议」已撤回：进入的只有 800 新题预算口径与 S32 评测终点名"
+  },
+  "coverage_audit_version": "v20",
+  "coverage_audit_note": "v19 独立 MC 登记探索性兜底格；v20 改为 6 格显式枚举（D5），并加 V26 划分校验；5 条 decision_rules 文字未改、统计契约零变更",
+  "branch_cells": {
+    "b1": "确认性（阴性）：等效性成立",
+    "b2": "不确定",
+    "b3": "确认性（阳性）：优势 ≥ δ_min",
+    "b4": "确认性（小但显著）：δ 可靠非零但 < δ_min",
+    "b5": "确认性（反向优势）：对照策略显著更优 ≥ δ_min",
+    "b6": "探索性：显著非零但 90%CI 跨等效边界"
+  },
+  "V25_coverage_residual": {
+    "rate": 0.0,
+    "cell_distribution": {
+      "b1": 0.112,
+      "b2": 0.0,
+      "b3": 0.0,
+      "b4": 0.888,
+      "b5": 0.0,
+      "b6": 0.0
+    },
+    "cells_observed": 2,
+    "basis": "V18 bootstrap 的 6 格显式分布；未出现的格补 0，无数据时为 null",
+    "mandatory": true,
+    "note": "第十九轮独立 MC：90 个配置中 88 个出现未登记格，最坏 0.9018；第二十轮 t 口径独立复现最坏 0.9024；不得静默塞进「不确定」或丢弃"
+  },
+  "V26_six_cell_partition": {
+    "check": "6 格计数总和 ≈ 1",
+    "sum": 1.0,
+    "n_cells": 6,
+    "passed": true,
+    "basis": "第二十轮独立 MC：90 配置下 sum_masks≡1、任意两格重叠率=0"
+  },
+  "lint": {
+    "V18": true,
+    "V19": true,
+    "V20": true,
+    "V21": true,
+    "V22": true,
+    "V25": true,
+    "V26": true,
+    "all_passed": true
+  },
+  "reporting_mandate": [
+    "必须同时报告 90%CI 与 95%CI 及五分支判定（含反向优势）",
+    "必须报告 V25_coverage_residual.rate 与 cell_distribution（6 格显式分布）；探索性格非确认性结论，不得与等效/优势结论并列；V26_six_cell_partition.passed 须为 true（完备且互斥）",
+    "v21：必须按 estimand_contract 分字段报告 E_timing 与 E_headline；禁止用 +3.27 讨论 δ 或用 δ 结论评价 +3.27；「结题/不可测」须标注仅适用于 E_timing",
+    "v23：必须报告 seed_coverage.coverage_rate 与 family_error_context；secondary 只能作门控后条件性/探索性结论，不得与 primary 并列宣称",
+    "v22：结论须按 conclusion_registry 标注等级 L0/L1/L2，并写明 δ_design 冻结时点；不得在 L0/L2 声称任何真实栈结论或「按 G_eq 结题」",
+    "禁止只报『等效』或『显著』其中一个终点",
+    "等效性 ≠ 选时无用；δ_min 基准须标 resolvability",
+    "n≥207 时不得声称两终点互斥、FWER 不叠加",
+    "design_power_context 只作设计上下文，不得与 CI 判定并列作结论",
+    "G3 与 G_eq 两条门须分别标注所属路径，不得互套阈值"
+  ]
+}

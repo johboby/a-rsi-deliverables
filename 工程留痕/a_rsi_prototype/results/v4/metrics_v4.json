@@ -1,0 +1,3407 @@
+{
+  "config": {
+    "seeds": [
+      20261028,
+      20261129,
+      20261230,
+      20261331,
+      20261432,
+      20261533,
+      20261634,
+      20261735,
+      20261836,
+      20261937
+    ],
+    "n_seeds": 10,
+    "train_budget": 4096,
+    "eval_budget": 8192,
+    "epsilon": 1e-09,
+    "paper_config_selfcheck": [],
+    "experiment_deviation_check": {
+      "experiment": "v4_main",
+      "n_parameters_checked": 12,
+      "deviations": [],
+      "undeclared": [],
+      "locked_sections": {
+        "11": "Appendix A",
+        "12": "Appendix B",
+        "13": "Appendix C",
+        "14": "Appendix D",
+        "15": "Appendix E",
+        "16": "Appendix F",
+        "17": "Appendix G",
+        "18": "Appendix H",
+        "19": "Appendix I",
+        "20": "Appendix J",
+        "21": "Appendix K",
+        "22": "Appendix L",
+        "23": "Appendix M",
+        "24": "Appendix N",
+        "25": "Appendix O",
+        "26": "Appendix P"
+      }
+    }
+  },
+  "e7_trigger_phase": {
+    "rhos": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "etas": [
+      0.02,
+      0.05,
+      0.08,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "modes": {
+      "full": {
+        "grid": [
+          [
+            {
+              "rho": 0.7,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.75,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.8,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.85,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 2,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "tie"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 2,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.08,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.1,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.15,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.2,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            }
+          ],
+          [
+            {
+              "rho": 0.9,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 3,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.05,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 2,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.08,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.1,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.15,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.2,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            }
+          ],
+          [
+            {
+              "rho": 0.95,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 3,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.05,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 2,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.08,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.1,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.15,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.2,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            }
+          ]
+        ],
+        "paper_point": {
+          "rho": 0.85,
+          "eta": 0.1,
+          "u_only": 1,
+          "acc_only": 1,
+          "both": 1,
+          "neither": 3,
+          "fires": 3,
+          "dominant": "U"
+        },
+        "log_U": [
+          206,
+          259,
+          239,
+          215,
+          193,
+          189,
+          188,
+          183
+        ],
+        "log_acc": [
+          0.2087,
+          0.365,
+          0.4528,
+          0.4972,
+          0.5247,
+          0.5325,
+          0.5375,
+          0.5363
+        ],
+        "log_n_prompts": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400
+        ]
+      },
+      "resampled": {
+        "grid": [
+          [
+            {
+              "rho": 0.7,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "neither": 6,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.75,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "neither": 6,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.8,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 5,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "neither": 6,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.85,
+              "eta": 0.02,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.05,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.08,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.1,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.15,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.2,
+              "u_only": 2,
+              "acc_only": 0,
+              "both": 0,
+              "neither": 4,
+              "fires": 2,
+              "dominant": "U"
+            }
+          ],
+          [
+            {
+              "rho": 0.9,
+              "eta": 0.02,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.05,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.08,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.1,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.15,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.2,
+              "u_only": 3,
+              "acc_only": 0,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            }
+          ],
+          [
+            {
+              "rho": 0.95,
+              "eta": 0.02,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.05,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.08,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.1,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.15,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "neither": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.2,
+              "u_only": 3,
+              "acc_only": 0,
+              "both": 0,
+              "neither": 3,
+              "fires": 3,
+              "dominant": "U"
+            }
+          ]
+        ],
+        "paper_point": {
+          "rho": 0.85,
+          "eta": 0.1,
+          "u_only": 2,
+          "acc_only": 1,
+          "both": 0,
+          "neither": 3,
+          "fires": 3,
+          "dominant": "U"
+        },
+        "log_U": [
+          206,
+          259,
+          239,
+          215,
+          193,
+          189,
+          188,
+          183
+        ],
+        "log_acc": [
+          0.3908,
+          0.4981,
+          0.5737,
+          0.5669,
+          0.5797,
+          0.5767,
+          0.5904,
+          0.571
+        ],
+        "log_n_prompts": [
+          206,
+          259,
+          239,
+          215,
+          193,
+          189,
+          188,
+          183
+        ]
+      }
+    },
+    "paper_observation": "§6.3: The accuracy condition never fires alone.",
+    "p1_prediction": "把 a_w 改成重采样后口径，U 分支应回到主导",
+    "p1_verdict": "NOT_SUPPORTED",
+    "full_paper_point": {
+      "rho": 0.85,
+      "eta": 0.1,
+      "u_only": 1,
+      "acc_only": 1,
+      "both": 1,
+      "neither": 3,
+      "fires": 3,
+      "dominant": "U"
+    },
+    "resampled_paper_point": {
+      "rho": 0.85,
+      "eta": 0.1,
+      "u_only": 2,
+      "acc_only": 1,
+      "both": 0,
+      "neither": 3,
+      "fires": 3,
+      "dominant": "U"
+    },
+    "n_dropped_by_resampling": [
+      194,
+      141,
+      161,
+      185,
+      207,
+      211,
+      212,
+      217
+    ]
+  },
+  "e7b_v3_clean_control": {
+    "rhos": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "etas": [
+      0.02,
+      0.05,
+      0.08,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "modes": {
+      "full": {
+        "grid": [
+          [
+            {
+              "rho": 0.7,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.75,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.8,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.85,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.9,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 3,
+              "both": 0,
+              "fires": 3,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            }
+          ],
+          [
+            {
+              "rho": 0.95,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 3,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.05,
+              "u_only": 1,
+              "acc_only": 1,
+              "both": 2,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.08,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.1,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.15,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.2,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 4,
+              "dominant": "U"
+            }
+          ]
+        ],
+        "paper_point": {
+          "rho": 0.85,
+          "eta": 0.1,
+          "u_only": 0,
+          "acc_only": 2,
+          "both": 0,
+          "fires": 2,
+          "dominant": "acc"
+        },
+        "log_U": [
+          299,
+          359,
+          351,
+          335,
+          322,
+          307,
+          313,
+          310
+        ],
+        "log_acc": [
+          0.2412,
+          0.3959,
+          0.4791,
+          0.5325,
+          0.5563,
+          0.5672,
+          0.5553,
+          0.5744
+        ],
+        "log_n_prompts": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400
+        ]
+      },
+      "resampled": {
+        "grid": [
+          [
+            {
+              "rho": 0.7,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            },
+            {
+              "rho": 0.7,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.75,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            },
+            {
+              "rho": 0.75,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.8,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            },
+            {
+              "rho": 0.8,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.85,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            },
+            {
+              "rho": 0.85,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.9,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 4,
+              "both": 0,
+              "fires": 4,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.05,
+              "u_only": 0,
+              "acc_only": 2,
+              "both": 0,
+              "fires": 2,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.08,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.1,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 1,
+              "dominant": "acc"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.15,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            },
+            {
+              "rho": 0.9,
+              "eta": 0.2,
+              "u_only": 0,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 0,
+              "dominant": "none"
+            }
+          ],
+          [
+            {
+              "rho": 0.95,
+              "eta": 0.02,
+              "u_only": 0,
+              "acc_only": 1,
+              "both": 3,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.05,
+              "u_only": 2,
+              "acc_only": 1,
+              "both": 1,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.08,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.1,
+              "u_only": 3,
+              "acc_only": 1,
+              "both": 0,
+              "fires": 4,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.15,
+              "u_only": 3,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 3,
+              "dominant": "U"
+            },
+            {
+              "rho": 0.95,
+              "eta": 0.2,
+              "u_only": 3,
+              "acc_only": 0,
+              "both": 0,
+              "fires": 3,
+              "dominant": "U"
+            }
+          ]
+        ],
+        "paper_point": {
+          "rho": 0.85,
+          "eta": 0.1,
+          "u_only": 0,
+          "acc_only": 1,
+          "both": 0,
+          "fires": 1,
+          "dominant": "acc"
+        },
+        "log_U": [
+          299,
+          359,
+          351,
+          335,
+          322,
+          307,
+          313,
+          310
+        ],
+        "log_acc": [
+          0.3027,
+          0.4161,
+          0.4519,
+          0.4776,
+          0.4953,
+          0.5012,
+          0.4988,
+          0.4927
+        ],
+        "log_n_prompts": [
+          299,
+          359,
+          351,
+          335,
+          322,
+          307,
+          313,
+          310
+        ]
+      }
+    },
+    "full_paper_point": {
+      "rho": 0.85,
+      "eta": 0.1,
+      "u_only": 0,
+      "acc_only": 2,
+      "both": 0,
+      "fires": 2,
+      "dominant": "acc"
+    },
+    "resampled_paper_point": {
+      "rho": 0.85,
+      "eta": 0.1,
+      "u_only": 0,
+      "acc_only": 1,
+      "both": 0,
+      "fires": 1,
+      "dominant": "acc"
+    },
+    "dominant_flipped": false,
+    "p1_clean_verdict": "NOT_SUPPORTED",
+    "n_dropped_by_resampling": [
+      101,
+      41,
+      49,
+      65,
+      78,
+      93,
+      87,
+      90
+    ],
+    "note": "与 E7 的区别：本函数用 v3 的解析 trunc_p 结构，唯一变量是 a_w 是否经动态重采样，因此是 P1 的干净检验"
+  },
+  "e8_half_life": {
+    "collapses": [
+      0.0,
+      0.02,
+      0.05,
+      0.08,
+      0.12,
+      0.18,
+      0.25
+    ],
+    "completions": [
+      0.0,
+      0.3
+    ],
+    "results": [
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.0,
+        "U_full": [
+          206,
+          259,
+          239,
+          215,
+          193,
+          189,
+          188,
+          183
+        ],
+        "U_resampled": [
+          206,
+          259,
+          239,
+          215,
+          193,
+          189,
+          188,
+          183
+        ],
+        "retention_full": [
+          1.0,
+          1.2573,
+          1.1602,
+          1.0437,
+          0.9369,
+          0.9175,
+          0.9126,
+          0.8883
+        ],
+        "retention_resampled": [
+          1.0,
+          1.2573,
+          1.1602,
+          1.0437,
+          0.9369,
+          0.9175,
+          0.9126,
+          0.8883
+        ],
+        "half_life_full": null,
+        "half_life_resampled": null,
+        "min_retention_full": 0.8883,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.02,
+        "U_full": [
+          206,
+          258,
+          214,
+          177,
+          158,
+          155,
+          151,
+          147
+        ],
+        "U_resampled": [
+          206,
+          258,
+          214,
+          177,
+          158,
+          155,
+          151,
+          147
+        ],
+        "retention_full": [
+          1.0,
+          1.2524,
+          1.0388,
+          0.8592,
+          0.767,
+          0.7524,
+          0.733,
+          0.7136
+        ],
+        "retention_resampled": [
+          1.0,
+          1.2524,
+          1.0388,
+          0.8592,
+          0.767,
+          0.7524,
+          0.733,
+          0.7136
+        ],
+        "half_life_full": 5,
+        "half_life_resampled": 5,
+        "min_retention_full": 0.7136,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.05,
+        "U_full": [
+          206,
+          257,
+          179,
+          157,
+          136,
+          126,
+          111,
+          104
+        ],
+        "U_resampled": [
+          206,
+          257,
+          179,
+          157,
+          136,
+          126,
+          111,
+          104
+        ],
+        "retention_full": [
+          1.0,
+          1.2476,
+          0.8689,
+          0.7621,
+          0.6602,
+          0.6117,
+          0.5388,
+          0.5049
+        ],
+        "retention_resampled": [
+          1.0,
+          1.2476,
+          0.8689,
+          0.7621,
+          0.6602,
+          0.6117,
+          0.5388,
+          0.5049
+        ],
+        "half_life_full": 4,
+        "half_life_resampled": 4,
+        "min_retention_full": 0.5049,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.08,
+        "U_full": [
+          206,
+          247,
+          168,
+          140,
+          109,
+          73,
+          47,
+          21
+        ],
+        "U_resampled": [
+          206,
+          247,
+          168,
+          140,
+          109,
+          73,
+          47,
+          21
+        ],
+        "retention_full": [
+          1.0,
+          1.199,
+          0.8155,
+          0.6796,
+          0.5291,
+          0.3544,
+          0.2282,
+          0.1019
+        ],
+        "retention_resampled": [
+          1.0,
+          1.199,
+          0.8155,
+          0.6796,
+          0.5291,
+          0.3544,
+          0.2282,
+          0.1019
+        ],
+        "half_life_full": 3,
+        "half_life_resampled": 3,
+        "min_retention_full": 0.1019,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.12,
+        "U_full": [
+          206,
+          237,
+          150,
+          113,
+          58,
+          5,
+          7,
+          10
+        ],
+        "U_resampled": [
+          206,
+          237,
+          150,
+          113,
+          58,
+          5,
+          7,
+          10
+        ],
+        "retention_full": [
+          1.0,
+          1.1505,
+          0.7282,
+          0.5485,
+          0.2816,
+          0.0243,
+          0.034,
+          0.0485
+        ],
+        "retention_resampled": [
+          1.0,
+          1.1505,
+          0.7282,
+          0.5485,
+          0.2816,
+          0.0243,
+          0.034,
+          0.0485
+        ],
+        "half_life_full": 3,
+        "half_life_resampled": 3,
+        "min_retention_full": 0.0243,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.18,
+        "U_full": [
+          206,
+          214,
+          129,
+          49,
+          4,
+          4,
+          7,
+          10
+        ],
+        "U_resampled": [
+          206,
+          214,
+          129,
+          49,
+          4,
+          4,
+          7,
+          10
+        ],
+        "retention_full": [
+          1.0,
+          1.0388,
+          0.6262,
+          0.2379,
+          0.0194,
+          0.0194,
+          0.034,
+          0.0485
+        ],
+        "retention_resampled": [
+          1.0,
+          1.0388,
+          0.6262,
+          0.2379,
+          0.0194,
+          0.0194,
+          0.034,
+          0.0485
+        ],
+        "half_life_full": 3,
+        "half_life_resampled": 3,
+        "min_retention_full": 0.0194,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.25,
+        "U_full": [
+          206,
+          188,
+          82,
+          10,
+          4,
+          4,
+          7,
+          10
+        ],
+        "U_resampled": [
+          206,
+          188,
+          82,
+          10,
+          4,
+          4,
+          7,
+          10
+        ],
+        "retention_full": [
+          1.0,
+          0.9126,
+          0.3981,
+          0.0485,
+          0.0194,
+          0.0194,
+          0.034,
+          0.0485
+        ],
+        "retention_resampled": [
+          1.0,
+          0.9126,
+          0.3981,
+          0.0485,
+          0.0194,
+          0.0194,
+          0.034,
+          0.0485
+        ],
+        "half_life_full": 3,
+        "half_life_resampled": 3,
+        "min_retention_full": 0.0194,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.235
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.0,
+        "U_full": [
+          206,
+          281,
+          279,
+          268,
+          254,
+          248,
+          240,
+          241
+        ],
+        "U_resampled": [
+          206,
+          281,
+          279,
+          268,
+          254,
+          248,
+          240,
+          241
+        ],
+        "retention_full": [
+          1.0,
+          1.3641,
+          1.3544,
+          1.301,
+          1.233,
+          1.2039,
+          1.165,
+          1.1699
+        ],
+        "retention_resampled": [
+          1.0,
+          1.3641,
+          1.3544,
+          1.301,
+          1.233,
+          1.2039,
+          1.165,
+          1.1699
+        ],
+        "half_life_full": null,
+        "half_life_resampled": null,
+        "min_retention_full": 1.0,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.02,
+        "U_full": [
+          206,
+          281,
+          251,
+          222,
+          207,
+          201,
+          195,
+          193
+        ],
+        "U_resampled": [
+          206,
+          281,
+          251,
+          222,
+          207,
+          201,
+          195,
+          193
+        ],
+        "retention_full": [
+          1.0,
+          1.3641,
+          1.2184,
+          1.0777,
+          1.0049,
+          0.9757,
+          0.9466,
+          0.9369
+        ],
+        "retention_resampled": [
+          1.0,
+          1.3641,
+          1.2184,
+          1.0777,
+          1.0049,
+          0.9757,
+          0.9466,
+          0.9369
+        ],
+        "half_life_full": null,
+        "half_life_resampled": null,
+        "min_retention_full": 0.9369,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.05,
+        "U_full": [
+          206,
+          280,
+          208,
+          198,
+          181,
+          167,
+          147,
+          134
+        ],
+        "U_resampled": [
+          206,
+          280,
+          208,
+          198,
+          181,
+          167,
+          147,
+          134
+        ],
+        "retention_full": [
+          1.0,
+          1.3592,
+          1.0097,
+          0.9612,
+          0.8786,
+          0.8107,
+          0.7136,
+          0.6505
+        ],
+        "retention_resampled": [
+          1.0,
+          1.3592,
+          1.0097,
+          0.9612,
+          0.8786,
+          0.8107,
+          0.7136,
+          0.6505
+        ],
+        "half_life_full": 6,
+        "half_life_resampled": 6,
+        "min_retention_full": 0.6505,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.08,
+        "U_full": [
+          206,
+          271,
+          197,
+          177,
+          149,
+          99,
+          62,
+          25
+        ],
+        "U_resampled": [
+          206,
+          271,
+          197,
+          177,
+          149,
+          99,
+          62,
+          25
+        ],
+        "retention_full": [
+          1.0,
+          1.3155,
+          0.9563,
+          0.8592,
+          0.7233,
+          0.4806,
+          0.301,
+          0.1214
+        ],
+        "retention_resampled": [
+          1.0,
+          1.3155,
+          0.9563,
+          0.8592,
+          0.7233,
+          0.4806,
+          0.301,
+          0.1214
+        ],
+        "half_life_full": 5,
+        "half_life_resampled": 5,
+        "min_retention_full": 0.1214,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.12,
+        "U_full": [
+          206,
+          260,
+          176,
+          142,
+          81,
+          7,
+          10,
+          13
+        ],
+        "U_resampled": [
+          206,
+          260,
+          176,
+          142,
+          81,
+          7,
+          10,
+          13
+        ],
+        "retention_full": [
+          1.0,
+          1.2621,
+          0.8544,
+          0.6893,
+          0.3932,
+          0.034,
+          0.0485,
+          0.0631
+        ],
+        "retention_resampled": [
+          1.0,
+          1.2621,
+          0.8544,
+          0.6893,
+          0.3932,
+          0.034,
+          0.0485,
+          0.0631
+        ],
+        "half_life_full": 4,
+        "half_life_resampled": 4,
+        "min_retention_full": 0.034,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.18,
+        "U_full": [
+          206,
+          236,
+          154,
+          60,
+          7,
+          6,
+          10,
+          13
+        ],
+        "U_resampled": [
+          206,
+          236,
+          154,
+          60,
+          7,
+          6,
+          10,
+          13
+        ],
+        "retention_full": [
+          1.0,
+          1.1456,
+          0.7476,
+          0.2913,
+          0.034,
+          0.0291,
+          0.0485,
+          0.0631
+        ],
+        "retention_resampled": [
+          1.0,
+          1.1456,
+          0.7476,
+          0.2913,
+          0.034,
+          0.0291,
+          0.0485,
+          0.0631
+        ],
+        "half_life_full": 3,
+        "half_life_resampled": 3,
+        "min_retention_full": 0.0291,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.25,
+        "U_full": [
+          206,
+          206,
+          98,
+          11,
+          7,
+          6,
+          10,
+          13
+        ],
+        "U_resampled": [
+          206,
+          206,
+          98,
+          11,
+          7,
+          6,
+          10,
+          13
+        ],
+        "retention_full": [
+          1.0,
+          1.0,
+          0.4757,
+          0.0534,
+          0.034,
+          0.0291,
+          0.0485,
+          0.0631
+        ],
+        "retention_resampled": [
+          1.0,
+          1.0,
+          0.4757,
+          0.0534,
+          0.034,
+          0.0291,
+          0.0485,
+          0.0631
+        ],
+        "half_life_full": 3,
+        "half_life_resampled": 3,
+        "min_retention_full": 0.0291,
+        "trunc_rate_first": 0.235,
+        "trunc_rate_last": 0.0
+      }
+    ],
+    "paper_claim": "§23: the half-life of a 400-task pool is three windows",
+    "train_budget": 4096,
+    "eval_budget": 8192,
+    "cells_reaching_three_windows": [
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.08,
+        "half_life_full": 3,
+        "half_life_resampled": 3
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.12,
+        "half_life_full": 3,
+        "half_life_resampled": 3
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.18,
+        "half_life_full": 3,
+        "half_life_resampled": 3
+      },
+      {
+        "completion_gain": 0.0,
+        "collapse_rate": 0.25,
+        "half_life_full": 3,
+        "half_life_resampled": 3
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.18,
+        "half_life_full": 3,
+        "half_life_resampled": 3
+      },
+      {
+        "completion_gain": 0.3,
+        "collapse_rate": 0.25,
+        "half_life_full": 3,
+        "half_life_resampled": 3
+      }
+    ],
+    "p2_verdict": "SUPPORTED",
+    "mechanism_note": "completion_gain 减少截断 → 有信号题增多 → U 上升（方向相反）；collapse_rate 让普通题组内方差归零 → U 下降。两者作用通路不同，需在报告里分开写。"
+  },
+  "e9_three_factor": {
+    "windows_list": [
+      4,
+      8,
+      12
+    ],
+    "n_seeds": 3,
+    "cells": [
+      {
+        "log_mode": "full",
+        "windows": 4,
+        "random_endpoint": 58.2624,
+        "rollout_endpoint": 58.3782,
+        "diff": 0.1158,
+        "ci95": [
+          0.1042,
+          0.1274
+        ],
+        "direction": "positive",
+        "noise_level": "below_same_weight_eval_noise",
+        "random_var_last": 0.10682,
+        "rollout_var_last": 0.10509
+      },
+      {
+        "log_mode": "full",
+        "windows": 8,
+        "random_endpoint": 58.6875,
+        "rollout_endpoint": 58.7349,
+        "diff": 0.0474,
+        "ci95": [
+          0.0096,
+          0.0852
+        ],
+        "direction": "positive",
+        "noise_level": "below_same_weight_eval_noise",
+        "random_var_last": 0.09496,
+        "rollout_var_last": 0.08086
+      },
+      {
+        "log_mode": "full",
+        "windows": 12,
+        "random_endpoint": 59.0966,
+        "rollout_endpoint": 59.0607,
+        "diff": -0.0359,
+        "ci95": [
+          -0.1179,
+          0.0461
+        ],
+        "direction": "not_distinguishable",
+        "noise_level": "below_same_weight_eval_noise",
+        "random_var_last": 0.09264,
+        "rollout_var_last": 0.07721
+      },
+      {
+        "log_mode": "resampled",
+        "windows": 4,
+        "random_endpoint": 58.2624,
+        "rollout_endpoint": 58.3782,
+        "diff": 0.1158,
+        "ci95": [
+          0.1042,
+          0.1274
+        ],
+        "direction": "positive",
+        "noise_level": "below_same_weight_eval_noise",
+        "random_var_last": 0.19251,
+        "rollout_var_last": 0.17255
+      },
+      {
+        "log_mode": "resampled",
+        "windows": 8,
+        "random_endpoint": 58.6875,
+        "rollout_endpoint": 58.7349,
+        "diff": 0.0474,
+        "ci95": [
+          0.0096,
+          0.0852
+        ],
+        "direction": "positive",
+        "noise_level": "below_same_weight_eval_noise",
+        "random_var_last": 0.19588,
+        "rollout_var_last": 0.17482
+      },
+      {
+        "log_mode": "resampled",
+        "windows": 12,
+        "random_endpoint": 59.0966,
+        "rollout_endpoint": 59.0607,
+        "diff": -0.0359,
+        "ci95": [
+          -0.1179,
+          0.0461
+        ],
+        "direction": "not_distinguishable",
+        "noise_level": "below_same_weight_eval_noise",
+        "random_var_last": 0.19411,
+        "rollout_var_last": 0.17309
+      }
+    ],
+    "note": "日志口径只影响控制器看到的信号；学习侧两模式完全相同，故端点分数差异只来自换池时机（此处 refresh=none，理论上应一致）"
+  },
+  "e10_noise_calibration": {
+    "benchmark": {
+      "same_weight_eval_diff": 0.17,
+      "ladder_sd": 0.52,
+      "ladder_range": 1.25,
+      "ladder_scores": [
+        54.74,
+        55.27,
+        54.45,
+        54.03
+      ],
+      "source": "§26 Evaluation Protocol and Noise Analysis"
+    },
+    "rows": [
+      {
+        "source": "paper",
+        "label": "A-RSI 主增益 57.77→61.05",
+        "effect": 3.28,
+        "abs_effect": 3.28,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "above_observed_range",
+        "interpretation": "超过 §26 观测极差，值得在真实栈上做重复训练臂检验",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "Format-corrected 增益（§19）",
+        "effect": 3.27,
+        "abs_effect": 3.27,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "above_observed_range",
+        "interpretation": "超过 §26 观测极差，值得在真实栈上做重复训练臂检验",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "MiMo A-RSI − continued reuse（Appendix L）",
+        "effect": 0.7,
+        "abs_effect": 0.7,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "within_observed_range",
+        "interpretation": "落在 §26 四次对照运行极差 1.25 内，属噪声量级",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "MiMo A-RSI − every-window（Appendix L）",
+        "effect": 0.02,
+        "abs_effect": 0.02,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_same_weight_eval_noise",
+        "interpretation": "小于同一权重两次评测差 0.17，原型机制可分辨但真实评测无法分辨",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "MiMo A-RSI − periodic（Appendix L）",
+        "effect": 0.18,
+        "abs_effect": 0.18,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "Table 5 failure-prioritized − random",
+        "effect": -2.63,
+        "abs_effect": 2.63,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "above_observed_range",
+        "interpretation": "超过 §26 观测极差，值得在真实栈上做重复训练臂检验",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "Table 5 ladder − random",
+        "effect": -0.82,
+        "abs_effect": 0.82,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "within_observed_range",
+        "interpretation": "落在 §26 四次对照运行极差 1.25 内，属噪声量级",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "Table 5 rollout − random",
+        "effect": -1.45,
+        "abs_effect": 1.45,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "above_observed_range",
+        "interpretation": "超过 §26 观测极差，值得在真实栈上做重复训练臂检验",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "paper",
+        "label": "§26 同权重两次评测差",
+        "effect": 0.17,
+        "abs_effect": 0.17,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "A-RSI − Fixed-3（逐窗口恒等）",
+        "effect": 0.0,
+        "abs_effect": 0.0,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_same_weight_eval_noise",
+        "interpretation": "小于同一权重两次评测差 0.17，原型机制可分辨但真实评测无法分辨",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "A-RSI − No-Refresh @窗口6",
+        "effect": 0.534,
+        "abs_effect": 0.534,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "within_observed_range",
+        "interpretation": "落在 §26 四次对照运行极差 1.25 内，属噪声量级",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "A-RSI − Continuous",
+        "effect": 1.192,
+        "abs_effect": 1.192,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "within_observed_range",
+        "interpretation": "落在 §26 四次对照运行极差 1.25 内，属噪声量级",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "A-RSI − Periodic",
+        "effect": 0.244,
+        "abs_effect": 0.244,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "Select-Rollout − random",
+        "effect": 0.378,
+        "abs_effect": 0.378,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "原始增益",
+        "effect": 3.309,
+        "abs_effect": 3.309,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "above_observed_range",
+        "interpretation": "超过 §26 观测极差，值得在真实栈上做重复训练臂检验",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v2",
+        "label": "格式校正后增益",
+        "effect": 1.683,
+        "abs_effect": 1.683,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "above_observed_range",
+        "interpretation": "超过 §26 观测极差，值得在真实栈上做重复训练臂检验",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v3",
+        "label": "长复用 rollout − random",
+        "effect": -0.067,
+        "abs_effect": 0.067,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_same_weight_eval_noise",
+        "interpretation": "小于同一权重两次评测差 0.17，原型机制可分辨但真实评测无法分辨",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v3",
+        "label": "固定三窗口 rollout − random",
+        "effect": 0.202,
+        "abs_effect": 0.202,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v3",
+        "label": "长复用 oracle − random",
+        "effect": 0.29,
+        "abs_effect": 0.29,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v3",
+        "label": "长复用 w16 rollout − random",
+        "effect": -0.271,
+        "abs_effect": 0.271,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "below_single_run_sd",
+        "interpretation": "小于 §26 单次运行样本 sd 0.52，不可作为可观测效应预测",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      },
+      {
+        "source": "v3",
+        "label": "固定三窗口 frontier − random",
+        "effect": -0.553,
+        "abs_effect": 0.553,
+        "same_weight_eval_diff": 0.17,
+        "ladder_sd": 0.52,
+        "ladder_range": 1.25,
+        "level": "within_observed_range",
+        "interpretation": "落在 §26 四次对照运行极差 1.25 内，属噪声量级",
+        "caveat": "§26 原句：variability does not provide replicated uncertainty for each endpoint policy difference；本分级不是显著性检验"
+      }
+    ],
+    "counts": {
+      "above_observed_range": 6,
+      "within_observed_range": 5,
+      "below_same_weight_eval_noise": 3,
+      "below_single_run_sd": 7
+    },
+    "verdict": "原型里绝大多数机制级差值都小于 §26 的单次运行 sd 0.52 或同权重评测差 0.17，只能证明机制方向，不能预测真实栈上的可观测效应；超过观测极差 1.25 的才值得做重复训练臂检验。"
+  },
+  "e11_health_gate": {
+    "arms": {
+      "No-Refresh": {
+        "halted_seeds": 0,
+        "n_seeds": 3,
+        "halted_at_windows": [],
+        "mean_last_window": 8.0,
+        "endpoint_mean": 58.6875,
+        "sample_health_log": [
+          {
+            "window": 1,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 194,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 2,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 141,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 3,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 161,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 4,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 185,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 5,
+            "n_prompts": 400,
+            "empty_batches": 1,
+            "normal_optimizer_steps": 98,
+            "normal_frac": 0.98,
+            "zero_signal_warnings": 207,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 6,
+            "n_prompts": 400,
+            "empty_batches": 1,
+            "normal_optimizer_steps": 98,
+            "normal_frac": 0.98,
+            "zero_signal_warnings": 211,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 7,
+            "n_prompts": 400,
+            "empty_batches": 1,
+            "normal_optimizer_steps": 98,
+            "normal_frac": 0.98,
+            "zero_signal_warnings": 212,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 8,
+            "n_prompts": 400,
+            "empty_batches": 1,
+            "normal_optimizer_steps": 98,
+            "normal_frac": 0.98,
+            "zero_signal_warnings": 217,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          }
+        ]
+      },
+      "Fixed-3": {
+        "halted_seeds": 0,
+        "n_seeds": 3,
+        "halted_at_windows": [],
+        "mean_last_window": 8.0,
+        "endpoint_mean": 58.746,
+        "sample_health_log": [
+          {
+            "window": 1,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 194,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 2,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 141,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 3,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 161,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 4,
+            "n_prompts": 400,
+            "empty_batches": 1,
+            "normal_optimizer_steps": 98,
+            "normal_frac": 0.98,
+            "zero_signal_warnings": 204,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 5,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 130,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 6,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 151,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 7,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 185,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 8,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 137,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          }
+        ]
+      },
+      "A-RSI": {
+        "halted_seeds": 0,
+        "n_seeds": 3,
+        "halted_at_windows": [],
+        "mean_last_window": 8.0,
+        "endpoint_mean": 58.746,
+        "sample_health_log": [
+          {
+            "window": 1,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 194,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 2,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 141,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 3,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 161,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 4,
+            "n_prompts": 400,
+            "empty_batches": 1,
+            "normal_optimizer_steps": 98,
+            "normal_frac": 0.98,
+            "zero_signal_warnings": 204,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 5,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 130,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 6,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 151,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 7,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 185,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          },
+          {
+            "window": 8,
+            "n_prompts": 400,
+            "empty_batches": 0,
+            "normal_optimizer_steps": 100,
+            "normal_frac": 1.0,
+            "zero_signal_warnings": 137,
+            "passed": true,
+            "retried": false,
+            "halted": false
+          }
+        ]
+      }
+    },
+    "paper": "§28 No-Refresh failed twice at window 7 with 94/100 normal steps, 35 zero-signal warnings；§31 记 S31 停止、S32 未观测",
+    "config": {
+      "health_min_normal_frac": 0.97
+    }
+  },
+  "e11b_health_frontier": {
+    "collapses": [
+      0.0,
+      0.02,
+      0.05,
+      0.08,
+      0.12,
+      0.18
+    ],
+    "results": [
+      {
+        "collapse_rate": 0.0,
+        "No-Refresh": {
+          "halted_seeds": 0,
+          "n_seeds": 3,
+          "halted_at_windows": [],
+          "mean_last_window": 8.0,
+          "zero_signal_warnings": [
+            195.3,
+            133.3,
+            149.0,
+            178.0,
+            195.3,
+            203.3,
+            206.3,
+            206.0
+          ],
+          "min_normal_steps": 98
+        },
+        "Fixed-3": {
+          "halted_seeds": 0,
+          "n_seeds": 3,
+          "halted_at_windows": [],
+          "mean_last_window": 8.0,
+          "zero_signal_warnings": [
+            195.3,
+            133.3,
+            149.0,
+            200.3,
+            133.0,
+            152.3,
+            200.3,
+            136.3
+          ],
+          "min_normal_steps": 94
+        }
+      },
+      {
+        "collapse_rate": 0.02,
+        "No-Refresh": {
+          "halted_seeds": 0,
+          "n_seeds": 3,
+          "halted_at_windows": [],
+          "mean_last_window": 8.0,
+          "zero_signal_warnings": [
+            195.3,
+            135.0,
+            166.3,
+            219.0,
+            236.0,
+            239.3,
+            243.7,
+            247.0
+          ],
+          "min_normal_steps": 96
+        },
+        "Fixed-3": {
+          "halted_seeds": 0,
+          "n_seeds": 3,
+          "halted_at_windows": [],
+          "mean_last_window": 8.0,
+          "zero_signal_warnings": [
+            195.3,
+            135.0,
+            166.3,
+            200.3,
+            132.0,
+            167.3,
+            200.3,
+            137.7
+          ],
+          "min_normal_steps": 94
+        }
+      },
+      {
+        "collapse_rate": 0.05,
+        "No-Refresh": {
+          "halted_seeds": 3,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            6,
+            6,
+            5
+          ],
+          "mean_last_window": 5.67,
+          "zero_signal_warnings": [
+            195.3,
+            134.3,
+            203.7,
+            237.0,
+            256.3
+          ],
+          "min_normal_steps": 92
+        },
+        "Fixed-3": {
+          "halted_seeds": 0,
+          "n_seeds": 3,
+          "halted_at_windows": [],
+          "mean_last_window": 8.0,
+          "zero_signal_warnings": [
+            195.3,
+            134.3,
+            203.7,
+            200.3,
+            136.0,
+            197.7,
+            200.3,
+            140.3
+          ],
+          "min_normal_steps": 94
+        }
+      },
+      {
+        "collapse_rate": 0.08,
+        "No-Refresh": {
+          "halted_seeds": 3,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            5,
+            6,
+            5
+          ],
+          "mean_last_window": 5.33,
+          "zero_signal_warnings": [
+            195.3,
+            144.7,
+            223.7,
+            253.0,
+            282.0
+          ],
+          "min_normal_steps": 90
+        },
+        "Fixed-3": {
+          "halted_seeds": 1,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            7
+          ],
+          "mean_last_window": 7.67,
+          "zero_signal_warnings": [
+            195.3,
+            144.7,
+            223.7,
+            200.7,
+            144.7,
+            228.3,
+            200.3
+          ],
+          "min_normal_steps": 94
+        }
+      },
+      {
+        "collapse_rate": 0.12,
+        "No-Refresh": {
+          "halted_seeds": 3,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            5,
+            5,
+            5
+          ],
+          "mean_last_window": 5.0,
+          "zero_signal_warnings": [
+            195.3,
+            157.0,
+            239.7,
+            282.7,
+            339.7
+          ],
+          "min_normal_steps": 72
+        },
+        "Fixed-3": {
+          "halted_seeds": 1,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            7
+          ],
+          "mean_last_window": 7.67,
+          "zero_signal_warnings": [
+            195.3,
+            157.0,
+            239.7,
+            200.7,
+            158.0,
+            242.0,
+            200.3
+          ],
+          "min_normal_steps": 94
+        }
+      },
+      {
+        "collapse_rate": 0.18,
+        "No-Refresh": {
+          "halted_seeds": 3,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            5,
+            4,
+            5
+          ],
+          "mean_last_window": 4.67,
+          "zero_signal_warnings": [
+            195.3,
+            179.0,
+            264.0,
+            353.0
+          ],
+          "min_normal_steps": 8
+        },
+        "Fixed-3": {
+          "halted_seeds": 1,
+          "n_seeds": 3,
+          "halted_at_windows": [
+            6
+          ],
+          "mean_last_window": 7.33,
+          "zero_signal_warnings": [
+            195.3,
+            179.0,
+            264.0,
+            200.7,
+            175.7,
+            262.3
+          ],
+          "min_normal_steps": 96
+        }
+      }
+    ],
+    "no_refresh_halts_at_collapse": [
+      0.05,
+      0.08,
+      0.12,
+      0.18
+    ],
+    "paper": "§28: No-Refresh failed twice at window 7 with 94/100 normal steps, 35 zero-signal warnings; §31: S31 halted, S32 unobserved; §23 ✗: pre-registered primary endpoint has no reading",
+    "prereg_consequence": "对照臂提前停止会让预注册主终点无读数；复现时应预登记兜底口径（如统一窗口 6 比较 + last-observation-carried-forward 敏感性区间）"
+  }
+}

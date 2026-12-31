@@ -1,0 +1,349 @@
+{
+  "config": {
+    "generated_at": "2026-12-21 20:26:32 UTC+08:00",
+    "scope": "研究充分性审计；零训练算力；零加门",
+    "n_sim": 200000,
+    "seed": 20261216
+  },
+  "adequacy": {
+    "schema": "A-RSI research adequacy audit v23",
+    "independence": {
+      "no_imports_of_tested_modules": true,
+      "n_sim": 200000,
+      "seed": 20261216,
+      "note": "固定序列+Holm 用独立向量化实现；配对结构由共享 A-RSI 臂的共同因子构造；充分性判据为静态/解析判定"
+    },
+    "family": {
+      "rows": [
+        {
+          "n_pairs": 136,
+          "sigma_case": "CI上界",
+          "n_sim": 60000,
+          "seed": 20261352,
+          "sigma": 0.553835,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.0484,
+          "conditional_secondary_reject_rate": 0.195937,
+          "fwer_any": 0.0484,
+          "joint_primary_and_secondary": 0.009483,
+          "unconditional_holm_any": 0.039217,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.2989,
+            "p_ge_1": 0.1959,
+            "p_ge_2": 0.0634
+          }
+        },
+        {
+          "n_pairs": 136,
+          "sigma_case": "点估计",
+          "n_sim": 60000,
+          "seed": 20261359,
+          "sigma": 0.4635,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.048117,
+          "conditional_secondary_reject_rate": 0.194319,
+          "fwer_any": 0.048117,
+          "joint_primary_and_secondary": 0.00935,
+          "unconditional_holm_any": 0.040433,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.291,
+            "p_ge_1": 0.1943,
+            "p_ge_2": 0.0641
+          }
+        },
+        {
+          "n_pairs": 191,
+          "sigma_case": "CI上界",
+          "n_sim": 60000,
+          "seed": 20261407,
+          "sigma": 0.553835,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.04825,
+          "conditional_secondary_reject_rate": 0.187219,
+          "fwer_any": 0.04825,
+          "joint_primary_and_secondary": 0.009033,
+          "unconditional_holm_any": 0.039033,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.2694,
+            "p_ge_1": 0.1872,
+            "p_ge_2": 0.0549
+          }
+        },
+        {
+          "n_pairs": 191,
+          "sigma_case": "点估计",
+          "n_sim": 60000,
+          "seed": 20261414,
+          "sigma": 0.4635,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.050567,
+          "conditional_secondary_reject_rate": 0.189519,
+          "fwer_any": 0.050567,
+          "joint_primary_and_secondary": 0.009583,
+          "unconditional_holm_any": 0.0396,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.2815,
+            "p_ge_1": 0.1895,
+            "p_ge_2": 0.0606
+          }
+        },
+        {
+          "n_pairs": 200,
+          "sigma_case": "CI上界",
+          "n_sim": 60000,
+          "seed": 20261416,
+          "sigma": 0.553835,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.047617,
+          "conditional_secondary_reject_rate": 0.19006,
+          "fwer_any": 0.047617,
+          "joint_primary_and_secondary": 0.00905,
+          "unconditional_holm_any": 0.041233,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.2993,
+            "p_ge_1": 0.1901,
+            "p_ge_2": 0.0683
+          }
+        },
+        {
+          "n_pairs": 200,
+          "sigma_case": "点估计",
+          "n_sim": 60000,
+          "seed": 20261423,
+          "sigma": 0.4635,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.049817,
+          "conditional_secondary_reject_rate": 0.188357,
+          "fwer_any": 0.049817,
+          "joint_primary_and_secondary": 0.009383,
+          "unconditional_holm_any": 0.039767,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.2787,
+            "p_ge_1": 0.1884,
+            "p_ge_2": 0.0559
+          }
+        },
+        {
+          "n_pairs": 550,
+          "sigma_case": "CI上界",
+          "n_sim": 60000,
+          "seed": 20261766,
+          "sigma": 0.553835,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.050133,
+          "conditional_secondary_reject_rate": 0.209441,
+          "fwer_any": 0.050133,
+          "joint_primary_and_secondary": 0.0105,
+          "unconditional_holm_any": 0.04335,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.3165,
+            "p_ge_1": 0.2094,
+            "p_ge_2": 0.0688
+          }
+        },
+        {
+          "n_pairs": 550,
+          "sigma_case": "点估计",
+          "n_sim": 60000,
+          "seed": 20261773,
+          "sigma": 0.4635,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.050167,
+          "conditional_secondary_reject_rate": 0.193355,
+          "fwer_any": 0.050167,
+          "joint_primary_and_secondary": 0.0097,
+          "unconditional_holm_any": 0.0423,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.2874,
+            "p_ge_1": 0.1934,
+            "p_ge_2": 0.0625
+          }
+        },
+        {
+          "n_pairs": 692,
+          "sigma_case": "CI上界",
+          "n_sim": 60000,
+          "seed": 20261908,
+          "sigma": 0.553835,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.051133,
+          "conditional_secondary_reject_rate": 0.198175,
+          "fwer_any": 0.051133,
+          "joint_primary_and_secondary": 0.010133,
+          "unconditional_holm_any": 0.042783,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.3077,
+            "p_ge_1": 0.1982,
+            "p_ge_2": 0.0691
+          }
+        },
+        {
+          "n_pairs": 692,
+          "sigma_case": "点估计",
+          "n_sim": 60000,
+          "seed": 20261915,
+          "sigma": 0.4635,
+          "delta_true": 0.0,
+          "p_correlation_rho": 0.5,
+          "primary_reject_rate": 0.0495,
+          "conditional_secondary_reject_rate": 0.203704,
+          "fwer_any": 0.0495,
+          "joint_primary_and_secondary": 0.010083,
+          "unconditional_holm_any": 0.042983,
+          "secondary_reject_count_given_primary": {
+            "mean": 0.3071,
+            "p_ge_1": 0.2037,
+            "p_ge_2": 0.066
+          }
+        }
+      ],
+      "holm_itself_ok": "独立向量化 Holm 与真实管线 holm 在 5,000×4 组随机 p 值上逐格一致（差异格 0）；全局零假设下无条件 Holm 的 4-secondary FWER≈0.0404 ≤0.05，**Holm 算法本身有效**。问题不在校正方法，而在门控后的条件解释。",
+      "key_numbers": {
+        "primary_reject_rate_at_n191": 0.04864,
+        "fwer_any_at_n191": 0.04864,
+        "conditional_secondary_at_n191": 0.198808,
+        "unconditional_holm_at_n191": 0.0404,
+        "joint_primary_and_secondary_at_n191": 0.00967
+      },
+      "finding": "S1：固定序列门控把整体 FWER_any 钉在 α=0.05（primary 独享 α，secondary 只在 primary 显著后才检验），但**条件 secondary 误拒率**≈0.1988、约为 α 的 4 倍：primary 显著本身是选择事件，且 5 个对比共享同一 A-RSI 臂使 p 值相关（rho=0.5）。Holm 控制的是无条件 family FWER（实测 0.0404，有效），不提供「已通过 primary 门」之后的条件错误率保证。",
+      "implication": "secondary 的 4 个 Holm 结论必须标注为**门控后的条件性/探索性结论**，不得与 primary 的确认性结论并列宣称；报告须同时给出 FWER_any 与条件 secondary 误拒率。这是前二十二轮从未验过的维度。"
+    },
+    "seed_coverage": {
+      "silent_intersection": true,
+      "has_seed_coverage_field": true,
+      "finding": "S2：`paired_diffs` 用 `set(data[a]) & set(data[b])` 静默取种子交集。若某臂缺种子或种子编号不对齐，n_pairs 会静默下降，而 `se=sd/√n`、t 分位数、V18 bootstrap 与 6 格 CI 全部按缩水后的 n 计算——没有字段记录「计划种子数 / 实际配对数 / 缺失种子」，真实栈上可能把覆盖缺口误读为统计结论。",
+      "fix": "在 analyze() 输出 `seed_coverage`：planned_seeds（配置中各臂 seeds 并集）、matched_seeds、missing_by_arm、coverage_rate，并在 coverage_rate<1 时输出 `W_SEED_COVERAGE` 警示；V18 bootstrap 与 se 口径不变，不新增 pre-flight / lint 门。",
+      "severity": "medium"
+    },
+    "adequacy": {
+      "protocol_version": "v23",
+      "report_mentions_adequacy": true,
+      "n_criteria": 14,
+      "n_pass": 6,
+      "n_partial": 1,
+      "n_not_pass": 7,
+      "criteria": [
+        {
+          "id": "A1",
+          "layer": "A 一手事实层",
+          "criterion": "论文 143 条一手事实有单一可信源与引用链",
+          "status": "PASS",
+          "evidence": "config_lock.py 143 条 + 13 组数字契约 consistent"
+        },
+        {
+          "id": "A2",
+          "layer": "A 一手事实层",
+          "criterion": "abs 页 7 条声明逐条对齐到协议/验收项",
+          "status": "PARTIAL",
+          "evidence": "C1–C6 已建验收项；A7 的 +3.27 出现 0 次（G2 撤回完整进入声明），进入的只有 800 新题预算口径与 S32 端点名"
+        },
+        {
+          "id": "A3",
+          "layer": "A 一手事实层",
+          "criterion": "公式由独立实现反查（不调用被测模块）",
+          "status": "PASS",
+          "evidence": "v19/v20/v21 三个独立 MC；v23 新增固定序列+Holm FWER"
+        },
+        {
+          "id": "B1",
+          "layer": "B 设计与协议层 L0",
+          "criterion": "判定体系完备且互斥",
+          "status": "PASS",
+          "evidence": "6 格 sum_masks≡1、任意两格重叠率=0（v20 t 口径）"
+        },
+        {
+          "id": "B2",
+          "layer": "B 设计与协议层 L0",
+          "criterion": "预算、样本量、σ 不确定性、拍板时序无回环",
+          "status": "PASS",
+          "evidence": "n(δ,σ) 曲面 / p90-p95 余量 / 两段式规则 / D4 步骤③作废"
+        },
+        {
+          "id": "B3",
+          "layer": "B 设计与协议层 L0",
+          "criterion": "结论等级与适用域绑定到「做了什么」",
+          "status": "PASS",
+          "evidence": "L0/L1/L2 注册表、conclusion_scope、E_timing/E_headline 分层"
+        },
+        {
+          "id": "B4",
+          "layer": "B 设计与协议层 L0",
+          "criterion": "多对比错误率在相关 p 值下有独立验证",
+          "status": "FAIL_BEFORE_V23",
+          "evidence": "第十七轮只验 Holm 算法一致性；v23 首次做 FWER 条件错误率 MC"
+        },
+        {
+          "id": "B5",
+          "layer": "B 设计与协议层 L0",
+          "criterion": "配对种子覆盖有显式记录",
+          "status": "FAIL_BEFORE_V23",
+          "evidence": "paired_diffs 静默取交集；v23 补 seed_coverage"
+        },
+        {
+          "id": "B6",
+          "layer": "B 设计与协议层 L0",
+          "criterion": "预注册冻结、统计契约逐字段零变更",
+          "status": "PASS",
+          "evidence": "15 字段 diffs=0；两个 hash 未变"
+        },
+        {
+          "id": "C1",
+          "layer": "C 确认性结论层 L1",
+          "criterion": "Phase 0 实测 σ/ρ/τ（≥73 独立 R6 臂）",
+          "status": "FAIL_REQUIRES_COMPUTE",
+          "evidence": "ρ=0 占位；σ 仅用 Q.3 情景"
+        },
+        {
+          "id": "C2",
+          "layer": "C 确认性结论层 L1",
+          "criterion": "δ_design / δ_min 基准 / 先验 DGP 看数据前拍板冻结",
+          "status": "FAIL_REQUIRES_DECISION",
+          "evidence": "still_pending_decisions 仍有 7 项"
+        },
+        {
+          "id": "C3",
+          "layer": "C 确认性结论层 L1",
+          "criterion": "真实训练栈执行（6 臂 × n* 次训练）",
+          "status": "FAIL_REQUIRES_COMPUTE",
+          "evidence": "runs/ 为空；run_manifest.json 未生成；trainer_command 占位"
+        },
+        {
+          "id": "C4",
+          "layer": "C 确认性结论层 L1",
+          "criterion": "E_timing 的确认性结论（G3 或 G_eq）",
+          "status": "NOT_AVAILABLE",
+          "evidence": "依赖 C1–C3；现只能按 L2 如实登记"
+        },
+        {
+          "id": "C5",
+          "layer": "C 确认性结论层 L1",
+          "criterion": "E_headline（+3.27）的验收",
+          "status": "OUT_OF_SCOPE",
+          "evidence": "P2 不设 St 基线臂；须另设协议，且非随机化"
+        }
+      ],
+      "verdict": "**分层的回答**：设计/协议层（L0）**充分**且已用独立实现交叉复核；确认性结论层（L1）**不充分**，且缺的不是更多审查而是真实算力与拍板。A2 是唯一残留的 PARTIAL（A7 覆盖口径），已由 G2 撤回过度声明而非硬凑覆盖。v23 闭合 B4/B5 两个此前未验/未记录的缺口后，零算力可补的审查对象已穷尽：剩余 FAIL 全部标注 REQUIRES_COMPUTE / REQUIRES_DECISION / NOT_AVAILABLE / OUT_OF_SCOPE，继续加层只会把 L0 结论重复表述，不能提升结论等级。",
+      "answer_to_user": "不充分——若「充分」指拿到论文主张的确认性结论；充分——若指零算力可得的设计、协议、统计口径与一手事实核查。必须按 L0/L1/L2 分级回答，不能混成一句「已充分」。"
+    },
+    "findings": [
+      "S1 Holm 本身有效（无条件 FWER 0.0404），但门控后条件 secondary 误拒率 ≈0.1988（4×α），secondary 须标条件性/探索性",
+      "S2 paired_diffs 静默取种子交集，缺显式覆盖记录",
+      "S3 研究充分性分三层判定：L0 充分、L1 缺算力与拍板、L2 如实登记"
+    ]
+  },
+  "invariant": {
+    "checked_fields": 15,
+    "diffs": [],
+    "status": "unchanged",
+    "p2_prereg_still_valid": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "A-RSI power/multiplicity amendment v13",
+  "supersedes": [
+    "prereg_v10.json statistics.multiplicity",
+    "plan_v10 power 表的 δ 口径说明"
+  ],
+  "prereg_hash_unchanged": "dfe29ca653d5d60b",
+  "v11_v12_still_valid": true,
+  "changes": {
+    "C1_multiplicity": "amendment v13：R1 明确「单一 primary + 4 个 secondary 固定序列」；primary 用 α=0.05 双尾，secondary 按 Holm 在剩余 4 个上做；不改主终点、不改 δ、不改 σ。",
+    "C2_posthoc_power": "删除「用观测 δ=0.0942 反算所需 n」作为计划数字的表述；改为按预设 δ_min 算功效 + 按预算报告 MDE",
+    "C3_ssr": "δ 与 σ 都来自同一批 v8 原型；真实栈若用同一批训练臂既估 σ（R6）又读终点（R1），构成内部 pilot 的样本量重估（SSR），会扰动 type I error。处置：blinded SSR（只用合并方差、不看组间标签）或独立 R6 队列；功效表须声明 σ 的来源队列。",
+    "R6_refinement": "v12 说「R6 ≥~100 独立臂」是估算；精算为：要使 σ_CI_upper ≤ 0.314016（200 臂预算允许的上界），s=0.2626 需 73 臂、s=0.30 需 966 臂、s=0.4635 无解。σ≥0.314016 时 C 档 superiority 永远不可负担。"
+  },
+  "things_not_changed": [
+    "主终点 S32 Macro11",
+    "primary 对比 Fixed-5",
+    "tier B 51/48 臂",
+    "六个 RQ",
+    "G1 C0–C3",
+    "G2 描述性门",
+    "G3' 保守 n 判据"
+  ]
+}

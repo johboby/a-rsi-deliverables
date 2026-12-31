@@ -1,0 +1,47 @@
+{
+  "L0_design_and_protocol": {
+    "label": "设计 / 协议层结论（零算力可得）",
+    "requires_training": false,
+    "may_claim": [
+      "预算曲面 n(δ,σ) 与拍板矩阵、δ_max(B,σ) 上界",
+      "5 条判定规则 + 探索性兜底格 = 6 格完备且互斥（独立 MC）",
+      "n_crit=206.191 与 α 方案的独立复核",
+      "E_timing / E_headline 分层与 A7 覆盖声明校订",
+      "σ 上界不确定性传播与 p90/p95 余量规则",
+      "预注册冻结、invariant 15 字段 diffs=0"
+    ],
+    "must_not_claim": [
+      "A-RSI 与 Fixed-5 的相对优劣",
+      "等效性成立或优势成立",
+      "「选时无用」或「刷新时机无效应」",
+      "论文 +3.27 被验收或被否定",
+      "任何真实 Macro11 数值或训练结果"
+    ]
+  },
+  "L1_preregistered_result": {
+    "label": "预注册确认性结论（需真实栈算力）",
+    "requires_training": true,
+    "gate": "G3 superiority 或 G_eq TOST 等效性，按 6 格判定分区归类",
+    "minimum_cost": "s=0.4635：δ=0 → 191 臂/策略；δ_design=0.085 → 550 臂/策略（×6 臂）",
+    "must_report": [
+      "90%/95% CI 双报",
+      "6 格显式分布与 V26 分区校验",
+      "V18–V26 lint",
+      "C1–C6 系统契约",
+      "estimand 分层"
+    ]
+  },
+  "L2_no_confirmatory_conclusion": {
+    "label": "无确认性结论（零算力，预算不足时的如实登记）",
+    "requires_training": false,
+    "may_claim": "E_timing 在当前预算与 σ 上界下未获确认性结论；已交付设计与协议层成果",
+    "must_not_claim": [
+      "「已按 G_eq 结题」",
+      "等效性成立",
+      "选时无用",
+      "「不可测」被解释为论文 headline 不可测"
+    ],
+    "wording": "预算不足 → 按 L2 如实登记「E_timing 未获确认性结论」，不降 δ_min、不改拒绝域、不做事后 power 粉饰；G_eq 仅在预算足且真实栈跑完后可用。"
+  },
+  "why_registry": "第十八轮 R1 拆掉「Phase 0 判定 δ_true」的循环依赖后，同类回环又在两处出现：v20 D4 把拍板放到 Phase 0 之后（H1），以及把需算力的 G_eq 写成零算力结题路径（H2）。结论等级注册表把「能说什么」绑定到「做了什么」，堵住这两个通道。"
+}

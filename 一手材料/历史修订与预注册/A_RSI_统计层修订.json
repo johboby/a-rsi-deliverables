@@ -1,0 +1,54 @@
+{
+  "schema": "A-RSI statistical amendment v12 / separate from frozen prereg_v10",
+  "supersedes": [
+    "prereg_v10.json gates[G2]",
+    "prereg_v10.json gates[G3].checks",
+    "prereg_v10.json power.formula scope",
+    "A_RSI_G1判据修订.json (v11, 仍有效)"
+  ],
+  "prereg_hash_unchanged": "dfe29ca653d5d60b",
+  "g1_amendment_v11_unchanged": true,
+  "findings": {
+    "A1_conceptual": "G3 的『σ 95% CI 上界<0.5』检验的是 σ 的量级，不是估计精度。计划写『先收窄 σ』有误：增加训练臂只让估计更准，不会让 σ 变小。σ=1.7282 时任何 n_R6 都无解（min_r6_arms=None）。",
+    "A2_small_n": "R6 只要求 ≥3 臂，n=3 的 CI 放大因子 6.2847。即便 s=0.2626，上界 1.6504>0.5 → G3 结构性必然 No-Go。",
+    "B_paired": "功效表用独立双样本，R1 却是配对 seeds 设计；配对应为 n·(1−ρ)。ρ 未实测前一律用 ρ=0 保守口径；原型 ρ≈0.998 是人为相关，禁止用于砍样本量。",
+    "C_g2": "G2 的 0.17 是评测分辨率，不是训练端点效应量；通过它不授权确认性主张，G2 降为描述性门。"
+  },
+  "min_r6_arms_for_sigma_upper_lt_0_5": {
+    "0.2626": 10,
+    "0.4635": 362,
+    "1.7282": null
+  },
+  "sigma_upper_max_for_200_arm_budget": 0.314016,
+  "revised_g2": {
+    "role": "descriptive_only",
+    "blocking": false,
+    "reports": [
+      "|δ| vs 0.17 评测分辨率",
+      "δ/σ_train",
+      "方向一致性"
+    ],
+    "no_binary_decision": true,
+    "note": "确认性 Go/No-Go 的唯一决定权归 G3"
+  },
+  "revised_g3": {
+    "criterion": "required_n(δ, σ_CI_upper(s_obs, n_R6)) ≤ 200/臂",
+    "inputs": [
+      "σ_train 点估计 s_obs",
+      "独立主训练臂数 n_R6",
+      "δ=0.0942",
+      "σ_eval=0.1202",
+      "预算 200/臂"
+    ],
+    "decision": "Go 才启动 C 档；否则结题明写所需 n 与 σ 情景",
+    "r6_min_arms": "≥10（s=0.2626 时使 σ 上界<0.5 的最小整数）；s=0.4635 需 362 臂，s≥0.5 无解——如实报告而非硬凑"
+  },
+  "power_scope": {
+    "design": "R1 为配对 seeds",
+    "rho_status": "未实测；预注册用 ρ=0 保守口径",
+    "rho_measurement": "R6 的同 seed 配对臂顺便估计 ρ 与配对差 sd",
+    "table_recompute": "按 (σ_CI_upper, ρ) 二维网格重算，见 feasibility grid"
+  },
+  "scope": "只改统计层判据；不改主终点、不改档位、不改六个 RQ、不重算 prereg hash、不改动 v1–P1 任何结果",
+  "note": "冻结后判据变更走独立 amendment，保持可追溯（与 G1 v11 同纪律）"
+}

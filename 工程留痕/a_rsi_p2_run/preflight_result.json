@@ -1,0 +1,61 @@
+{
+  "schema": "A-RSI P2 preflight result",
+  "config_file": "p2_config.json",
+  "frozen_config_hash_at_prereg": "ab3345ade0677d23",
+  "config_sha256_16": "fdbe0ef39656432f",
+  "config_changed_since_prereg": true,
+  "config_change_note": "v17 全面审查新增 decision_gates 等说明性字段；统计字段零变更（见 statistical_fields_unchanged）",
+  "statistical_fields_unchanged": true,
+  "statistical_fields_checked": 12,
+  "statistical_fields_diffs": [],
+  "decision_gates_check": {
+    "status": "ok",
+    "issues": []
+  },
+  "digital_contract": {
+    "status": "consistent",
+    "size": 13,
+    "failed": []
+  },
+  "protocol_version": "v16",
+  "protocol_prereg_hash": "dfe29ca653d5d60b",
+  "prereg_v10_hash_unchanged": true,
+  "status": "compliant",
+  "n_checks": 16,
+  "passed": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16"
+  ],
+  "violations": [],
+  "warnings": [
+    {
+      "id": "P2",
+      "kind": "circular_basis",
+      "note": "δ_min≡σ_eval·√2；结论须写『测量分辨率基准下等效』"
+    }
+  ],
+  "v15_base_status": "compliant",
+  "decision": "PASS → 允许进入 Phase 0",
+  "planning_placeholders_requiring_phase0_backfill": [
+    "prior_tau_over_se",
+    "rho_policy",
+    "sigma_train_measured",
+    "tier_arms_final",
+    "delta_true_measured"
+  ],
+  "note": "prior_tau_over_se=1.0 是规划值；Phase 0 后必须回填并重跑本脚本"
+}

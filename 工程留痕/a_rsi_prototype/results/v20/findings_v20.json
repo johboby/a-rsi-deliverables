@@ -1,0 +1,19 @@
+{
+  "D5": {
+    "id": "D5",
+    "severity": "medium",
+    "title": "V25 覆盖缺口报告依赖字符串匹配，脆弱且会静默失效",
+    "detail": "v19 的 `V25_coverage_residual.rate` 用 `sum(v for k,v in stability[\"distribution\"].items() if \"探索性\" in k)` 统计探索性格：① 分支标签一旦改写（或本地化/简写）就静默归零；② V18 bootstrap 的 `distribution` 只包含实际出现过的分支名，未出现的 5 格不会显式记为 0，无法核对 6 格是否都被观察；③ 只报一格占比，掩盖其余 5 格的分布，与 v19「完备划分」的语义不匹配。",
+    "fix": "改为**显式 6 格枚举 + 字符串常量集中定义**：在 `analyze_p2.py` 顶部定义 `BRANCH_LABELS`（与协议 6 格逐字一致），`V25_coverage_residual` 输出 `cell_distribution`（6 格全覆盖、缺失补 0）、`cells_observed` 与 `rate`（仍取探索性格占比以兼容旧断言），并新增 `V26_six_cell_partition` 校验 6 格计数总和≈1。不改任何格子的触发条件、不改 5 条 decision_rules、不改冻结字段。",
+    "why_it_matters": "第十九轮 C2 的教训就是「同名字段两种语义让静态 lint 放行」；V25 若靠模糊字符串匹配，等于把刚补上的完备性又交回给命名约定。"
+  },
+  "D6": {
+    "id": "D6",
+    "severity": "high",
+    "title": "闭式 TOST power 在拒绝域为空时产生负值，且已传播到 v19 独立模块",
+    "detail": "power = Φ((Δ−δ)/se − z_α) − Φ((−Δ−δ)/se + z_α) 在 Δ ≤ z_α·se（即 Δ − z_α·se ≤ 0，TOST 两个单侧拒绝域不可能同时成立）时，上项可能小于下项，闭式给出**负 power**。`mc_independent_v19.py` 与 `mc_robustness_v20.py` 第一版都未截断；v19 未暴露是因为它只在 n ≥ n_for_power 处取 power，本轮 D4 拍板矩阵在 B=200、s=1.7282、δ_design=0.085 处直接报出 **−0.5512** 这样的伪数值，15 个矩阵格受影响。",
+    "fix": "两个独立模块的 `power_analytic` 统一加 `if Δ ≤ z_α·se: return 0.0` 与 `max(0, min(1, ...))` 截断。`n_for_power` 与 `delta_max_for_budget` 的二分判定方向不变（负值<0.8 与 0<0.8 同向），故**预算曲面 67/191/… 全部数值不变**；只有拍板矩阵里原本为负的展示格改为 0 / power 不足。",
+    "why_it_matters": "这是第十五轮「两个错误互相抵消」的又一变体：公式在合法参数域外失效，但因为被用到的点都在有效域内，1,172 项自检全过也没查出来；直到把它展开成可查矩阵才暴露。"
+  },
+  "D1_D2": "D1：把第十九轮的正态 z/理论 σ 口径换成真实管线的 t 分位数/样本 sd 口径后，探索性兜底格依然大量出现，缺口结论**不是口径假象**；TOST 拒绝率与正态闭式 power 的最大偏差见字段（t 分位数使小 n 略保守）。D2：6 格在全部 90 个配置下 sum_masks≡1 且任意两格重叠率恒为 0，**完备且互斥** —— v19 只补了完备性，本轮把互斥性也钉死。"
+}

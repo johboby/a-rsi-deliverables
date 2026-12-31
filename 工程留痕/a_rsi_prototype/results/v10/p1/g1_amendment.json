@@ -1,0 +1,26 @@
+{
+  "schema": "A-RSI G1 amendment v11 / separate from frozen prereg_v10",
+  "supersedes_check": "prereg_v10.json gates[G1].checks",
+  "prereg_hash_unchanged": "dfe29ca653d5d60b",
+  "old_checks": [
+    "ct 口径 acc_only = 0",
+    "U_corr ≤ U_ct ≤ U_full"
+  ],
+  "new_checks": [
+    "C0  1−λ_fmt−λ_stop > 0（Eq.(6) 量纲契约，定理前提）",
+    "C1  每窗口 nesting_ok、missed_by_full=0、missed_by_ct=0、var(full)=var(ct)+var(fmt)+2cov(ct,fmt) 残差 <1e-8",
+    "C2  n_kept(full) ≥ n_kept(ct) ≥ n_kept(corr)",
+    "C3  ct 口径 Eq.(4) 的 acc_only=0 且 U 主导"
+  ],
+  "result_on_v8_prototype": {
+    "go": true,
+    "checks": {
+      "C0_dimension_contract": true,
+      "C1_nesting_per_window": true,
+      "C2_kept_sets_monotone": true,
+      "C3_ct_eq4_U_dominant": true
+    }
+  },
+  "scope": "判据修订，不改主终点、不改档位、不改功效表、不重算 prereg hash",
+  "note": "预注册冻结后任何判据变更走独立 amendment，保持可追溯"
+}

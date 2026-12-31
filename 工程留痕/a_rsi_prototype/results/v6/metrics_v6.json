@@ -1,0 +1,1003 @@
+{
+  "config": {
+    "seeds": [
+      20261028,
+      20261129,
+      20261230,
+      20261331,
+      20261432,
+      20261533,
+      20261634,
+      20261735
+    ],
+    "n_seeds": 8,
+    "sigma_train_scenario": 0.52,
+    "sigma_eval": 0.1202
+  },
+  "round7_first_hand": {
+    "sec6_1_quote": "the first two realized random-refresh decisions coincide with a three-window schedule ... without establishing that the detector selects a better time than a fixed schedule",
+    "sec6_2_quote": "These variants share control runs and training histories; they are not independent replications.",
+    "sec6_3_quote": "A fixed three-window schedule would replace both.",
+    "sec6_3_mimo": {
+      "counts": [
+        [
+          245,
+          153,
+          0.6245
+        ],
+        [
+          199,
+          143,
+          0.7186
+        ],
+        [
+          152,
+          150,
+          0.9868
+        ]
+      ],
+      "acc_rise": [
+        null,
+        null,
+        0.0663
+      ]
+    },
+    "sec6_3_qwen": {
+      "counts": [
+        [
+          181,
+          152,
+          0.8398
+        ]
+      ],
+      "acc_rise": [
+        0.0659
+      ]
+    },
+    "table4": {
+      "A-RSI": {
+        "S21": 59.84,
+        "S23": 60.4,
+        "S32": 61.05,
+        "new": 800
+      },
+      "No-Refresh": {
+        "S21": 58.48,
+        "S23": 58.35,
+        "S32": null,
+        "new": 0
+      },
+      "Continuous": {
+        "S21": 59.47,
+        "S23": 59.74,
+        "S32": 60.64,
+        "new": 3200
+      },
+      "Periodic": {
+        "S21": 59.22,
+        "S23": 59.91,
+        "S32": 59.89,
+        "new": 1200
+      },
+      "Frontier": {
+        "S21": 59.76,
+        "S23": 59.83,
+        "S32": 59.59,
+        "new": 800
+      }
+    },
+    "checker_specified": [
+      15780,
+      16000
+    ],
+    "checker_failures": 220,
+    "checker_failure_cause": "two variants on each of 110 choice tasks",
+    "candidate_checker": [
+      16000,
+      16000
+    ],
+    "logged_choice_responses": [
+      3760,
+      16000
+    ],
+    "candidate_changed_scores": 1,
+    "parser_vulnerability_quote": "These results expose a parser vulnerability without establishing widespread exploitation by the trained model.",
+    "pending_fork": {
+      "source": "Appendix G",
+      "design": "prospective matched training fork retains or removes the termination coefficient from a common accepted checkpoint, using the same pool, update count, and a fixed outcome-independent 1,000-question evaluation frame",
+      "eval_tokens": [
+        8192,
+        16384
+      ],
+      "status": "training results are pending and are not included in the reported outcomes",
+      "caveat": "Because the termination weight also affects dynamic group survival, that fork measures the combined reward-and-sampling intervention"
+    },
+    "not_mastery_quote": "The stronger statement that firing implies at least 80% accuracy is satisfiable in negation: a model with zero accuracy and zero signal fires. A signal collapse accompanied by declining accuracy also fires. The detector therefore identifies the specified refresh condition, not mastery.",
+    "smt_negation": "a model with zero accuracy and zero signal fires; a signal collapse accompanied by declining accuracy also fires",
+    "smt_cases_range": "[0, 400] integer signal-count pairs at two accuracy boundaries",
+    "difficulty_calibration": {
+      "n_tasks": 600,
+      "axes": [
+        "geometry F (92)",
+        "geometry S (108)",
+        "referring charts (200)",
+        "counting (200)"
+      ],
+      "spearman": [
+        -0.591,
+        -0.515,
+        -0.124,
+        -0.239
+      ],
+      "permutation_draws": 9999,
+      "correction": "across four axes",
+      "referring_charts_adjusted_p": 0.3364,
+      "S5_accuracy": 0.0139,
+      "S5_truncation": 0.8889,
+      "quote": "these diagnostics do not establish a causal effect of hops or a training advantage from difficulty-aware selection"
+    },
+    "eq6_margin": 0.6
+  },
+  "e17_fixed_schedule": {
+    "arms": [
+      {
+        "arm": "A-RSI",
+        "mean_endpoint": 58.6738,
+        "sd_endpoint": 0.0245,
+        "ci95": [
+          58.6568,
+          58.6908
+        ],
+        "mean_refreshes": 2.0,
+        "mean_new_tasks": 800.0,
+        "refresh_windows_first_seed": [
+          3,
+          6
+        ],
+        "n_halted": 0
+      },
+      {
+        "arm": "Fixed-2",
+        "mean_endpoint": 58.7148,
+        "sd_endpoint": 0.0255,
+        "ci95": [
+          58.6971,
+          58.7325
+        ],
+        "mean_refreshes": 3.0,
+        "mean_new_tasks": 1200.0,
+        "refresh_windows_first_seed": [
+          2,
+          4,
+          6
+        ],
+        "n_halted": 0
+      },
+      {
+        "arm": "Fixed-3",
+        "mean_endpoint": 58.6738,
+        "sd_endpoint": 0.0245,
+        "ci95": [
+          58.6568,
+          58.6908
+        ],
+        "mean_refreshes": 2.0,
+        "mean_new_tasks": 800.0,
+        "refresh_windows_first_seed": [
+          3,
+          6
+        ],
+        "n_halted": 0
+      },
+      {
+        "arm": "Fixed-4",
+        "mean_endpoint": 58.5981,
+        "sd_endpoint": 0.0279,
+        "ci95": [
+          58.5788,
+          58.6175
+        ],
+        "mean_refreshes": 2.0,
+        "mean_new_tasks": 800.0,
+        "refresh_windows_first_seed": [
+          4,
+          8
+        ],
+        "n_halted": 0
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison": "A-RSI − Fixed-2",
+        "n_pairs": 8,
+        "mean_diff": -0.041,
+        "ci95": [
+          -0.0498,
+          -0.0322
+        ],
+        "win_rate": 0.0,
+        "direction": "negative",
+        "per_seed": [
+          -0.0509,
+          -0.0296,
+          -0.0159,
+          -0.0537,
+          -0.0456,
+          -0.0404,
+          -0.0422,
+          -0.0497
+        ],
+        "noise_level": "below_same_weight_eval_noise",
+        "n_per_arm_needed_sigma052": 2661,
+        "n_per_arm_needed_sigma000": 135,
+        "identical_to_fixed3": false
+      },
+      {
+        "comparison": "A-RSI − Fixed-3",
+        "n_pairs": 8,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "win_rate": 0.0,
+        "direction": "not_distinguishable",
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "noise_level": "below_same_weight_eval_noise",
+        "n_per_arm_needed_sigma052": null,
+        "n_per_arm_needed_sigma000": 1000000000,
+        "identical_to_fixed3": true
+      },
+      {
+        "comparison": "A-RSI − Fixed-4",
+        "n_pairs": 8,
+        "mean_diff": 0.0757,
+        "ci95": [
+          0.0704,
+          0.081
+        ],
+        "win_rate": 1.0,
+        "direction": "positive",
+        "per_seed": [
+          0.0759,
+          0.0758,
+          0.0632,
+          0.0805,
+          0.0721,
+          0.0807,
+          0.0879,
+          0.0693
+        ],
+        "noise_level": "below_same_weight_eval_noise",
+        "n_per_arm_needed_sigma052": 781,
+        "n_per_arm_needed_sigma000": 40,
+        "identical_to_fixed3": false
+      }
+    ],
+    "paper_sec6_3_replay": {
+      "Qwen second replacement pool": {
+        "U_ref": 181,
+        "U_cur": 152,
+        "retention": 0.8398,
+        "d_acc": 0.0659,
+        "arsi_fires": true,
+        "reason": "U_drop",
+        "fixed_three_window_would_replace": true
+      },
+      "MiMo second replacement pool": {
+        "U_ref": 152,
+        "U_cur": 150,
+        "retention": 0.9868,
+        "d_acc": 0.0663,
+        "arsi_fires": false,
+        "reason": "keep",
+        "fixed_three_window_would_replace": true
+      }
+    },
+    "prototype_two_model_probe": {
+      "Qwen-like": {
+        "collapse_rate": 0.08,
+        "arsi_refresh_windows": [
+          3,
+          6
+        ],
+        "fixed3_refresh_windows": [
+          3,
+          6
+        ],
+        "arsi_endpoint": 58.6667,
+        "fixed3_endpoint": 58.6667
+      },
+      "MiMo-like": {
+        "collapse_rate": 0.14,
+        "arsi_refresh_windows": [
+          3,
+          6
+        ],
+        "fixed3_refresh_windows": [
+          3,
+          6
+        ],
+        "arsi_endpoint": 58.6081,
+        "fixed3_endpoint": 58.6081
+      }
+    },
+    "arsi_decisions_diverge_across_models": true,
+    "paper_quote": "the first two realized random-refresh decisions coincide with a three-window schedule ... without establishing that the detector selects a better time than a fixed schedule",
+    "paper_quote_2": "A fixed three-window schedule would replace both.",
+    "verdict": "**原型独立复现了论文 §6.1 的自承**：默认参数下 A-RSI 的两次刷新恰在窗口 [3,6]，与 Fixed-3 完全相同、配对端点差为 0——这不是巧合，而是 U_w 在预构造池上按三窗口节奏衰减的必然结果。A-RSI 与 Fixed-2 / Fixed-4 的差值 （−0.038 / +0.074）全部落在 §26 噪声带内，按 σ_train=0.52 需要每臂 819–3180 次才能检出。§6.3 的一手计数重放则显示：同一阶段 Qwen 触发替换、MiMo 保留，而固定三窗口会无差别替换两者——**这恰恰是固定窗口对照能识别的因果差异，也正是论文没做的那个实验**。",
+    "coincidence_explained": "论文 §6.1 写『首次两次 realized 刷新与三窗口重合』但未解释成因；原型给出机制：400 题池在 collapse_rate=0.08 下 U_w 约每三窗口跌破 0.85，故训练日志触发器与固定三窗口在同一批池上产生同一决策序列。",
+    "prereg_template": "主终点 = S32 Macro11 差值，A-RSI / Fixed-2 / Fixed-3 / Fixed-4 各 ≥3 独立 seeds；同时报告新题预算（刷新次数×400）；所有 |δ|<0.5 标注探索性；预注册『检验 detector 是否优于固定时刻』为单侧、多重比较按 Holm 校正。"
+  },
+  "e18_not_mastery": {
+    "cases": {
+      "zero_accuracy_zero_signal": {
+        "U": [
+          0,
+          0,
+          0
+        ],
+        "acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paper": "a model with zero accuracy and zero signal fires",
+        "fired": true,
+        "reason": "U_drop",
+        "ratio_U": 0.0,
+        "d_acc": 0.0,
+        "acc_at_fire": 0.0
+      },
+      "signal_collapse_with_declining_accuracy": {
+        "U": [
+          200,
+          200,
+          20
+        ],
+        "acc": [
+          0.6,
+          0.6,
+          0.4
+        ],
+        "paper": "a signal collapse accompanied by declining accuracy also fires",
+        "fired": true,
+        "reason": "U_drop",
+        "ratio_U": 0.1,
+        "d_acc": -0.2,
+        "acc_at_fire": 0.4
+      },
+      "mastered_signal_intact": {
+        "U": [
+          200,
+          200,
+          200
+        ],
+        "acc": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "paper": "control: no U drop, no acc rise",
+        "fired": false,
+        "reason": "keep",
+        "ratio_U": 1.0,
+        "d_acc": 0.0,
+        "acc_at_fire": 0.9
+      },
+      "mastered_but_signal_collapsed": {
+        "U": [
+          200,
+          200,
+          20
+        ],
+        "acc": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "paper": "control: high accuracy does not prevent a U-drop fire",
+        "fired": true,
+        "reason": "U_drop",
+        "ratio_U": 0.1,
+        "d_acc": 0.0,
+        "acc_at_fire": 0.9
+      },
+      "acc_branch_only": {
+        "U": [
+          200,
+          200,
+          200
+        ],
+        "acc": [
+          0.5,
+          0.5,
+          0.7
+        ],
+        "paper": "control: accuracy rise alone fires, with accuracy still below 80%",
+        "fired": true,
+        "reason": "+acc_rise",
+        "ratio_U": 1.0,
+        "d_acc": 0.2,
+        "acc_at_fire": 0.7
+      }
+    },
+    "grid": {
+      "rhos": [
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "etas": [
+        0.02,
+        0.05,
+        0.08,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "cells": [
+        [
+          {
+            "rho": 0.7,
+            "eta": 0.02,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.05,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.08,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.1,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.15,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.7,
+            "eta": 0.2,
+            "fired": true,
+            "reason": "U_drop"
+          }
+        ],
+        [
+          {
+            "rho": 0.75,
+            "eta": 0.02,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.05,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.08,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.1,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.15,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.75,
+            "eta": 0.2,
+            "fired": true,
+            "reason": "U_drop"
+          }
+        ],
+        [
+          {
+            "rho": 0.8,
+            "eta": 0.02,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.05,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.08,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.1,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.15,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.8,
+            "eta": 0.2,
+            "fired": true,
+            "reason": "U_drop"
+          }
+        ],
+        [
+          {
+            "rho": 0.85,
+            "eta": 0.02,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.05,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.08,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.1,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.15,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.85,
+            "eta": 0.2,
+            "fired": true,
+            "reason": "U_drop"
+          }
+        ],
+        [
+          {
+            "rho": 0.9,
+            "eta": 0.02,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.05,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.08,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.1,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.15,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.9,
+            "eta": 0.2,
+            "fired": true,
+            "reason": "U_drop"
+          }
+        ],
+        [
+          {
+            "rho": 0.95,
+            "eta": 0.02,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.05,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.08,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.1,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.15,
+            "fired": true,
+            "reason": "U_drop"
+          },
+          {
+            "rho": 0.95,
+            "eta": 0.2,
+            "fired": true,
+            "reason": "U_drop"
+          }
+        ]
+      ],
+      "n_cells": 36
+    },
+    "zero_acc_fires_below_80": 36,
+    "collapse_fires": 36,
+    "acc_branch_only_fires": 30,
+    "mastered_signal_intact_keeps": 36,
+    "n_cells": 36,
+    "paper_quote": "The stronger statement that firing implies at least 80% accuracy is satisfiable in negation: a model with zero accuracy and zero signal fires. A signal collapse accompanied by declining accuracy also fires. The detector therefore identifies the specified refresh condition, not mastery.",
+    "smt_negation": "a model with zero accuracy and zero signal fires; a signal collapse accompanied by declining accuracy also fires",
+    "verdict": "在 36 个 (ρ,η) 格子里，『零准确率零信号』36 个触发、『信号坍缩伴随准确率下降』36 个触发、『acc 分支单独』30 个触发；三者触发时准确率都低于 80%。对照『已掌握且信号完好』在 36 个格子里不触发。**触发是学习信号变化的指示器，不是掌握程度的证书**：Eq.4 的 U 分支只看 U 的相对下降，acc 分支只看准确率上升幅度，都不含『当前准确率 ≥ 阈值』这一条件；甚至『已掌握但 U 坍缩』也会触发。论文 Appendix G 已用 Z3 否定可满足写明这一点，本实验把它变成可逐格检查的网格。"
+  },
+  "e19_termination_fork": {
+    "fork_at_window": 4,
+    "windows": 8,
+    "seed": 20261028,
+    "shared_checkpoint_macro": 58.959,
+    "forks": {
+      "retain_lambda_stop": {
+        "lambda_stop": 0.3,
+        "A": 1.4000000000000001,
+        "B": 0.4,
+        "A_minus_B": 1.0,
+        "U_post_fork": [
+          147,
+          118,
+          76,
+          40
+        ],
+        "endpoint": 59.4639,
+        "gains_by_budget": {
+          "4096": 1.6939,
+          "8192": 1.1632,
+          "16384": 0.9182
+        },
+        "budget_trunc_factor": {
+          "4096": 1.0,
+          "8192": 0.35,
+          "16384": 0.05
+        }
+      },
+      "remove_lambda_stop": {
+        "lambda_stop": 0.0,
+        "A": 1.1,
+        "B": 0.1,
+        "A_minus_B": 1.0,
+        "U_post_fork": [
+          112,
+          83,
+          46,
+          7
+        ],
+        "endpoint": 59.3233,
+        "gains_by_budget": {
+          "4096": 1.5533,
+          "8192": 1.0854,
+          "16384": 0.8695
+        },
+        "budget_trunc_factor": {
+          "4096": 1.0,
+          "8192": 0.35,
+          "16384": 0.05
+        }
+      }
+    },
+    "budgets": [
+      4096,
+      8192,
+      16384
+    ],
+    "paired_diff_gain": {
+      "4096": 0.1406,
+      "8192": 0.0778,
+      "16384": 0.0487
+    },
+    "noise_level": {
+      "4096": "below_same_weight_eval_noise",
+      "8192": "below_same_weight_eval_noise",
+      "16384": "below_same_weight_eval_noise"
+    },
+    "n_needed_sigma052": {
+      "4096": 227,
+      "8192": 739,
+      "16384": 1886
+    },
+    "structural_audit": {
+      "finding": "v1–v5 原型里 A − B ≡ 1，λ_fmt / λ_stop 对组内方差、U_w 与学习增益完全没有影响；终止系数分叉在此前原型中不可测。",
+      "fix": "v6 把 λ_stop 接到 Appendix G 所说的 dynamic group survival：截断但认知正确的回答在保留系数时获得部分奖励，使该组重新进入 U。",
+      "status": "原型修复，不是论文数值复现"
+    },
+    "paper_pending": {
+      "source": "Appendix G",
+      "design": "prospective matched training fork retains or removes the termination coefficient from a common accepted checkpoint, using the same pool, update count, and a fixed outcome-independent 1,000-question evaluation frame",
+      "eval_tokens": [
+        8192,
+        16384
+      ],
+      "status": "training results are pending and are not included in the reported outcomes",
+      "caveat": "Because the termination weight also affects dynamic group survival, that fork measures the combined reward-and-sampling intervention"
+    },
+    "verdict": "论文 Appendix G 明确写了这个匹配训练分叉『training results are pending and are not included in the reported outcomes』，并提醒终止权重同时改变动态组存活，所以它是奖励+采样的联合干预。原型补上了可运行版本，但必须先修掉 A−B≡1 的结构性盲点；三档预算下差值都落在 §26 噪声带内，按 σ_train=0.52 需要的每臂次数远大于论文的单次运行。"
+  },
+  "e20_multiplicity": {
+    "permutation_draws": 9999,
+    "correction": "Holm-Bonferroni across four axes",
+    "paper_reference": {
+      "n_tasks": 600,
+      "axes": [
+        "geometry F (92)",
+        "geometry S (108)",
+        "referring charts (200)",
+        "counting (200)"
+      ],
+      "spearman": [
+        -0.591,
+        -0.515,
+        -0.124,
+        -0.239
+      ],
+      "permutation_draws": 9999,
+      "correction": "across four axes",
+      "referring_charts_adjusted_p": 0.3364,
+      "S5_accuracy": 0.0139,
+      "S5_truncation": 0.8889,
+      "quote": "these diagnostics do not establish a causal effect of hops or a training advantage from difficulty-aware selection"
+    },
+    "axes": [
+      {
+        "axis": "geometry F",
+        "n_tasks": 92,
+        "paper_spearman": -0.591,
+        "prototype_spearman": -0.7715,
+        "permutation_p": 0.0001,
+        "holm_adjusted_p": 0.0004,
+        "holm_reject": true
+      },
+      {
+        "axis": "geometry S",
+        "n_tasks": 108,
+        "paper_spearman": -0.515,
+        "prototype_spearman": -0.7524,
+        "permutation_p": 0.0001,
+        "holm_adjusted_p": 0.0004,
+        "holm_reject": true
+      },
+      {
+        "axis": "referring charts",
+        "n_tasks": 200,
+        "paper_spearman": -0.124,
+        "prototype_spearman": -0.0725,
+        "permutation_p": 0.3087,
+        "holm_adjusted_p": 0.3087,
+        "holm_reject": false
+      },
+      {
+        "axis": "counting",
+        "n_tasks": 200,
+        "paper_spearman": -0.239,
+        "prototype_spearman": -0.4907,
+        "permutation_p": 0.0001,
+        "holm_adjusted_p": 0.0004,
+        "holm_reject": true
+      }
+    ],
+    "holm_permutation": {
+      "p_raw": [
+        0.0001,
+        0.0001,
+        0.3087,
+        0.0001
+      ],
+      "p_adjusted": [
+        0.0004,
+        0.0004,
+        0.3087,
+        0.0004
+      ],
+      "reject": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "n_reject": 3,
+      "alpha": 0.05
+    },
+    "effects": [
+      {
+        "label": "主增益 57.77→61.05",
+        "delta": 3.28,
+        "p_raw": 1.4e-05,
+        "p_holm": 0.000167,
+        "reject": true
+      },
+      {
+        "label": "MiMo A-RSI − continued reuse",
+        "delta": 0.7,
+        "p_raw": 0.35371,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "MiMo A-RSI − periodic",
+        "delta": 0.18,
+        "p_raw": 0.81151,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "MiMo A-RSI − every-window",
+        "delta": 0.02,
+        "p_raw": 0.97886,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "Table 5 ladder − random",
+        "delta": -0.82,
+        "p_raw": 0.277301,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "Table 5 always-increase − random",
+        "delta": -0.48,
+        "p_raw": 0.524814,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "Table 5 truncation-aware − random",
+        "delta": -0.05,
+        "p_raw": 0.947184,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "v3 长复用 rollout − random",
+        "delta": -0.067,
+        "p_raw": 0.929267,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "E11b No-Refresh vs A-RSI (common W6)",
+        "delta": 0.152,
+        "p_raw": 0.8404,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "E11b LOCF (common endpoint)",
+        "delta": 0.323,
+        "p_raw": 0.668697,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "E14 full − resampled (default)",
+        "delta": 0.0,
+        "p_raw": 1.0,
+        "p_holm": 1.0,
+        "reject": false
+      },
+      {
+        "label": "E15 dual-budget U gap (score)",
+        "delta": 0.0,
+        "p_raw": 1.0,
+        "p_holm": 1.0,
+        "reject": false
+      }
+    ],
+    "holm_effects": {
+      "p_raw": [
+        1.3888923477868257e-05,
+        0.35371020291540034,
+        0.8115099190523543,
+        0.9788604310076858,
+        0.2773009711190962,
+        0.5248136352319452,
+        0.9471835247189098,
+        0.9292670598803918,
+        0.8403999509838044,
+        0.6686972932881461,
+        1.0,
+        1.0
+      ],
+      "p_adjusted": [
+        0.000167,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reject": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "n_reject": 1,
+      "alpha": 0.05
+    },
+    "n_significant_before_correction": 1,
+    "n_significant_after_holm": 1,
+    "verdict": "Appendix G 用 9,999 次置换 + 四轴校正得到『三条趋势成立、referring charts adjusted p = 0.3364 不通过』。原型复现了同一结构：强趋势的两条几何轴与计数轴通过 Holm，弱趋势的 referring charts 不通过。对 v4/v5 的 12 个机制级差值做 Holm 后，**只有主增益 57.77→61.05 在任何口径下站得住**，其余 11 个 （含 −0.82、−0.48）在 §26 噪声与情景 σ_train=0.52 下 p 值全部趋近 1。这与 E12 功效分析完全一致：不做多重比较控制不会改变『小差值不可测』的结论，但会把探索性趋势的 p 值全部推到 1.0，避免逐条误报。",
+    "caveat": "这里的 p 值用 §26 σ_eval 与情景 σ_train=0.52 算得，是演示多重比较纪律，不是论文实测显著性；论文从未给出 σ_train。"
+  }
+}

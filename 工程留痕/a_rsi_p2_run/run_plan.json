@@ -1,0 +1,215 @@
+{
+  "schema": "A-RSI P2 run plan",
+  "status": "PLAN_ONLY_NO_TRAINING_EXECUTED",
+  "n_arms": 6,
+  "n_seeds_start": 3,
+  "n_runs_start": 18,
+  "n_runs_final": "由 Phase 1 档位门决定；不是 18",
+  "primary_comparison": "A-RSI − Fixed-5",
+  "runs": [
+    {
+      "arm_id": "A-RSI",
+      "seed": 101,
+      "refresh": "eq4_log_controller",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/A-RSI/seed_101"
+    },
+    {
+      "arm_id": "A-RSI",
+      "seed": 202,
+      "refresh": "eq4_log_controller",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/A-RSI/seed_202"
+    },
+    {
+      "arm_id": "A-RSI",
+      "seed": 303,
+      "refresh": "eq4_log_controller",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/A-RSI/seed_303"
+    },
+    {
+      "arm_id": "Fixed-2",
+      "seed": 101,
+      "refresh": "fixed_window_2",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-2/seed_101"
+    },
+    {
+      "arm_id": "Fixed-2",
+      "seed": 202,
+      "refresh": "fixed_window_2",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-2/seed_202"
+    },
+    {
+      "arm_id": "Fixed-2",
+      "seed": 303,
+      "refresh": "fixed_window_2",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-2/seed_303"
+    },
+    {
+      "arm_id": "Fixed-3",
+      "seed": 101,
+      "refresh": "fixed_window_3",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-3/seed_101"
+    },
+    {
+      "arm_id": "Fixed-3",
+      "seed": 202,
+      "refresh": "fixed_window_3",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-3/seed_202"
+    },
+    {
+      "arm_id": "Fixed-3",
+      "seed": 303,
+      "refresh": "fixed_window_3",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-3/seed_303"
+    },
+    {
+      "arm_id": "Fixed-4",
+      "seed": 101,
+      "refresh": "fixed_window_4",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-4/seed_101"
+    },
+    {
+      "arm_id": "Fixed-4",
+      "seed": 202,
+      "refresh": "fixed_window_4",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-4/seed_202"
+    },
+    {
+      "arm_id": "Fixed-4",
+      "seed": 303,
+      "refresh": "fixed_window_4",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-4/seed_303"
+    },
+    {
+      "arm_id": "Fixed-5",
+      "seed": 101,
+      "refresh": "fixed_window_5",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-5/seed_101"
+    },
+    {
+      "arm_id": "Fixed-5",
+      "seed": 202,
+      "refresh": "fixed_window_5",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-5/seed_202"
+    },
+    {
+      "arm_id": "Fixed-5",
+      "seed": 303,
+      "refresh": "fixed_window_5",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Fixed-5/seed_303"
+    },
+    {
+      "arm_id": "Randomized",
+      "seed": 101,
+      "refresh": "randomized_moment",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Randomized/seed_101"
+    },
+    {
+      "arm_id": "Randomized",
+      "seed": 202,
+      "refresh": "randomized_moment",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Randomized/seed_202"
+    },
+    {
+      "arm_id": "Randomized",
+      "seed": 303,
+      "refresh": "randomized_moment",
+      "fresh_tasks": 800,
+      "pool_size": 400,
+      "refresh_count": 2,
+      "out_dir": "runs/Randomized/seed_303"
+    }
+  ],
+  "phase_gates": [
+    {
+      "phase": 0,
+      "name": "R6 独立队列实测 σ_train 与 ρ",
+      "arms": 73,
+      "gate": "回填 prior_tau_over_se / rho_policy / sigma_train_measured，重跑 preflight；【v18 R1】不产出 δ_true、不判定 δ_true 是否非零",
+      "must_not_do": [
+        "判定 δ_true 是否非零",
+        "据主实验数据切换 δ_design 档位",
+        "把 v8 原型 δ=0.0942 当真实栈先验"
+      ],
+      "produces": [
+        "sigma_train_measured（点估计与 95% CI 上界）",
+        "同 seed 配对差 sd 与实测 ρ",
+        "prior_tau_over_se 回填"
+      ],
+      "produces_delta": false
+    },
+    {
+      "phase": 1,
+      "name": "档位与 G_eq / G3 决策门（单维：σ_CI_upper + 已拍板 δ_design）",
+      "gate": "n* = n(δ_design, σ_CI_upper)：δ_design=0 → 67/191/2,536；δ_design=0.085 → 194/550/7,323；δ_design=0.0942（仅对照）→ 243/692/9,209。G3 与 G_eq 各自独立判定、不得互套阈值。若 τ/se≪1 且主实验信息增益<10%，按 G3 优先投 R6 降噪、暂缓 Phase 2。Phase 0 不产出 δ，不得据主实验数据切换档位"
+    },
+    {
+      "phase": 2,
+      "name": "6 臂配对训练",
+      "gate": "每臂写全 logs_schema.json 字段；C1–C6 契约证据齐全；健康门通过"
+    },
+    {
+      "phase": 3,
+      "name": "固定序列 + TOST + 五判定分支分析（v17 F4）",
+      "gate": "V18 结论稳定性、V19 一手 CI 溯源、V20 系统契约、V21 五分支方向性、V22 数字契约、V23 叙述漂移、V24 Phase 0 不产出 δ —— 全过"
+    }
+  ],
+  "external_dependencies": [
+    "Qwen3-VL-8B-Instruct 权重",
+    "vLLM / FSDP2 训练与 rollout 栈",
+    "11 套多模态基准与 8192-token 评测脚本",
+    "静态程序化任务生成器（几何/图表/表格/计数）与独立重算求解器",
+    "GPU 集群与调度器（SLURM 或等价）"
+  ],
+  "prereg_v10_hash": "dfe29ca653d5d60b"
+}

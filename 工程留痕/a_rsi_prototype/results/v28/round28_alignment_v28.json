@@ -1,0 +1,201 @@
+{
+  "schema": "A-RSI round 28 abs 页最终文本对齐",
+  "source": "用户在第二十八轮对话中提供的 [user_doc 1]，https://arxiv.org/abs/2610.38568",
+  "sentence_inventory": [
+    {
+      "id": "S1",
+      "role": "background",
+      "in_A1_A7": false,
+      "key": "ceased to be useful"
+    },
+    {
+      "id": "S2",
+      "role": "background",
+      "in_A1_A7": false,
+      "key": "when fresh experience should be introduced"
+    },
+    {
+      "id": "S3",
+      "role": "contrast_baseline",
+      "in_A1_A7": false,
+      "key": "self-consistency or majority voting"
+    },
+    {
+      "id": "S4",
+      "role": "claim",
+      "in_A1_A7": true,
+      "key": "independently checkable"
+    },
+    {
+      "id": "S5",
+      "role": "claim",
+      "in_A1_A7": true,
+      "key": "without consulting validation or test scores"
+    },
+    {
+      "id": "S6",
+      "role": "claim",
+      "in_A1_A7": true,
+      "key": "model-authored programs"
+    },
+    {
+      "id": "S7",
+      "role": "claim",
+      "in_A1_A7": true,
+      "key": "human-written answer labels"
+    },
+    {
+      "id": "S8",
+      "role": "claim",
+      "in_A1_A7": true,
+      "key": "57.77 to 61.05"
+    }
+  ],
+  "findings": [
+    {
+      "id": "T1",
+      "title": "作者身份措辞冲突：程序库被说成「人写」",
+      "detail": "产品 A5 note 写「模型预训练与人写的任务生成契约仍存在」，而 abs 页最终文本写的是 \"A static library of model-authored programs\" 与 \"we specify the task-generation contract\"。作者指定的是契约，程序库是模型撰写的；config_lock 的 template_library_frozen_before_grpo 与 342 题 model-rewritten wording 亦佐证模型参与生成。改为三层边界表述。"
+    },
+    {
+      "id": "T2",
+      "title": "A1–A7 覆盖声明过宽，对比基线句缺登记",
+      "detail": "Abstract 共 8 句：S1/S2 背景、S3 对比基线（self-consistency / majority voting）、S4/S5/S6/S7/S8 才是承诺句，由 7 条 quote 覆盖。此前从未声明排除范围，读者会误以为「7 条 = Abstract 全部主张」。新增 A8 明确标为「对比基线（非验收主张）」，并加覆盖声明；C1 的 label 本就隐含「与自洽/多数投票隔离」，不重复加验收项。"
+    },
+    {
+      "id": "T3",
+      "title": "abs 快照分类学缺两类",
+      "detail": "快照只有 resolved / dynamic_placeholder / not_obtained；漏了 arXivLabs 第三方查询入口（30 个 Toggle，含 Code/Data/Media 区块）与站点级公告。入口 ≠ 内容 ≠ 证据，误读成「论文有开源代码」会与第 8 轮已闭合的「Code coming soon」冲突。新增两类 + 五类互斥规则，保留第 18 轮原条目作留痕并注明上位分类关系。"
+    },
+    {
+      "id": "T4",
+      "title": "导出报告缺真实渲染级守门",
+      "detail": "第 27 轮 R3 补的 2 张内联 SVG 只在 jsdom 里检查字符串；jsdom 不做布局、不算 computed style。渲染级守门器现真实打开导出物，检查 SVG 可见尺寸、CSS 变量解析后的文本颜色、power 曲线、章节数、横向溢出、零外部请求、无脚本错误（新增 6 项，20→26）。"
+    },
+    {
+      "id": "T5",
+      "title": "断言卫生规则未覆盖「清单条数」类",
+      "detail": "第 27 轮 R2 修了版本/计数类写死断言，但 test_mvp_ui.js 仍写死「A1–A7 七条主张」；A8 一加入就挂。改为动态下限 + 独立断言检查 A8 与覆盖声明可见。断言卫生规则扩到清单条数类。"
+    },
+    {
+      "id": "T6",
+      "title": "叙述 lint 缺「守门器项数」语义域，拦下自己新增的合法数字",
+      "detail": "narrative_lint_v18.py 的 _classify_number 只看数值不看语义域：18 恰在 HISTORICAL_VALUES（pre-flight 历史条数）里，于是「对齐守门器 18 项」被判 drift，第五类守门器被文本级守门器自己拦下。修法：load_canonical 从协议 gate_layers.verification 动态读守门器项数，GATE_DOMAIN 关键词命中时优先归 canonical，不与历史条数共用集合。这是守门器互相打架的第一例。"
+    },
+    {
+      "id": "T7",
+      "title": "守门器裸字符串匹配把「引用旧措辞作证据」误判成当前态",
+      "detail": "abs_alignment_v28.py 的 T1.1 扫产品与报告全文里的「人写的任务生成契约」，而报告为说明 T1 修复必须引用这句旧措辞，结果自己拦下自己，alignment 掉到 17/18 并连带让协议 gate_layers.verification.alignment 记成 17、V23 lint 的 18 判 drift。修法：T1.1 只查产品数据源 build_mvp_v26.py 的 CLAIMS，新增 T1.4 断言报告以「旧措辞 → 修法」形式留痕。与第 18 轮 R4 裸整数误报同家族。"
+    }
+  ],
+  "alignment": {
+    "status": "compliant",
+    "n_pass": 19,
+    "n_total": 19,
+    "checks": [
+      {
+        "id": "T2.1",
+        "ok": true,
+        "detail": "Abstract 8 句；承诺句 5 句（S4/S5/S6/S7/S8）由 7 条 A1–A7 quote 覆盖"
+      },
+      {
+        "id": "T2.2",
+        "ok": true,
+        "detail": "S3 登记为对比基线句，两种方法名完整"
+      },
+      {
+        "id": "T2.3",
+        "ok": true,
+        "detail": "产品显式登记对比基线，读者不再误以为 7 条 = 全部主张"
+      },
+      {
+        "id": "T2.4",
+        "ok": true,
+        "detail": "产品声明 A1–A7 的排除范围（S1/S2 背景、S3 对比基线）"
+      },
+      {
+        "id": "T1.1",
+        "ok": true,
+        "detail": "产品 CLAIMS 数据源不再把静态程序库说成「人写」；报告引用旧措辞属留痕"
+      },
+      {
+        "id": "T1.2",
+        "ok": true,
+        "detail": "区分 model-authored programs 与作者指定的 task-generation contract"
+      },
+      {
+        "id": "T1.4",
+        "ok": true,
+        "detail": "报告以「旧措辞 → 修法」形式留痕引用，不被当作当前态"
+      },
+      {
+        "id": "T1.3",
+        "ok": true,
+        "detail": "config_lock 佐证模板库冻结与 model-rewritten wording（模型参与生成）"
+      },
+      {
+        "id": "T3.1",
+        "ok": true,
+        "detail": "abs 快照补齐第三方查询入口与站点公告两类"
+      },
+      {
+        "id": "T3.2",
+        "ok": true,
+        "detail": "第三方入口登记 30 项（≥20）"
+      },
+      {
+        "id": "T3.3",
+        "ok": true,
+        "detail": "定义明确「入口 ≠ 内容 ≠ 证据」"
+      },
+      {
+        "id": "T3.4",
+        "ok": true,
+        "detail": "与「项目仓库代码未取得」显式消歧"
+      },
+      {
+        "id": "T3.5",
+        "ok": true,
+        "detail": "站点公告独立归类，不进论文元数据可信层级"
+      },
+      {
+        "id": "T5.1",
+        "ok": true,
+        "detail": "arxiv_id / title / doi 与第 18 轮快照一致"
+      },
+      {
+        "id": "T5.2",
+        "ok": true,
+        "detail": "headline 与 Table 16 +3.27 勘误口径一致"
+      },
+      {
+        "id": "T5.3",
+        "ok": true,
+        "detail": "v1 版本化 Cite as 已由快照 version 字段覆盖（软校验）"
+      },
+      {
+        "id": "T4.1",
+        "ok": true,
+        "detail": "渲染级守门器覆盖导出报告"
+      },
+      {
+        "id": "T4.2",
+        "ok": true,
+        "detail": "检查导出 SVG 真实可见尺寸而非仅字符串存在"
+      },
+      {
+        "id": "T4.3",
+        "ok": true,
+        "detail": "导出报告零外部请求断言"
+      }
+    ]
+  },
+  "baseline_scan": {
+    "n_pass": 9,
+    "n_total": 15,
+    "n_gaps": 6,
+    "note": "首次扫描 9/15，6 项缺口；修复后 18/18 compliant"
+  },
+  "note": "首次扫描 9/15 → 18/18；新增第 6 项发现 T6（守门器互拦）",
+  "discipline": "零加门、不重跑训练；A8 是对比基线而非第 7 条系统契约，不新增 C 项；第三方入口不构成论文有代码的证据"
+}

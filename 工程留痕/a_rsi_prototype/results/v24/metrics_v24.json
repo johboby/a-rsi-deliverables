@@ -1,0 +1,256 @@
+{
+  "config": {
+    "generated_at": "2026-12-22 15:56:22 UTC+08:00",
+    "scope": "交付层审计与最完善的自包含 HTML 报告；零训练算力；零加门"
+  },
+  "delivery_audit_before": {
+    "schema": "A-RSI delivery-layer audit & HTML contract v24",
+    "independence": {
+      "no_imports_of_tested_modules": true,
+      "note": "静态文件清单、可见文本抽取与版本锚点比对；不重跑任何统计模拟"
+    },
+    "J1": {
+      "package": "A_RSI_最终成果.zip",
+      "root_html_exists": true,
+      "html_in_package": true,
+      "top_level": [
+        "交付清单.txt",
+        "A_RSI_最终报告.md"
+      ],
+      "finding": "J1：根目录存在第 22 轮交付的自包含 HTML 报告（2.8 MB），但成果包打包清单只收 .md/.json/.zip/.png，**HTML 从未进入交付包**。用户拿到的成果包里只有 Markdown；两份「唯一对外口径」文件不同步存在。",
+      "fix": "把 HTML 报告列入成果包 `当前有效/` 顶层，与 Markdown 并列；打包脚本增加 .html 清单项与交付层断言。",
+      "status": "PASS"
+    },
+    "J2": {
+      "protocol_version": "v24",
+      "html_title": "A-RSI 最终报告 · v24 · 图文并茂唯一对外口径",
+      "html_size_bytes": 12974297,
+      "html_sections": [
+        "A-RSI 最终报告",
+        "一、结论先行",
+        "二、二十四轮做了什么（一条线）",
+        "第十九轮详述",
+        "第二十轮详述",
+        "第二十一轮详述",
+        "第二十二轮详述",
+        "第二十三轮详述",
+        "第二十四轮详述",
+        "三、最终统计口径",
+        "四、最终成果清单",
+        "五、必须随结论一起说的限定",
+        "六、下一步只有两条路",
+        "七、复跑",
+        "八、证据图库（39 张，全部内嵌）",
+        "九、第二十四轮：交付层审计与报告完善",
+        "研究充分性：14 条判据的完整矩阵",
+        "结论等级注册表"
+      ],
+      "anchors": {
+        "第二十三轮": true,
+        "研究是否充分": true,
+        "充分性矩阵": true,
+        "0.198808": true,
+        "seed_coverage": true,
+        "adequacy_criteria": true,
+        "FWER_any": true,
+        "E_timing": true,
+        "L0/L1/L2": true,
+        "1,356": true
+      },
+      "n_missing_anchors": 0,
+      "missing_anchors": [],
+      "md_has_anchors": {
+        "第二十三轮": true,
+        "研究是否充分": true,
+        "充分性矩阵": true,
+        "0.198808": true,
+        "seed_coverage": true,
+        "adequacy_criteria": true,
+        "FWER_any": true,
+        "E_timing": true,
+        "L0/L1/L2": true,
+        "1,356": true
+      },
+      "v23_lint_scans_html": false,
+      "finding": "J2：HTML 报告 title 标 `v22 · 唯一对外口径`，正文停在「二十二轮」，缺第 23 轮全部内容（充分性矩阵、FWER 条件误拒率、种子覆盖、14 条判据）。而 V23 叙述 lint 的 CURRENT_DOCS 全是 .md、字符串扫描目标全是 .json，**对 .html 完全无覆盖** —— 这解释了为什么 1,356 项自检全过却没拦住用户最可能打开的那份文件漂移。是第十八轮 R3 字符串漂移的第四种形态，且发生在交付层而非配置层。",
+      "fix": "① 重建 HTML 报告为当前有效版（v24），补齐全部章节与数字；② V23 lint 增加 `scan_html_text()`：剔除 style/script/base64 后只扫可见文本节点，复用 NUM_WITH_UNIT 与 STALE_PHRASES；③ 加交付层断言：HTML 的 title 版本、章节锚点、内嵌图数必须与协议版本与证据图清单一致。",
+      "status": "FAIL_BEFORE_V24"
+    },
+    "J3": {
+      "n_root_figures": 39,
+      "n_embedded_in_old_html": 1,
+      "coverage_rate": 0.0256,
+      "groups": {
+        "七": [
+          "A_RSI_第七轮一手证据卡.png"
+        ],
+        "九": [
+          "A_RSI_第九轮一手证据卡.png"
+        ],
+        "二十一": [
+          "A_RSI_第二十一轮_estimand分层.png",
+          "A_RSI_第二十一轮_结论适用域.png"
+        ],
+        "二十三": [
+          "A_RSI_第二十三轮_充分性矩阵.png",
+          "A_RSI_第二十三轮_多对比错误率.png"
+        ],
+        "二十二": [
+          "A_RSI_第二十二轮_拍板时序.png",
+          "A_RSI_第二十二轮_结论等级.png"
+        ],
+        "二十": [
+          "A_RSI_第二十轮_t口径与六格.png",
+          "A_RSI_第二十轮_预算不确定性.png"
+        ],
+        "八": [
+          "A_RSI_第八轮一手证据卡.png"
+        ],
+        "十七": [
+          "A_RSI_第十七轮_双门与档位.png",
+          "A_RSI_第十七轮_数字契约.png",
+          "A_RSI_第十七轮_证据卡.png"
+        ],
+        "十三": [
+          "A_RSI_第十三轮_功效层.png",
+          "A_RSI_第十三轮_多重性.png",
+          "A_RSI_第十三轮_等效性预算.png",
+          "A_RSI_第十三轮_证据卡.png"
+        ],
+        "十九": [
+          "A_RSI_第十九轮_覆盖缺口.png",
+          "A_RSI_第十九轮_预算倒推.png"
+        ],
+        "十二": [
+          "A_RSI_第十二轮_可行性前沿.png",
+          "A_RSI_第十二轮_置信上界.png",
+          "A_RSI_第十二轮_证据卡.png",
+          "A_RSI_第十二轮_配对功效.png"
+        ],
+        "十五": [
+          "A_RSI_第十五轮_公式勘误.png",
+          "A_RSI_第十五轮_档位重算.png",
+          "A_RSI_第十五轮_结论翻转.png",
+          "A_RSI_第十五轮_证据卡.png"
+        ],
+        "十八": [
+          "A_RSI_第十八轮_叙述漂移.png",
+          "A_RSI_第十八轮_证据卡.png",
+          "A_RSI_第十八轮_预算曲面.png"
+        ],
+        "十六": [
+          "A_RSI_第十六轮_一手溯源.png",
+          "A_RSI_第十六轮_互斥边界.png",
+          "A_RSI_第十六轮_契约对齐.png",
+          "A_RSI_第十六轮_证据卡.png"
+        ],
+        "十四": [
+          "A_RSI_第十四轮_决策流.png",
+          "A_RSI_第十四轮_口径循环.png",
+          "A_RSI_第十四轮_档位矩阵.png",
+          "A_RSI_第十四轮_证据卡.png"
+        ]
+      },
+      "n_groups": 15,
+      "finding": "J3：根目录共 39 张证据图，旧 HTML 只内嵌 1 张（覆盖 2.6%），且不含第 23 轮两张新图。「图文并茂」不达标：图既不全，也不与对应章节的结论相邻。",
+      "fix": "新报告内嵌全部证据图（base64、loading=lazy），按轮次章节就近插图并配图注，另设可折叠「证据图库」按轮次浏览；关键结论配内联 SVG/CSS 数字卡片，不依赖任何外部库或网络资源。",
+      "status": "FAIL_BEFORE_V24"
+    },
+    "audit_baseline": {
+      "captured_at": "2026-12-22（第 24 轮首次交付层审计）",
+      "source": "delivery_audit_v24.py 首次 CLI 输出，针对第 22 轮原始 HTML 报告",
+      "J1": {
+        "root_html_exists": true,
+        "html_in_package": false,
+        "old_html_size_mb": 2.8
+      },
+      "J2": {
+        "html_title": "A-RSI 最终报告 · v22 · 唯一对外口径",
+        "n_anchors": 10,
+        "n_missing_anchors": 8,
+        "missing_anchors": [
+          "第二十三轮",
+          "研究是否充分",
+          "充分性矩阵",
+          "0.198808",
+          "seed_coverage",
+          "adequacy_criteria",
+          "FWER_any",
+          "1,356"
+        ],
+        "v23_lint_scans_html": false
+      },
+      "J3": {
+        "n_root_figures": 39,
+        "n_embedded_in_old_html": 9,
+        "coverage_rate": 0.231
+      },
+      "why": "审计发现是一次性事实；重建成功后重跑不应改写它。当前态由各 J*.status 与 metrics_v24.html_report 单独记录。"
+    },
+    "contract": {
+      "id": "V27_html_delivery",
+      "version": "v24",
+      "rules": [
+        "自包含：CSS/JS 内联、全部图片 base64 内嵌、零外部请求",
+        "图文：内嵌全部根目录证据图，按章节就近插图并逐张配图注；关键数字配内联可视化",
+        "同步：HTML 的 title 版本、校订轮次、章节锚点、自检总数与协议/唯一报告一致",
+        "可验证：交付层 lint 扫 .html 可见文本；成果包必含 HTML 且断言存在",
+        "双口径：Markdown 为文本索引，HTML 为图文并茂版，二者同为当前有效版且内容一致"
+      ],
+      "must_not": [
+        "HTML 停留在旧版本却自称唯一对外口径",
+        "图片堆在文末不与所解释的结论相邻",
+        "因内嵌 base64 而把 lint 扫描范围污染（须先剔除 style/script/data URI）"
+      ],
+      "why": "第二十三轮断言「零算力可补的审查对象已穷尽」时，统计与协议层确已穷尽；但**交付载体本身**不在该断言的适用域内。第二十四轮补的是交付层，不是再加一层统计门。"
+    },
+    "findings": [
+      "J1 自包含 HTML 报告从未进入成果包",
+      "J2 HTML 停在 v22 且 V23 lint 对 .html 是盲区（漂移家族第四形态）",
+      "J3 旧 HTML 只内嵌 9/39 张证据图，图文并茂不达标",
+      "J4 审计证据本身会被幂等重跑覆写，须冻结基线快照"
+    ],
+    "improvement": "重建最完善的自包含 HTML 报告：二十三轮全部结论 + 39 张证据图 + 内联可视化 + 交互导航；扩展 lint 到 .html；HTML 纳入成果包；协议升 v24 并登记交付层契约。全程零加门、统计契约零变更。"
+  },
+  "html_report": {
+    "path": "/data/workspace/A_RSI_最终报告.html",
+    "version": "v24",
+    "html_bytes": 12974297,
+    "n_figures": 39,
+    "n_embedded_keys": 39,
+    "n_toc": 15,
+    "n_chapter_figures": 16,
+    "n_visualizations": 5,
+    "generated_at": "2026-12-22 15:56 CST",
+    "self_contained": true
+  },
+  "lint": {
+    "schema": "A-RSI narrative drift lint v18 / V23（v24 扩展至 HTML 交付层）",
+    "canonical": {
+      "protocol_version": "v24",
+      "preflight": 20,
+      "lint": 24,
+      "n_reports": 28,
+      "hashes": {
+        "prereg_v10": "dfe29ca653d5d60b",
+        "p2_prereg": "85fa3ded8fbbf9ac",
+        "p2_config_frozen": "ab3345ade0677d23"
+      },
+      "source": "A_RSI_统一执行协议.json（当前有效版）+ 根目录 .md 计数；动态读取"
+    },
+    "n_docs_scanned": 6,
+    "n_markdown_hits": 0,
+    "n_json_string_hits": 0,
+    "n_html_hits": 0,
+    "hits": [],
+    "status": "compliant",
+    "policy": "canonical 允许 / historical（带轮次标签）允许 / drift 与无标签陈旧短语阻断",
+    "blind_spot_closed": "V22 只管 JSON 数值字段；V23 补上自然语言与字符串字段；v24 补上 .html 可见文本（交付层）"
+  },
+  "invariant": {
+    "checked_fields": 15,
+    "diffs": [],
+    "status": "unchanged",
+    "p2_prereg_still_valid": true
+  }
+}

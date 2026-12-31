@@ -1,0 +1,12 @@
+{
+  "protocol_version": "v18",
+  "preflight": 20,
+  "lint": 24,
+  "n_reports": 27,
+  "hashes": {
+    "prereg_v10": "dfe29ca653d5d60b",
+    "p2_prereg": "85fa3ded8fbbf9ac",
+    "p2_config_frozen": "ab3345ade0677d23"
+  },
+  "source": "A_RSI_统一执行协议.json（当前有效版）+ 根目录 .md 计数；动态读取"
+}

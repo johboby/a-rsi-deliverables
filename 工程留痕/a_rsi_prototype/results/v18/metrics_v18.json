@@ -1,0 +1,1260 @@
+{
+  "surface": {
+    "sigma_ci_upper_R6_73": {
+      "s=0.2626": 0.31378,
+      "s=0.4635": 0.553835,
+      "s=1.7282": 2.065022
+    },
+    "sigma_ci_upper_exact": {
+      "s=0.2626": 0.31378014879875654,
+      "s=0.4635": 0.5538351065050406,
+      "s=1.7282": 2.0650222892384273
+    },
+    "delta_min": 0.17,
+    "target_power": 0.8,
+    "delta_design": 0.085,
+    "delta_design_source": "δ_min / 2 —— 纯由 δ_min 派生，零外部数据，不依赖 v8 原型或任何训练数据",
+    "delta_v8_observation": 0.0942,
+    "delta_v8_source": "v8 原型层 E25；G3 判定不可当真实栈先验，仅作敏感性对照",
+    "rows": [
+      {
+        "delta_true": 0.0,
+        "n": {
+          "s=0.2626": 67,
+          "s=0.4635": 191,
+          "s=1.7282": 2536
+        },
+        "within_200": {
+          "s=0.2626": true,
+          "s=0.4635": true,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.0425,
+        "n": {
+          "s=0.2626": 88,
+          "s=0.4635": 249,
+          "s=1.7282": 3309
+        },
+        "within_200": {
+          "s=0.2626": true,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.085,
+        "n": {
+          "s=0.2626": 194,
+          "s=0.4635": 550,
+          "s=1.7282": 7323
+        },
+        "within_200": {
+          "s=0.2626": true,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.0942,
+        "n": {
+          "s=0.2626": 243,
+          "s=0.4635": 692,
+          "s=1.7282": 9209
+        },
+        "within_200": {
+          "s=0.2626": false,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.1,
+        "n": {
+          "s=0.2626": 285,
+          "s=0.4635": 811,
+          "s=1.7282": 10798
+        },
+        "within_200": {
+          "s=0.2626": false,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.12,
+        "n": {
+          "s=0.2626": 559,
+          "s=0.4635": 1589,
+          "s=1.7282": 21163
+        },
+        "within_200": {
+          "s=0.2626": false,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.15,
+        "n": {
+          "s=0.2626": 3491,
+          "s=0.4635": 9929,
+          "s=1.7282": 132269
+        },
+        "within_200": {
+          "s=0.2626": false,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      },
+      {
+        "delta_true": 0.16,
+        "n": {
+          "s=0.2626": 13962,
+          "s=0.4635": 39715,
+          "s=1.7282": 529075
+        },
+        "within_200": {
+          "s=0.2626": false,
+          "s=0.4635": false,
+          "s=1.7282": false
+        }
+      }
+    ],
+    "monotone_check": {
+      "grid_points": 170,
+      "monotone": true,
+      "power_at_0": 0.824522,
+      "power_at_0.16": 0.051839,
+      "rationale": "TOST 拒绝区间 (−Δ+z·se, Δ−z·se) 对称且单峰；δ_hat~N(δ_true,se²) 为位置族，中心外移时落入概率单调不增"
+    },
+    "max_rule": "max(n(0,σ), n(δ_design,σ)) = n(δ_design,σ)  ⇒ 双维降成单维",
+    "elasticity": {
+      "sigma_axis": {
+        "from": "s=0.2626 (σ上界 0.3138)",
+        "to": "s=0.4635 (σ上界 0.5538)",
+        "factor_sigma": 1.765,
+        "factor_n_at_delta0": 2.8507
+      },
+      "delta_axis": {
+        "from": "δ_design=0",
+        "to": "δ_design=0.085",
+        "factor_n_low_sigma": 2.8955,
+        "factor_n_point_sigma": 2.8796
+      },
+      "finding": "σ 维度 ×1.77 → n ×2.85；δ_design 从 0→0.085 → n ×2.9。两者量级相当，但前十七轮几乎只盯 R6 降 σ。"
+    },
+    "headline": {
+      "delta_0": {
+        "s=0.2626": 67,
+        "s=0.4635": 191,
+        "s=1.7282": 2536
+      },
+      "delta_design_0.085": {
+        "s=0.2626": 194,
+        "s=0.4635": 550,
+        "s=1.7282": 7323
+      },
+      "delta_v8_0.0942": {
+        "s=0.2626": 243,
+        "s=0.4635": 692,
+        "s=1.7282": 9209
+      }
+    },
+    "cost_note": "若拍板 δ_design=0.085：s≈0.4635 需 550 臂/策略 × 6 = 3,300 次完整训练；若用 v8 的 0.0942 则 692 × 6 = 4,152 次。都不是 README 原写的 1,200 次。δ_design=0（TOST 标称 power 的乐观点）才是 191 ≤ 200。"
+  },
+  "circularity": {
+    "phase0_name": "R6 独立队列实测 σ_train 与 ρ",
+    "phase0_gate": "回填 prior_tau_over_se / rho_policy / sigma_train_measured，重跑 preflight；【v18 R1】不产出 δ_true、不判定 δ_true 是否非零",
+    "phase0_produces_delta": false,
+    "r6_cohort": "independent_r6",
+    "pending_item": "Phase 0 实测后确认 δ_true 是否非零（决定按 67/191 还是 243/692 选档）",
+    "readme_claims_phase0_decides_delta": false,
+    "prereg_forbids_v8_prior": true,
+    "delta_only_source": "results/v8/metrics_v8.json :: e25_identifying_timing (原型层)",
+    "phase1_gate_stale": "n* = n(δ_design, σ_CI_upper)：δ_design=0 → 67/191/2,536；δ_design=0.085 → 194/550/7,323；δ_design=0.0942（仅对照）→ 243/692/9,209。G3 与 G_eq 各自独立判定、不得互套阈值。若 τ/se≪1 且主实验信息增益<10%，按 G3 优先投 R6 降噪、暂缓 Phase 2。Phase 0 不产出 δ，不得据主实验数据切换档位",
+    "finding": "R1：协议待拍板项与 README 都要求『Phase 0 后确认 δ_true 是否非零』，但按冻结配置 Phase 0 的产出只有 σ_train / ρ / prior_tau_over_se，且 r6_cohort=independent_r6 是 σ 估计队列；δ 的唯一观测值来自 v8 原型，而预注册自己写着『禁止用 v8 原型 CI 作先验』。**判定 δ_true 既无数据来源，又被预注册禁止用现有来源** —— 这条执行步骤不可执行。",
+    "secondary_finding": "若强行让 Phase 0 顺便测 δ，它就从『独立 σ 队列』变成内部 pilot，第十三轮 C3 已指出同一批臂既估 σ 又读终点会扰动 type I error，须 blinded SSR 或另开独立队列 —— 等于再加一层，不是简化。",
+    "fix": "① 删除 still_pending[6] 的『Phase 0 实测后确认 δ_true』；② δ_design 改为看数据前拍板的**设计情景**（δ_min/2=0.085，零外部数据），列为最高优先级待拍板项；③ 档位按 n(δ_design, σ_CI_upper) 单点决定，Phase 0 只负责回填 σ/ρ；④ v8 的 0.0942 降级为敏感性对照，不作先验、不作判据。",
+    "what_phase0_still_does": [
+      "σ_train 点估计与 95% CI 上界",
+      "同 seed 配对差 sd 与实测 ρ",
+      "回填 prior_tau_over_se，重跑 preflight",
+      "按 G3 τ/se 判据决定是否暂缓 Phase 2"
+    ],
+    "what_phase0_must_not_do": [
+      "判定 δ_true 是否非零",
+      "据主实验数据切换 67/191 与 243/692 档"
+    ]
+  },
+  "drift": {
+    "n_hits": 6,
+    "by_scope": {
+      "historical": 3,
+      "frozen": 3
+    },
+    "hits": [
+      {
+        "file": "A_RSI_一手溯源与互斥边界修订.json",
+        "path": "/new_preflight_checks[2]",
+        "scope": "historical",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "P15 第四分支优先级"
+      },
+      {
+        "file": "A_RSI_统一执行协议.json",
+        "path": "/tier_matrix/delta_observed",
+        "scope": "historical",
+        "pattern": "C+ 400",
+        "why": "δ_true≈0.0942 需要 692 臂，400 不是该情景预算",
+        "excerpt": "若真实 δ≈0.0942，上述 power 分别降到 0.477 / 0.378；需 C+ 400 臂才回到 0.94 / 0.60。**档位必须按 δ_true 的不确定性再做一档敏感性**"
+      },
+      {
+        "file": "A_RSI_预算设计修订.json",
+        "path": "/changes/B3",
+        "scope": "historical",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "修 p2_config.phases 三处陈旧字段（C+400 / 第四分支 / V18-V20 三项）"
+      },
+      {
+        "file": "a_rsi_p2_run/prereg_p2.json",
+        "path": "/frozen_before_seeing_data[4]",
+        "scope": "frozen",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "α 方案 = hierarchical_fourth_branch；第四分支优先级 = small_but_significant；n≥207 时不得声称 FWER 不叠加"
+      },
+      {
+        "file": "a_rsi_p2_run/prereg_p2.json",
+        "path": "/phase_gates[1]/gate",
+        "scope": "frozen",
+        "pattern": "C+ 400",
+        "why": "δ_true≈0.0942 需要 692 臂，400 不是该情景预算",
+        "excerpt": "按 σ CI 上界选档：s≤0.2626→B+ 99；s≈0.4635→C 200；δ_true≈0.0942→C+ 400；s≥1.7282→不可测。若 τ/se≪1 且主实验信息增益<10%，按 G3 优先投 R6 降噪、暂缓 Phase 2"
+      },
+      {
+        "file": "a_rsi_p2_run/prereg_p2.json",
+        "path": "/phase_gates[3]/name",
+        "scope": "frozen",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "固定序列 + TOST + 第四分支分析"
+      }
+    ],
+    "blocking_scope": "current",
+    "blind_spot": "V22 verify_contract 只比对 JSON 的**数值字段**；phases[].gate 这类自然语言字符串里的内嵌数字不在契约内"
+  },
+  "abs_snapshot": {
+    "source": "[2610.38568] A-RSI: Adaptive Task Refresh for Zero-Data Multimodal Self-Improvement",
+    "url": "https://arxiv.org/abs/2610.38568",
+    "captured_in_round": 18,
+    "resolved": {
+      "arxiv_id": "arXiv:2610.38568",
+      "title": "A-RSI: Adaptive Task Refresh for Zero-Data Multimodal Self-Improvement",
+      "authors_20": "Yu Liu, Youxing Li, Yuedong Tan, Zhiwei Yang, Zihan Su, Hanqi Feng, Shaojie Zhang, Libin Liao, Zihao Wan, Chenxu Wu, Cong Cao, Fangfang Yuan, Yanbing Liu, Ziheng Chen, Pei Fu, Radu Timofte, Zongwei Wu, Nicu Sebe, Barnabas Poczos, Jian Luan",
+      "submitter": "Youxing Li Rick [view email]",
+      "submitted": "Wed, 28 Oct 2026 10:03:42 UTC",
+      "source_size": "13,832 KB",
+      "version": "v1（仅此一版；abs 页 Cite as 亦给 v1 写法）",
+      "subject": "Artificial Intelligence (cs.AI)",
+      "doi": "https://doi.org/10.48550/arXiv.2610.38568（arXiv-issued DOI via DataCite）",
+      "full_text_links": [
+        "View PDF",
+        "HTML (experimental)",
+        "TeX Source"
+      ],
+      "abstract_headline": "57.77 → 61.05 with 800 fresh tasks",
+      "abstract_delta_rounding": "abs 页舍入 Δ=3.28；Table 16 一手 +3.27（已 resolved，非新勘误）"
+    },
+    "dynamic_placeholder": {
+      "_definition": "抓取时客户端脚本尚未渲染的占位符。既不是字段为空，也不是未取得证据；不判空、不作否定性断言，也不能据此判定链接不存在。",
+      "items": [
+        "References & Citations 区块显示 Loading...",
+        "BibTeX formatted citation × loading...",
+        "Data provided by: 后为空（动态填充位）",
+        "Author / Venue / Institution / Topic 侧栏为 arXivLabs 折叠控件",
+        "Which authors of this paper are endorsers? 是查询入口，不是名单"
+      ]
+    },
+    "not_obtained": {
+      "_definition": "链接或控件存在，但目标内容 / 名单 / 记录未取得；只写「未取得证据」。",
+      "items": [
+        "view license 链接存在，许可类型目标页未取得",
+        "TeX Source 入口存在、内容被 robots 拒绝（第十轮已闭合）",
+        "Audio Summary 控件存在，音频内容未取得",
+        "endorsers 名单未取得",
+        "DataCite API 元数据记录（第十二轮两种入口抓取失败）",
+        "venue / v2 / 项目仓库代码（Code coming soon）",
+        "论文 License 字段",
+        "主训练臂 σ_train"
+      ]
+    },
+    "config_lock_boundary": "config_lock.py 143 条定义为 **PDF 正文 / Table / Appendix 的一手事实**；书目页的提交时间戳、文件大小、动态控件均不属此列，收在本快照而不塞进 config_lock，避免把『外部书目元数据』与『论文内事实』混为同一可信层级。"
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "high",
+      "title": "Phase 0 判定 δ_true 是循环依赖",
+      "detail": "冻结配置的 Phase 0 只产出 σ/ρ/τ；δ 唯一来源 v8 原型被预注册禁止作先验",
+      "fix": "δ_design 看数据前拍板（δ_min/2），档位单点决定"
+    },
+    {
+      "id": "R2",
+      "severity": "high",
+      "title": "δ_design 才是预算主控变量",
+      "detail": "0→0.085 使 n ×2.9，与 σ 维度 ×2.85 相当；s=0.4635 需 550 臂/策略",
+      "fix": "预算曲面 + 单调性化简 max 规则，双维降单维"
+    },
+    {
+      "id": "R3",
+      "severity": "high",
+      "title": "p2_config.phases 三处漏改",
+      "detail": "README 改了但配置字符串字段没同步；V22 管不到内嵌数字",
+      "fix": "修三处 + V23 lint 连 JSON 字符串值一起扫"
+    },
+    {
+      "id": "R4",
+      "severity": "medium",
+      "title": "叙述元数字缺分类",
+      "detail": "各轮自检项数 / lint 条数 / pre-flight 条数等历史值与当前值并存无标签",
+      "fix": "narrative_lint_v18 分 canonical / historical / drift"
+    },
+    {
+      "id": "R5",
+      "severity": "medium",
+      "title": "abs 页元数据三分类",
+      "detail": "Loading... / BibTeX loading... 是动态占位符，此前混作「未取得证据」",
+      "fix": "resolved / dynamic_placeholder / not_obtained 快照 + config_lock 边界声明"
+    }
+  ],
+  "verified_ok": [
+    "TOST power 对 |δ_true| 的单调性：170 点网格数值验证为真，且可由对称区间+位置族正态推出",
+    "n(0, σ) 逐位复现 v15 的 67 / 191 / 2,536（口径未漂移）",
+    "n(0.0942, σ) 逐位复现协议的 243 / 692（σ 须用未取整 CI 上界；先 round 到 4 位会偏 1 格，已修正）",
+    "冻结 prereg_p2 hash 85fa3ded8fbbf9ac 与 prereg_v10 hash dfe29ca653d5d60b 未变",
+    "V22 数字契约 13 组仍 consistent（v18 新增的是执行层预算参数，不动统计字段）"
+  ],
+  "invariant": {
+    "checked_fields": 15,
+    "diffs": [],
+    "status": "unchanged",
+    "p2_prereg_still_valid": true
+  },
+  "amendment": {
+    "schema": "A-RSI budget design & narrative drift amendment v18",
+    "scope": "审上一轮写进协议的执行流程；第一次做减法（删不可执行判定、双维降单维）",
+    "prereg_v10_hash_unchanged": "dfe29ca653d5d60b",
+    "p2_prereg_hash_unchanged": "85fa3ded8fbbf9ac",
+    "previous_amendments_still_valid": [
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17"
+    ],
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "high",
+        "title": "Phase 0 判定 δ_true 是循环依赖",
+        "detail": "冻结配置的 Phase 0 只产出 σ/ρ/τ；δ 唯一来源 v8 原型被预注册禁止作先验",
+        "fix": "δ_design 看数据前拍板（δ_min/2），档位单点决定"
+      },
+      {
+        "id": "R2",
+        "severity": "high",
+        "title": "δ_design 才是预算主控变量",
+        "detail": "0→0.085 使 n ×2.9，与 σ 维度 ×2.85 相当；s=0.4635 需 550 臂/策略",
+        "fix": "预算曲面 + 单调性化简 max 规则，双维降单维"
+      },
+      {
+        "id": "R3",
+        "severity": "high",
+        "title": "p2_config.phases 三处漏改",
+        "detail": "README 改了但配置字符串字段没同步；V22 管不到内嵌数字",
+        "fix": "修三处 + V23 lint 连 JSON 字符串值一起扫"
+      },
+      {
+        "id": "R4",
+        "severity": "medium",
+        "title": "叙述元数字缺分类",
+        "detail": "各轮自检项数 / lint 条数 / pre-flight 条数等历史值与当前值并存无标签",
+        "fix": "narrative_lint_v18 分 canonical / historical / drift"
+      },
+      {
+        "id": "R5",
+        "severity": "medium",
+        "title": "abs 页元数据三分类",
+        "detail": "Loading... / BibTeX loading... 是动态占位符，此前混作「未取得证据」",
+        "fix": "resolved / dynamic_placeholder / not_obtained 快照 + config_lock 边界声明"
+      }
+    ],
+    "verified_ok": [
+      "TOST power 对 |δ_true| 的单调性：170 点网格数值验证为真，且可由对称区间+位置族正态推出",
+      "n(0, σ) 逐位复现 v15 的 67 / 191 / 2,536（口径未漂移）",
+      "n(0.0942, σ) 逐位复现协议的 243 / 692（σ 须用未取整 CI 上界；先 round 到 4 位会偏 1 格，已修正）",
+      "冻结 prereg_p2 hash 85fa3ded8fbbf9ac 与 prereg_v10 hash dfe29ca653d5d60b 未变",
+      "V22 数字契约 13 组仍 consistent（v18 新增的是执行层预算参数，不动统计字段）"
+    ],
+    "changes": {
+      "B1": "删除 still_pending[6] 的『Phase 0 实测后确认 δ_true』，改为 δ_design 看数据前拍板（最高优先级）",
+      "B2": "新增 δ_design = δ_min/2 = 0.085（纯设计派生）与 n(δ,σ) 预算曲面；v8 的 0.0942 降为敏感性对照",
+      "B3": "修 p2_config.phases 三处陈旧字段（C+400 / 第四分支 / V18-V20 三项）",
+      "B4": "README 表 A/B 合并为预算曲面表；明确 Phase 0 不产出 δ",
+      "B5": "新增 narrative_lint_v18.py（canonical / historical / drift）与 V23 lint",
+      "B6": "新增 abs_snapshot_v18.json 三分类与 config_lock 边界声明",
+      "B7": "协议 v18：20 条 pre-flight / 24 条 lint / 预算曲面 / 统计契约零变更"
+    },
+    "statistical_contract_invariant": "v18 相对 v17 **不改**：δ_min=0.17、主对比、固定序列、TOST z=2.926405、90%/95% CI 判定规则（含五分支）、α 方案、停跑条件、C1–C6。δ_design 只影响**样本量预算**，不影响任何检验的拒绝域或 α 分配；它是执行层参数，不是检验参数、不是先验、不是效应量估计。",
+    "prereg_note": "prereg_p2.json 不改写、hash 不变。δ_design 与 v17 的 σ 情景同属『按 Phase 0 实测 σ 调整档位』的执行层预算参数；本修订以独立 amendment 留痕，逐字段声明对冻结检验项影响为零。",
+    "discipline": "v1–v17 工程文件与历史 JSON 保留留痕；本轮只新增 v18 模块、修订 P2 执行包的当前有效配置与 README。"
+  },
+  "protocol": {
+    "schema": "A-RSI consolidated execution protocol v18 / 当前有效版（预算设计修订）",
+    "consolidates": [
+      "prereg_v10.json（冻结，hash dfe29ca653d5d60b）",
+      "A_RSI_G1判据修订.json（v11，C0–C3）",
+      "A_RSI_统计层修订.json（v12，G2 描述性门 / G3' 保守 n）",
+      "A_RSI_统计层修订_v13.json（v13，固定序列 / MDE / SSR / R6 精化）",
+      "A_RSI_阴性结论预注册.json（v13，TOST 等效性终点）",
+      "A_RSI_等效性检验修订.json（v15，TOST β/2 勘误）",
+      "A_RSI_一手溯源与互斥边界修订.json（v16）",
+      "A_RSI_全面审查与改进修订.json（v17）",
+      "A_RSI_预算设计修订.json（v18）"
+    ],
+    "prereg_hash_unchanged": "dfe29ca653d5d60b",
+    "all_prior_amendments_still_valid": true,
+    "design": {
+      "arms": 6,
+      "seeds_per_arm": "≥3 起步",
+      "equal_budget": "800 新题 / 2 次换池（一手：abs 页 800 fresh tasks）",
+      "primary": "A-RSI − Fixed-5",
+      "primary_endpoint": "S32 Macro11（§5 / §10，57.77→61.05）",
+      "delta_observed": 0.0942,
+      "delta_observed_ci": [
+        0.0835,
+        0.105
+      ],
+      "note": "δ 只作描述，不作功效输入（v13 C2）",
+      "delta_observed_ci_source": "results/v8/metrics_v8.json :: e25_identifying_timing.comparisons[A-RSI − Fixed-5]",
+      "delta_observed_ci_note": "原型层 CI，不可当真实栈先验（G3）；v13–v15 的 [0.0752, 0.1130] 作废",
+      "prior_dgp": {
+        "sd_paired_v8": 0.012859,
+        "sd_diff_real_stack": 0.677174,
+        "ratio": 52.7,
+        "policy": "先验须声明 DGP；τ/se ≪1 时优先投 R6 降 σ 而非 P2 主实验"
+      }
+    },
+    "endpoints": {
+      "superiority": {
+        "test": "固定序列 primary，α=0.05 双尾",
+        "power_basis": "预设 δ_min 或报告 MDE，**禁止观测 δ**",
+        "n_conservative": "required_n(0.0942, σ_CI_upper)",
+        "gate": "G3'"
+      },
+      "equivalence": {
+        "test": "TOST 双单侧各 α=0.05 ⇔ 90% CI",
+        "H0": "|δ| ≥ 0.17",
+        "H1": "|δ| < 0.17",
+        "delta_min_bases": {
+          "resolvability_0.17": {
+            "value": 0.17,
+            "basis": "可分辨性基准",
+            "source": "§26 同一 S_t 权重两次评测差（54.55 / 54.72）",
+            "independent_of_sigma_eval": false,
+            "note": "与 σ_eval 同源；只能称『测量分辨率基准下的等效性』，不得解释为科学上无意义"
+          },
+          "cross_model_0.18": {
+            "value": 0.18,
+            "basis": "科学意义基准（跨模型最小提升）",
+            "source": "论文一手 MiMo +0.18",
+            "independent_of_sigma_eval": true,
+            "note": "跨模型可迁移的最小有意义提升；与 0.17 数值接近但依据独立"
+          },
+          "scientific_0.25": {
+            "value": 0.25,
+            "basis": "科学意义基准（保守档）",
+            "source": "介于 MiMo +0.18 与 §26 单次 sd 0.52 之间的预设判断",
+            "independent_of_sigma_eval": true,
+            "note": "纯科学判断，必须在看数据前写死"
+          },
+          "single_run_sd_0.52": {
+            "value": 0.52,
+            "basis": "单次运行离散度基准",
+            "source": "§26 控制器变体 sd 0.52",
+            "independent_of_sigma_eval": true,
+            "note": "最宽松；等效性极易成立，但解释力最弱"
+          },
+          "smallest_reported_0.02": {
+            "value": 0.02,
+            "basis": "最小报告增益基准",
+            "source": "论文 +0.02（第十轮功效分层的最坏档）",
+            "independent_of_sigma_eval": true,
+            "note": "几乎不可负担；用于展示 δ_min 越小等效性越贵"
+          }
+        },
+        "n_conservative": "n_TOST(δ_min, σ_CI_upper, ρ=0)",
+        "gate": "G_eq（v14 新增）",
+        "decision_rules": [
+          "90%CI ⊂ (−Δ,Δ) 且 95%CI 含 0 → 确认性（阴性）：等效性成立",
+          "90%CI 跨边界且 95%CI 含 0 → 不确定",
+          "90%CI ⊂ (Δ,∞) → 确认性（阳性）：优势 ≥ Δ，转 superiority",
+          "90%CI ⊂ (−Δ,Δ) 且 95%CI 排除 0 → 确认性（小但显著）：δ 可靠非零但小于 δ_min；按预注册优先级只报一条主结论",
+          "90%CI ⊂ (−∞,−Δ) → 确认性（反向优势）：对照策略显著更优 ≥ δ_min"
+        ],
+        "z_basis": "z_{1−α}+z_{1−β/2} = 2.926405（v15 修正；v13/v14 用 2.486475 作废）",
+        "n_formula": "n = z² · sd_diff² / δ_min²",
+        "power_formula": "Φ((Δ−δ)/se − z_{1−α}) − Φ((−Δ−δ)/se + z_{1−α})",
+        "n_point_estimate_sigma_point": 136,
+        "n_conservative_by_sigma": {
+          "s_0.2626": 67,
+          "s_0.4635": 191,
+          "s_1.7282": 2536
+        },
+        "delta_true_sensitivity": {
+          "n_136_dt_0": 0.8004,
+          "n_136_dt_observed": 0.3653,
+          "n_200_dt_observed": 0.4753,
+          "n_400_dt_observed": 0.7237
+        },
+        "n_for_80pct": {
+          "dt_0_sigma_upper_low": 67,
+          "dt_obs_sigma_upper_low": 243,
+          "dt_0_sigma_upper_point": 191,
+          "dt_obs_sigma_upper_point": 692
+        },
+        "voided_v13_v14_numbers": {
+          "v13_99_per_arm": "→ 136",
+          "v13_36_per_arm_sigma_low": "→ 50",
+          "v13_floor_7": "→ 9",
+          "v14_conservative_138": "→ 191",
+          "v14_conservative_49": "→ 67",
+          "v14_B_51_arms_82pct": "→ 0.637（σ 上界口径），B 档不再可交付",
+          "v14_1831_sigma_high": "→ 2,536",
+          "v13_91pct_B_power": "→ 0.606（前轮高估 0.20）"
+        },
+        "exclusivity_boundary": {
+          "n_critical": 206.19,
+          "n_first_overlap": 207,
+          "note": "n≥该值时两终点可同时拒绝；须声明 α 分割或分层分支"
+        },
+        "alpha_allocation_options": [
+          {
+            "scheme": "现状（两终点各 0.05）",
+            "alpha_sup_two_sided": 0.05,
+            "alpha_tost_each_side": 0.05,
+            "z_tost": 2.9264,
+            "n_equivalence": 136,
+            "se_critical": 0.047159,
+            "n_critical": 206.2
+          },
+          {
+            "scheme": "分割（各 0.025，严格 FWER=0.05）",
+            "alpha_sup_two_sided": 0.025,
+            "alpha_tost_each_side": 0.025,
+            "z_tost": 3.2415,
+            "n_equivalence": 167,
+            "se_critical": 0.040463,
+            "n_critical": 280.1
+          }
+        ],
+        "fourth_branch": "确认性（小但显著）",
+        "n_for_80pct_dual_verdict": {
+          "dt_0_sigma_upper_low": 67,
+          "dt_obs_sigma_upper_low": 243,
+          "dt_0_sigma_upper_point": 191,
+          "dt_obs_sigma_upper_point": 692
+        },
+        "tier_verdict_note": "档位『可交付』标签原按 δ_true=0 判定；δ_true=observed 下 4 格 power 不足，须按 n_for_80pct_dual_verdict 的 243/692 重新选档"
+      },
+      "fwer": {
+        "primary": "A-RSI − Fixed-5，固定序列，α=0.05 双尾",
+        "secondaries": "4 个次级对比依次 Holm（v13 C1）",
+        "equivalence": "TOST 双单侧各 α=0.05 ⇔ 90% CI（v13 C4）",
+        "fwer_proof": "90% CI ⊂ 95% CI。若 TOST 拒绝（90% CI 完全落在 ±δ_min 内），则 95% CI 必含 0，superiority 不可能拒绝；反之亦然。两个拒绝域互斥 ⇒ 不会同时犯 I 类错误 ⇒ FWER 不叠加，**无需 Bonferroni 分割**。前提是两者用同一批数据、同一个 CI 族。",
+        "no_alpha_splitting": true
+      }
+    },
+    "gates": {
+      "R6": {
+        "name": "实测 σ_train 与 ρ",
+        "blocking": null,
+        "criterion": null
+      },
+      "G0": {
+        "name": "等预算 / 健康门 / 三流量纲契约",
+        "blocking": true,
+        "criterion": null
+      },
+      "G1": {
+        "name": "三流筛组嵌套与量纲契约",
+        "blocking": true,
+        "criterion": null
+      },
+      "G2": {
+        "name": "|δ| vs 0.17 与 δ/σ_train 分级",
+        "blocking": false,
+        "criterion": null
+      },
+      "G3_prime": {
+        "name": "confirmatory superiority 预算门",
+        "blocking": "只对 superiority 路径阻塞",
+        "criterion": "required_n(δ=0.0942, σ_CI_upper) ≤ 200/臂"
+      },
+      "G_eq": {
+        "name": "等效性预算门（v15 修正）",
+        "criterion": "n_TOST_correct(δ_min, σ_CI_upper, ρ=0) ≤ 200/臂",
+        "values": {
+          "s_0.2626": 67,
+          "s_0.4635": 191,
+          "s_1.7282": 2536
+        },
+        "on_no_go": "结题为『不可测』，如实报告所需 n 与 σ 情景"
+      }
+    },
+    "decision_flow": [
+      {
+        "id": "R6",
+        "name": "实测 σ_train 与 ρ",
+        "requirements": [
+          "独立主训练臂数按情景给表（v13 精化：s=0.2626→73、s=0.30→966、s≥0.314016→无解）",
+          "同 seed 配对臂估计 ρ 与配对差 sd",
+          "声明队列是 blinded SSR 还是独立 R6 队列（v13 C3）"
+        ],
+        "output": [
+          "σ 点估计与 95% CI 上界",
+          "ρ 点估计与 CI（未取得用 ρ=0）"
+        ]
+      },
+      {
+        "id": "G0",
+        "name": "等预算 / 健康门 / 三流量纲契约",
+        "basis": "v11 的 C0–C3",
+        "blocking": true,
+        "checks": [
+          "6 臂等预算 800 新题 / 2 次换池",
+          "§28 健康门与停跑记录",
+          "U_corr/U_ct/U_full 三流序列"
+        ]
+      },
+      {
+        "id": "G1",
+        "name": "三流筛组嵌套与量纲契约",
+        "basis": "v11 C0–C3",
+        "blocking": true
+      },
+      {
+        "id": "G2",
+        "name": "|δ| vs 0.17 与 δ/σ_train 分级",
+        "basis": "v12 描述性门",
+        "blocking": false,
+        "note": "只报告，不产生 Go/No-Go"
+      },
+      {
+        "id": "G3_prime",
+        "name": "confirmatory superiority 预算门",
+        "criterion": "required_n(δ=0.0942, σ_CI_upper) ≤ 200/臂",
+        "basis": "v12 amendment",
+        "blocking": "只对 superiority 路径阻塞",
+        "on_go": "启动 C 档 superiority（固定序列 primary 独享 α=0.05）",
+        "on_no_go": "**不结题** → 转等效性路径（v13/v14）"
+      },
+      {
+        "id": "G_eq",
+        "name": "等效性预算门（v14 新增）",
+        "criterion": "n_TOST(δ_min, σ_CI_upper, ρ=0) ≤ 200/臂",
+        "on_go": "执行 TOST，交付确认性（阴性）或『不确定』",
+        "on_no_go": "结题为『不可测』，如实报告所需 n 与 σ 情景"
+      }
+    ],
+    "circularity_audit": {
+      "sigma_eval": 0.12020815280171308,
+      "sigma_eval_definition": "0.17 / sqrt(2)（experiments_v5.py:31，§26）",
+      "delta_min": 0.17,
+      "delta_min_definition": "§26 同一权重两次评测差（v13 TOST 边界）",
+      "identity_check": {
+        "sigma_eval_times_sqrt2": 0.17,
+        "equals_delta_min": true,
+        "two_se2_over_dmin2": 1.0,
+        "is_exactly_one": true
+      },
+      "consequences": {
+        "tost_n_floor": 6.182557,
+        "tost_n_floor_ceiled": 7,
+        "z_tost": 2.486475,
+        "statement": "σ_train→0 且 ρ→1 时 sd_diff² → 2σ_eval² ≡ δ_min²，故 n_TOST → z_TOST² = 6.1826 → 7 次/臂。这个地板与测量精度无关，是两个量同源造成的恒等式，不是经验发现。",
+        "conceptual_risk": "用测量噪声定义『最小有意义效应』，等于把『统计不可分辨』当成『科学上无意义』。等效性结论必须标注 δ_min 的基准，且不得跨基准挪用。"
+      },
+      "fix": {
+        "declare_basis": "每条等效性结论随附 δ_min 基准名与来源",
+        "pre_register_grid": "看数据前写死双基准敏感性表（见 delta_min_sensitivity）",
+        "no_post_hoc_choice": "不得按结果挑 δ_min；挑了则结论失效",
+        "separate_claims": "『测量分辨率基准下等效』与『科学上无意义』分开写"
+      }
+    },
+    "conservative_tost": {
+      "v13_point_n": 99,
+      "headline": {
+        "s_0.2626_R6_73": 49,
+        "s_0.4635_R6_73": 138,
+        "s_1.7282_R6_73": 1831
+      },
+      "finding": "v13 的 99 次/臂是 σ **点估计**口径，重复了 v12 批评过的同一个错。代入 σ_CI_upper 后：s=0.2626、R6=73 → 49 次/臂；s=0.4635、R6=73 → **138 次/臂**；s=1.7282 → 1,831 次/臂。前两格仍 ≤200/臂 ⇒ **阴性路径比 superiority 稳健得多**；只有 σ 落到 CI 上界时才真正不可测。"
+    },
+    "delta_min_sensitivity": {
+      "resolvability_0.17": {
+        "s=0.2626,r=0": 36,
+        "s=0.4635,r=0": 99,
+        "s=1.7282,r=0": 1285
+      },
+      "cross_model_0.18": {
+        "s=0.2626,r=0": 32,
+        "s=0.4635,r=0": 88,
+        "s=1.7282,r=0": 1146
+      },
+      "scientific_0.25": {
+        "s=0.2626,r=0": 17,
+        "s=0.4635,r=0": 46,
+        "s=1.7282,r=0": 594
+      },
+      "single_run_sd_0.52": {
+        "s=0.2626,r=0": 4,
+        "s=0.4635,r=0": 11,
+        "s=1.7282,r=0": 138
+      },
+      "smallest_reported_0.02": {
+        "s=0.2626,r=0": 2579,
+        "s=0.4635,r=0": 7088,
+        "s=1.7282,r=0": 92774
+      }
+    },
+    "tier_matrix": {
+      "sigma_low": "s≤0.2626、R6≥73 → **B+ 99 臂**（94% power，δ_true=0）",
+      "sigma_point": "s≈0.4635、R6≥73 → **C 档 200 臂**（83% power）",
+      "delta_observed": "若真实 δ≈0.0942，上述 power 分别降到 0.477 / 0.378；需 C+ 400 臂才回到 0.94 / 0.60。**档位必须按 δ_true 的不确定性再做一档敏感性**",
+      "sigma_high": "s≥1.7282 → 保守 TOST 2,536 次/臂，任何档位不可测"
+    },
+    "reporting_checklist": [
+      "B1",
+      "B2",
+      "B3",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24"
+    ],
+    "still_pending_decisions": [
+      "δ_design 基准（看数据前拍板；建议 δ_min/2=0.085，同时报 0 / 0.0942 三档敏感性）——**最高优先级，决定 191 还是 550/692 臂**",
+      "δ_min 基准（看数据前写死；建议 resolvability_0.17 + cross_model_0.18）",
+      "先验 DGP 声明与 τ/se 判据（G3 新增，优先于档位）",
+      "档位（v15 上移一档；>206 臂须先定 α 方案，G2 新增）",
+      "实际启动日（start_date = null）",
+      "交付形态",
+      "G3 与 G_eq 两条门在 Phase 1 各自独立判定，不得互相套用阈值"
+    ],
+    "scope": "v15 + 一手溯源、互斥边界、先验可迁移性、系统契约双轨；不改主终点、不改六个 RQ、不改冻结预注册、不改动 v1–v15 工程文件",
+    "version": "v18",
+    "supersedes_tost_numbers_from": [
+      "v13",
+      "v14"
+    ],
+    "tier_matrix_v15_note": "用正确双尾 power + σ 上界：B 档在 σ=0.2626 只有 0.637；B+ 99 臂才达 0.944，σ=0.4635 需 C 档 200 臂（0.825）。**档位建议整体上移一档**。",
+    "preflight_checks": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+    ],
+    "preflight_demo": {
+      "v14_config": "noncompliant",
+      "v15_config": "compliant"
+    },
+    "reporting_checklist_count": 24,
+    "reporting_addition_v15": "新增第 18 条 lint V18：结论稳定性 —— 报告 δ 的 95% CI 相对 0 与 ±δ_min 的位置，以及 bootstrap 下结论一致的比例；禁止只报『显著』或『等效』其中一个终点。",
+    "monte_carlo_evidence": {
+      "n_sim": 400000,
+      "max_abs_mc_minus_analytic": 0.00072,
+      "all_both_reject_zero": true
+    },
+    "discipline": "v18 对 v17 的统计契约逐字段零变更；P2 冻结预注册不改写、hash 不变；v1–v17 工程文件与历史 JSON 留痕；根目录协议更新为 v18 当前有效版。",
+    "system_contract": {
+      "source": "用户提供的 arXiv:2610.38568 abs 页全文（Abstract 逐句）",
+      "claims_checked": 7,
+      "gaps_found": 6,
+      "checks": [
+        {
+          "id": "C1",
+          "label": "参考答案可由程序独立复算（与自洽/多数投票隔离）"
+        },
+        {
+          "id": "C2",
+          "label": "刷新决策日志不含 validation/test 分数（字段级审计）"
+        },
+        {
+          "id": "C3",
+          "label": "任务生成契约冻结：静态程序库版本与题目派生规则"
+        },
+        {
+          "id": "C4",
+          "label": "奖励与刷新规则性质的自动验证结果（P1 三流量纲契约落地）"
+        },
+        {
+          "id": "C5",
+          "label": "生成参考答案的独立审计报告（抽样率与一致率）"
+        },
+        {
+          "id": "C6",
+          "label": "零外部训练样例 / 零人工答案标签的声明与数据流证明"
+        }
+      ]
+    },
+    "preflight_check_count": 20,
+    "monte_carlo_evidence_v16": {
+      "n_sim": 400000,
+      "p_both_n400": 0.5194,
+      "p_both_n692": 0.8581
+    },
+    "audit_v17": {
+      "scope": "全案横切审查（十六轮 + P2 执行包）",
+      "n_findings": 6,
+      "n_verified_ok": 6,
+      "digital_contract_status": "consistent",
+      "digital_contract_size": 13,
+      "tier_mismatch_count": 4
+    },
+    "decision_gates": {
+      "g3_superiority": {
+        "path": "确认性（阳性 / superiority）：优势 ≥ δ_min",
+        "delta_used": 0.0942,
+        "z_used": 2.801585,
+        "threshold_sigma_ci_upper": 0.314016,
+        "threshold_rederived": 0.314016,
+        "source": "v13 r6_refinement（s=0.2626 需 73 臂 / s=0.30 需 966 / s=0.4635 无解）",
+        "note": "这个 0.314016 只属于 superiority 路径，且由 δ_obs=0.0942 反解；与 δ_min=0.17 的 TOST 路径无关"
+      },
+      "g_eq_equivalence": {
+        "path": "确认性（阴性）/等效性",
+        "delta_used": 0.17,
+        "z_used": 2.926405,
+        "n_conservative": {
+          "s_0.2626": 67,
+          "s_0.4635": 191,
+          "s_1.7282": 2536
+        },
+        "source": "v15 conservative_tost（R6=73，σ CI 上界传播）",
+        "note": "s=0.4635 时 191 ≤ 200，仍可交付；与 G3 的『无解』不矛盾，因为两条路径的 z 与 δ 口径都不同"
+      },
+      "rows": [
+        {
+          "sigma_scenario": "s=0.2626",
+          "sigma_obs": 0.2626,
+          "sigma_ci_upper_R6_73": 0.31378,
+          "G3_superiority_n_delta_obs_0.0942": 200,
+          "G3_within_200": true,
+          "G_eq_equivalence_n_delta_min_0.17": 67,
+          "G_eq_within_200": true
+        },
+        {
+          "sigma_scenario": "s=0.4635",
+          "sigma_obs": 0.4635,
+          "sigma_ci_upper_R6_73": 0.553835,
+          "G3_superiority_n_delta_obs_0.0942": 569,
+          "G3_within_200": false,
+          "G_eq_equivalence_n_delta_min_0.17": 191,
+          "G_eq_within_200": true
+        },
+        {
+          "sigma_scenario": "s=1.7282",
+          "sigma_obs": 1.7282,
+          "sigma_ci_upper_R6_73": 2.065022,
+          "G3_superiority_n_delta_obs_0.0942": 7570,
+          "G3_within_200": false,
+          "G_eq_equivalence_n_delta_min_0.17": 2536,
+          "G_eq_within_200": false
+        }
+      ],
+      "finding": "F1：P2 `r6_note` 把 G3 的 0.314016 写成『任何档位无解』的判据，但 Phase 1 实际走 G_eq 路径，s=0.4635 下 191 次/臂仍 ≤200。**同一份配置里两条门的阈值被串用** —— 这是 v16 G1 那类『结论复制时丢掉适用条件』的变体，只不过丢的是路径与 δ 口径。关键证据：G3 的 0.314016 由 δ_obs=0.0942 反解，若误用 δ_min=0.17 会得到 s=0.4635 仍可交付的假象。",
+      "fix": "p2_config 新增 decision_gates 对象分别冻结两条门限与各自 δ；analyze_p2 报告按实际采用的终点标注所属路径；P17 pre-flight 断言两者不可混写。"
+    },
+    "analysis_se_basis": {
+      "ci": "样本配对差 sd / √n（t 分位数）",
+      "design_power": "理论 σ_train 情景（正态分位数），仅作设计上下文，不得与 CI 判定并列作结论",
+      "on_mismatch": "CI 判确认性而 design_power<0.5 时输出口径警示"
+    },
+    "p2_execution_state": {
+      "package": "a_rsi_p2_run/",
+      "config_hash": "ab3345ade0677d23",
+      "prereg_hash": "85fa3ded8fbbf9ac",
+      "preflight_status": "compliant 16/16（v16）→ 18/18（v17）",
+      "real_results": false,
+      "note": "执行包不含真实训练或评测结果；dryrun/ 全部 SYNTHETIC",
+      "audit_version": "v18"
+    },
+    "historical_documents_not_current": [
+      "A_RSI_迭代改进报告.md（第二轮，含已校正的 +3.28）",
+      "A_RSI_深度研究报告.md（第一轮）"
+    ],
+    "statistical_contract": {
+      "checked_fields": 15,
+      "diffs": [],
+      "status": "unchanged",
+      "p2_prereg_still_valid": true
+    },
+    "budget_design": {
+      "delta_design": 0.085,
+      "delta_design_source": "δ_min / 2，纯设计派生，零外部数据、非先验、非估计量",
+      "delta_design_status": "PENDING_DECISION_HIGHEST_PRIORITY",
+      "delta_v8_observation": 0.0942,
+      "delta_v8_role": "敏感性对照；G3 判定不可当真实栈先验",
+      "budget_surface": {
+        "delta_0": {
+          "s=0.2626": 67,
+          "s=0.4635": 191,
+          "s=1.7282": 2536
+        },
+        "delta_design_0.085": {
+          "s=0.2626": 194,
+          "s=0.4635": 550,
+          "s=1.7282": 7323
+        },
+        "delta_v8_0.0942": {
+          "s=0.2626": 243,
+          "s=0.4635": 692,
+          "s=1.7282": 9209
+        }
+      },
+      "monotone_max_rule": "max(n(0,σ), n(δ_design,σ)) = n(δ_design,σ)  ⇒ 双维降成单维",
+      "selection_rule": "n* = n(δ_design, σ_CI_upper)；Phase 0 只回填 σ/ρ，不判定 δ_true",
+      "cost_note": "若拍板 δ_design=0.085：s≈0.4635 需 550 臂/策略 × 6 = 3,300 次完整训练；若用 v8 的 0.0942 则 692 × 6 = 4,152 次。都不是 README 原写的 1,200 次。δ_design=0（TOST 标称 power 的乐观点）才是 191 ≤ 200。",
+      "sensitivity": "δ_design=0 / 0.085 / 0.0942 三档同时报，拍板后不得看数据切换"
+    },
+    "phase0_contract": [
+      "σ_train 点估计与 95% CI 上界",
+      "同 seed 配对差 sd 与实测 ρ",
+      "回填 prior_tau_over_se，重跑 preflight",
+      "按 G3 τ/se 判据决定是否暂缓 Phase 2"
+    ],
+    "phase0_must_not_do": [
+      "判定 δ_true 是否非零",
+      "据主实验数据切换 67/191 与 243/692 档"
+    ],
+    "first_scan_v18": {
+      "n_hits": 10,
+      "by_scope": {
+        "historical": 2,
+        "current": 5,
+        "frozen": 3
+      },
+      "source": "第十八轮首次全库扫描（修订前一次性记录）；current 5 处已修，frozen/historical 5 处保留留痕",
+      "note": "固定历史证据，不随重跑变化；当前状态见 results/v18/metrics_v18.json 的 drift_after"
+    },
+    "audit_v18": {
+      "scope": "审上一轮写进协议的执行流程",
+      "n_findings": 5,
+      "n_verified_ok": 5,
+      "json_string_drift_hits_before": 10,
+      "phase0_produces_delta": false,
+      "monotone": true
+    },
+    "abs_snapshot": {
+      "file": "A_RSI_abs页元数据快照.json",
+      "triage": [
+        "resolved",
+        "dynamic_placeholder",
+        "not_obtained"
+      ],
+      "note": "Loading... 类为客户端动态占位符，不判空、不作否定性断言"
+    }
+  },
+  "drift_first_scan": {
+    "n_hits": 10,
+    "by_scope": {
+      "historical": 2,
+      "current": 5,
+      "frozen": 3
+    },
+    "source": "第十八轮首次全库扫描（修订前）"
+  },
+  "config": {
+    "generated_at": "2026-12-12 14:18:23 UTC+08:00",
+    "scope": "审上一轮执行流程；零训练算力；第一次做减法",
+    "prereg_hash": "dfe29ca653d5d60b"
+  },
+  "run_plan_regen": {
+    "preflight_rc": 0,
+    "plan_rc": 0,
+    "plan_status": "PLAN_ONLY_NO_TRAINING_EXECUTED",
+    "plan_phase1": "n* = n(δ_design, σ_CI_upper)：δ_design=0 → 67/191/2,536；δ_design=0.085 → 194/550/7,323；δ_de",
+    "plan_phase3": "固定序列 + TOST + 五判定分支分析（v17 F4）"
+  },
+  "drift_after": {
+    "n_hits": 6,
+    "by_scope": {
+      "historical": 3,
+      "frozen": 3
+    },
+    "hits": [
+      {
+        "file": "A_RSI_一手溯源与互斥边界修订.json",
+        "path": "/new_preflight_checks[2]",
+        "scope": "historical",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "P15 第四分支优先级"
+      },
+      {
+        "file": "A_RSI_统一执行协议.json",
+        "path": "/tier_matrix/delta_observed",
+        "scope": "historical",
+        "pattern": "C+ 400",
+        "why": "δ_true≈0.0942 需要 692 臂，400 不是该情景预算",
+        "excerpt": "若真实 δ≈0.0942，上述 power 分别降到 0.477 / 0.378；需 C+ 400 臂才回到 0.94 / 0.60。**档位必须按 δ_true 的不确定性再做一档敏感性**"
+      },
+      {
+        "file": "A_RSI_预算设计修订.json",
+        "path": "/changes/B3",
+        "scope": "historical",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "修 p2_config.phases 三处陈旧字段（C+400 / 第四分支 / V18-V20 三项）"
+      },
+      {
+        "file": "a_rsi_p2_run/prereg_p2.json",
+        "path": "/frozen_before_seeing_data[4]",
+        "scope": "frozen",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "α 方案 = hierarchical_fourth_branch；第四分支优先级 = small_but_significant；n≥207 时不得声称 FWER 不叠加"
+      },
+      {
+        "file": "a_rsi_p2_run/prereg_p2.json",
+        "path": "/phase_gates[1]/gate",
+        "scope": "frozen",
+        "pattern": "C+ 400",
+        "why": "δ_true≈0.0942 需要 692 臂，400 不是该情景预算",
+        "excerpt": "按 σ CI 上界选档：s≤0.2626→B+ 99；s≈0.4635→C 200；δ_true≈0.0942→C+ 400；s≥1.7282→不可测。若 τ/se≪1 且主实验信息增益<10%，按 G3 优先投 R6 降噪、暂缓 Phase 2"
+      },
+      {
+        "file": "a_rsi_p2_run/prereg_p2.json",
+        "path": "/phase_gates[3]/name",
+        "scope": "frozen",
+        "pattern": "第四分支",
+        "why": "v17 起为五分支",
+        "excerpt": "固定序列 + TOST + 第四分支分析"
+      }
+    ],
+    "blocking_scope": "current",
+    "blind_spot": "V22 verify_contract 只比对 JSON 的**数值字段**；phases[].gate 这类自然语言字符串里的内嵌数字不在契约内"
+  },
+  "narrative_lint": {
+    "schema": "A-RSI narrative drift lint v18 / V23",
+    "canonical": {
+      "protocol_version": "v18",
+      "preflight": 20,
+      "lint": 24,
+      "n_reports": 27,
+      "hashes": {
+        "prereg_v10": "dfe29ca653d5d60b",
+        "p2_prereg": "85fa3ded8fbbf9ac",
+        "p2_config_frozen": "ab3345ade0677d23"
+      },
+      "source": "A_RSI_统一执行协议.json（当前有效版）+ 根目录 .md 计数；动态读取"
+    },
+    "n_docs_scanned": 5,
+    "n_markdown_hits": 0,
+    "n_json_string_hits": 0,
+    "hits": [],
+    "status": "compliant",
+    "policy": "canonical 允许 / historical（带轮次标签）允许 / drift 与无标签陈旧短语阻断",
+    "blind_spot_closed": "V22 只管 JSON 数值字段；V23 补上自然语言与字符串字段"
+  },
+  "canonical": {
+    "protocol_version": "v18",
+    "preflight": 20,
+    "lint": 24,
+    "n_reports": 27,
+    "hashes": {
+      "prereg_v10": "dfe29ca653d5d60b",
+      "p2_prereg": "85fa3ded8fbbf9ac",
+      "p2_config_frozen": "ab3345ade0677d23"
+    },
+    "source": "A_RSI_统一执行协议.json（当前有效版）+ 根目录 .md 计数；动态读取"
+  },
+  "preflight": {
+    "n_checks": 20,
+    "checks": [
+      {
+        "id": "P1",
+        "field": "delta_min_basis",
+        "label": "δ_min 基准已写死"
+      },
+      {
+        "id": "P2",
+        "field": "circularity_declared",
+        "label": "δ_min 与 σ_eval 同源性已声明"
+      },
+      {
+        "id": "P3",
+        "field": "fixed_sequence_order",
+        "label": "primary 与固定序列顺序已冻结"
+      },
+      {
+        "id": "P4",
+        "field": "alpha_allocation",
+        "label": "双终点互斥、α 不分割"
+      },
+      {
+        "id": "P5",
+        "field": "r6_arms",
+        "label": "R6 独立臂数符合 σ 情景表"
+      },
+      {
+        "id": "P6",
+        "field": "r6_cohort",
+        "label": "R6 队列（blinded / 独立）已声明"
+      },
+      {
+        "id": "P7",
+        "field": "rho_policy",
+        "label": "ρ 策略（未取得用 0）"
+      },
+      {
+        "id": "P8",
+        "field": "sigma_upper_propagation",
+        "label": "G3' 与 G_eq 都用 σ 上界而非点估计"
+      },
+      {
+        "id": "P9",
+        "field": "tost_z_basis",
+        "label": "TOST z = z_{1−α}+z_{1−β/2}（β/2 修正）"
+      },
+      {
+        "id": "P10",
+        "field": "tost_power_formula",
+        "label": "TOST power 用双尾闭式（含下尾）"
+      },
+      {
+        "id": "P11",
+        "field": "g_eq_budget_basis",
+        "label": "G_eq 预算门用修正后的 n"
+      },
+      {
+        "id": "P12",
+        "field": "conclusion_policy",
+        "label": "阴性子类 / 不确定分支 / 结论稳定性报告项已预注册"
+      },
+      {
+        "id": "P13",
+        "field": "prior_dgp",
+        "label": "先验 DGP 来源与 τ/se 判据已声明"
+      },
+      {
+        "id": "P14",
+        "field": "exclusivity_policy",
+        "label": "档位 >206 臂时互斥边界与 α 方案已声明"
+      },
+      {
+        "id": "P15",
+        "field": "fourth_branch_priority",
+        "label": "「小但显著」第四分支优先级已冻结"
+      },
+      {
+        "id": "P16",
+        "field": "system_contract",
+        "label": "系统契约 C1–C6 已冻结并随主结果交付"
+      },
+      {
+        "id": "P17",
+        "field": "decision_gates",
+        "label": "G3/G_eq 两条门分别冻结、互不套用阈值（F1）"
+      },
+      {
+        "id": "P18",
+        "field": "analysis_se_basis",
+        "label": "CI 与 design_power 的 se 口径分别标注（F3）"
+      },
+      {
+        "id": "P19",
+        "field": "delta_design",
+        "label": "δ_design 由 δ_min 派生、看数据前拍板、非 v8 原型/Phase 0 来源（R1）"
+      },
+      {
+        "id": "P20",
+        "field": "narrative_sync",
+        "label": "当前有效 JSON 字符串字段无陈旧内嵌数字（R3 / V23）"
+      }
+    ],
+    "v17_config_status": "noncompliant",
+    "v17_violations": [
+      "P19",
+      "P20"
+    ],
+    "v18_config_status": "compliant",
+    "v18_passed": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+    ],
+    "drift_by_scope": {
+      "historical": 3,
+      "frozen": 3
+    },
+    "counterfactual": "把 v17 时态配置喂进 20 条 → noncompliant，命中 P19/P20"
+  }
+}

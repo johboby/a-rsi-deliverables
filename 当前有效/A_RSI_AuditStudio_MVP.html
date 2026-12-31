@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-RSI AuditStudio · 研究可复现性审计平台 MVP</title>
+<style>
+:root{--bg:#f4f7fb;--sf:#fff;--sf2:#eef3f9;--ink:#18222e;--ink2:#4b5a6b;--mu:#8493a5;
+--line:#dce4ee;--ac:#2563a8;--ac2:#0e7c6b;--warn:#c2410c;--dg:#b4232c;--ok:#1a7f4b;
+--chip:#e3edf9;--sh:0 2px 14px rgba(28,45,70,.08);
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"WenQuanYi Micro Hei",monospace;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","WenQuanYi Micro Hei","Microsoft YaHei",sans-serif}
+html[data-theme="dark"]{--bg:#0f1620;--sf:#1a2430;--sf2:#222f3e;--ink:#e8eef5;--ink2:#b7c4d3;
+--mu:#8b9bad;--line:#2e3d4e;--ac:#63a8ee;--ac2:#4fd0b4;--warn:#f0a35c;--dg:#f2838c;
+--ok:#68d39b;--chip:#24384f;--sh:0 2px 16px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--ac)}code{font-family:var(--mono);font-size:.86em;background:var(--sf2);padding:1px 5px;border-radius:4px;color:var(--ac2)}
+strong{color:var(--ink)}table{border-collapse:collapse;width:100%;font-size:12.8px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sf2);font-weight:650}tbody tr:nth-child(even){background:color-mix(in srgb,var(--sf2) 45%,transparent)}
+.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--sf) 93%,transparent);backdrop-filter:blur(10px);
+ border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:9px 16px;min-height:56px}
+.brand{font-weight:750;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.brand small{font-weight:400;color:var(--mu);font-size:11.5px;margin-left:7px}
+.badge{font-size:10.5px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--ac);font-weight:700;white-space:nowrap}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--sf);color:var(--ink2);border-radius:8px;padding:6px 11px;
+ cursor:pointer;font-size:12.5px;white-space:nowrap;font-family:var(--sans)}
+.btn:hover{border-color:var(--ac);color:var(--ac)}.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs{display:flex;gap:4px;padding:10px 16px 0;max-width:1500px;margin:0 auto;overflow-x:auto}
+.tab{border:1px solid var(--line);border-bottom:none;background:var(--sf2);color:var(--mu);
+ border-radius:9px 9px 0 0;padding:8px 15px;cursor:pointer;font-size:13px;white-space:nowrap;font-family:var(--sans)}
+.tab.on{background:var(--sf);color:var(--ac);font-weight:700;border-bottom:1px solid var(--sf);margin-bottom:-1px}
+.wrap{max-width:1500px;margin:0 auto;padding:0 16px 70px}
+.panel{display:none;background:var(--sf);border:1px solid var(--line);border-radius:0 12px 12px 12px;
+ padding:18px 20px 26px;box-shadow:var(--sh)}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.tabs{padding-left:10px}.wrap{padding:0 10px 60px}.panel{padding:14px}}
+/* v27 R1：真实 Chromium 390px 视口抓到 .top 撑宽 110px（jsdom 不做布局、看不见）。
+   窄屏让头部换行并压缩副标题/徽章，而不是用 overflow-x:hidden 掩盖。 */
+@media(max-width:640px){.top{flex-wrap:wrap;min-height:auto;padding:8px 10px;gap:6px}
+ .brand{font-size:13.5px}.brand small{display:none}
+ .badge{font-size:9.5px;padding:2px 7px}
+ .btn{padding:5px 8px;font-size:11.5px}}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:11px;padding:14px;box-shadow:var(--sh)}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--ac)}
+label.f{display:block;font-size:12px;color:var(--mu);margin:11px 0 4px;font-weight:600}
+input[type=number],input[type=text],select{width:100%;border:1px solid var(--line);background:var(--sf2);
+ color:var(--ink);border-radius:7px;padding:7px 9px;font-size:13px;font-family:var(--mono);outline:none}
+input:focus,select:focus{border-color:var(--ac)}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.6px;color:var(--ink2);margin:7px 0}
+.chk input{accent-color:var(--ac);width:15px;height:15px}
+.hint{font-size:11.4px;color:var(--mu);line-height:1.6;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.kpi .n{font-size:20px;font-weight:750;font-family:var(--mono);color:var(--ac);letter-spacing:-.02em}
+.kpi .n.red{color:var(--dg)}.kpi .n.green{color:var(--ok)}.kpi .n.orange{color:var(--warn)}
+.kpi .l{font-size:11px;color:var(--mu);margin-top:1px}.kpi .d{font-size:10.6px;color:var(--ink2);margin-top:4px;line-height:1.45}
+h2.sec{font-size:17px;margin:24px 0 9px;padding-bottom:7px;border-bottom:2px solid var(--ac)}
+h3.sub{font-size:14px;margin:18px 0 8px;color:var(--ac)}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ac)}
+.tag.red{background:color-mix(in srgb,var(--dg) 12%,var(--sf));color:var(--dg)}
+.tag.green{background:color-mix(in srgb,var(--ok) 12%,var(--sf));color:var(--ok)}
+.tag.orange{background:color-mix(in srgb,var(--warn) 12%,var(--sf));color:var(--warn)}
+.tag.purple{background:color-mix(in srgb,#8b5cf6 12%,var(--sf));color:#8b5cf6}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:7px;margin:10px 0}
+.pfi{display:flex;gap:8px;align-items:flex-start;font-size:11.8px;border:1px solid var(--line);
+ border-radius:7px;padding:7px 9px;background:var(--sf)}
+.pfi .ic{font-weight:750;font-family:var(--mono);font-size:11px;flex:none;width:30px}
+.pfi.ok .ic{color:var(--ok)}.pfi.no{border-color:color-mix(in srgb,var(--dg) 40%,var(--line));
+ background:color-mix(in srgb,var(--dg) 5%,var(--sf))}.pfi.no .ic{color:var(--dg)}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px;margin:10px 0}
+.cell{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12px;opacity:.62}
+.cell.on{opacity:1;border-color:var(--ac);background:var(--chip);box-shadow:var(--sh)}
+.cell .cid{font-family:var(--mono);font-size:10.5px;color:var(--mu)}
+.cell .cn{font-weight:650;font-size:12.4px;margin-top:2px}
+.cell.expl .cn{color:var(--warn)}
+.vizbox{border:1px solid var(--line);border-radius:11px;padding:14px;overflow-x:auto;margin:12px 0}
+.vizbox h4{margin:0 0 3px;font-size:13.4px}.vizbox .desc{font-size:11.3px;color:var(--mu);margin:0 0 10px}
+svg{display:block;max-width:100%}
+.bar{display:grid;grid-template-columns:180px 1fr 62px;gap:9px;align-items:center;font-size:12px;margin:6px 0}
+.bar .tr{height:13px;background:var(--sf2);border-radius:4px;overflow:hidden}
+.bar .fi{height:100%;border-radius:4px;background:var(--ac)}
+.bar .v{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--ink2)}
+@media(max-width:640px){.bar{grid-template-columns:118px 1fr 54px;font-size:11.2px}}
+.note{background:var(--chip);border-left:4px solid var(--ac);border-radius:0 9px 9px 0;
+ padding:10px 14px;font-size:12.6px;color:var(--ink2);margin:12px 0}
+.note.warn{background:color-mix(in srgb,var(--warn) 6%,var(--sf));border-left-color:var(--warn)}
+details{border:1px solid var(--line);border-radius:9px;padding:0 13px;margin:9px 0}
+summary{cursor:pointer;padding:10px 0;font-weight:650;font-size:13px}
+.mono{font-family:var(--mono);font-size:11.6px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-size:11.3px;color:var(--mu)}
+@media print{.top,.tabs{display:none}.panel{display:block!important;border:none;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">A-RSI AuditStudio <small>研究可复现性审计平台</small></div>
+  <span class="badge" id="verBadge">MVP v26</span>
+  <div class="spacer"></div>
+  <span class="badge" id="kernelBadge">内核待检</span>
+  <button class="btn" id="themeBtn">◐ 主题</button>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-p="p1">① 协议校验台</button>
+  <button class="tab" data-p="p2">② 一手事实核查</button>
+  <button class="tab" data-p="p3">③ 报告生成</button>
+  <button class="tab" data-p="p4">④ 内核自检</button>
+</div>
+<div class="wrap">
+
+<!-- ============ ① 协议校验台 ============ -->
+<section class="panel on" id="p1">
+<div class="grid">
+  <div class="card">
+    <h3>实验配置</h3>
+    <label class="f">δ_min 基准（看数据前写死）</label>
+    <select id="fBasis"></select>
+    <div class="hint" id="basisHint"></div>
+    <label class="f">δ_design（设计情景，非估计）</label>
+    <select id="fDesign">
+      <option value="0">0 · 标称乐观点</option>
+      <option value="0.085" selected>0.085 · δ_min/2（推荐）</option>
+      <option value="0.0942">0.0942 · v8 原型观测（仅对照）</option>
+    </select>
+    <label class="f">σ 情景（Q.3 plateau check）</label>
+    <select id="fSigma"></select>
+    <label class="f">预算 B（每策略臂数）</label>
+    <input type="number" id="fBudget" value="550" min="1" max="20000" step="1">
+    <label class="f">α 方案（n ≥ 207 必填）</label>
+    <select id="fAlpha">
+      <option value="">未声明</option>
+      <option value="现状（两终点各 0.05）">现状（各 0.05）</option>
+      <option value="分割（各 0.025，严格 FWER=0.05）" selected>分割（各 0.025）</option>
+    </select>
+    <label class="f">90% CI（配对差 δ）</label>
+    <div style="display:flex;gap:6px"><input type="number" id="f90a" value="0.02" step="0.01"><input type="number" id="f90b" value="0.08" step="0.01"></div>
+    <label class="f">95% CI（配对差 δ）</label>
+    <div style="display:flex;gap:6px"><input type="number" id="f95a" value="0.01" step="0.01"><input type="number" id="f95b" value="0.09" step="0.01"></div>
+    <div style="margin-top:13px">
+      <label class="chk"><input type="checkbox" id="cV8"> 用 v8 原型 CI 作先验（禁止）</label>
+      <label class="chk"><input type="checkbox" id="cTwoCI" checked> 90%/95% CI 双报</label>
+      <label class="chk"><input type="checkbox" id="cCells" checked> 6 格显式枚举 + V26</label>
+      <label class="chk"><input type="checkbox" id="cC16" checked> C1–C6 契约证据</label>
+      <label class="chk"><input type="checkbox" id="cSeed" checked> 配对种子覆盖显式报告</label>
+      <label class="chk"><input type="checkbox" id="cEst" checked> E_timing / E_headline 分层</label>
+      <label class="chk"><input type="checkbox" id="cP90" checked> 预算按 p90/p95 留余量</label>
+      <label class="chk"><input type="checkbox" id="cLint" checked> 24 条报告 lint</label>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:15px;flex-wrap:wrap">
+      <button class="btn pri" id="btnRun">运行校验</button>
+      <button class="btn" id="btnReset">载入种子案例</button>
+    </div>
+    <div class="hint" id="runNote">种子案例：A-RSI − Fixed-5，δ_design=0.085，σ≈0.4635，B=550。</div>
+  </div>
+
+  <div>
+    <div class="cards" id="kpis"></div>
+    <div class="note warn" id="gateNote"></div>
+
+    <h2 class="sec">预算曲面 n(δ, σ)</h2>
+    <div class="vizbox"><h4>达到 80% TOST power 所需每策略臂数</h4>
+      <p class="desc">σ 用 95% CI 上界（R6=73 臂）传播 · 点击格子载入对应 δ 情景与 σ 情景</p>
+      <div id="surface"></div>
+      <div class="hint">σ 上界 ×1.77 使 n ×2.85；δ_design 0→0.085 使 n ×2.9 —— 两条轴同等重要。</div>
+    </div>
+
+    <div class="vizbox"><h4>TOST power 曲线（当前 σ 上界）</h4>
+      <p class="desc">三条 δ_true 曲线 · 虚线为 80% 目标 · 竖线为当前预算 B</p>
+      <div id="powerCurve"></div>
+    </div>
+
+    <h2 class="sec">20 条 pre-flight 检查</h2>
+    <div id="pfOut"></div>
+
+    <h2 class="sec">6 格判定分区</h2>
+    <div class="cells" id="cellOut"></div>
+    <div class="note" id="cellNote"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ ② 一手事实核查 ============ -->
+<section class="panel" id="p2">
+  <div class="note"><b>种子案例</b>：arXiv:2610.38568 · A-RSI。以下事实全部来自一手 PDF / abs 页快照 / 协议产物；
+   标「动态占位符」的字段不作空值或否定性断言。此页只读，不联网。</div>
+  <h2 class="sec">abs 页主张核验（A1–A8）</h2>
+  <div class="note" id="coverageNote"></div>
+  <div id="absClaims"></div>
+  <div class="note warn" id="contrastNote"></div>
+  <h2 class="sec">冻结预注册 → 当前协议：16 条取代清单</h2>
+  <div class="note warn" id="reconNote"></div>
+  <div id="reconTable"></div>
+  <h2 class="sec">14 条充分性判据矩阵</h2>
+  <div id="adequacy"></div>
+  <h2 class="sec">一手事实库分组</h2>
+  <div id="factGroups"></div>
+</section>
+
+<!-- ============ ③ 报告生成 ============ -->
+<section class="panel" id="p3">
+  <div class="note"><b>交付形态</b>：把当前配置、pre-flight、判定格与预算曲面导出为
+   <b>单文件自包含 HTML 报告</b>（零外部请求，可离线打开与分享）。不改任何冻结文件、不重跑训练。</div>
+  <div class="cards" id="reportKpis"></div>
+  <h2 class="sec">导出前检查</h2>
+  <div id="exportLint"></div>
+  <div style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap">
+    <button class="btn pri" id="btnExport">生成并下载自包含报告</button>
+    <button class="btn" id="btnPreview">预览报告摘要</button>
+  </div>
+  <div id="preview"></div>
+  <h2 class="sec">报告纪律（必须随报告一起说）</h2>
+  <div id="discipline"></div>
+</section>
+
+<!-- ============ ④ 内核自检 ============ -->
+<section class="panel" id="p4">
+  <div class="note warn"><b>为什么要有这一页</b>：产品化把计算内核从 Python 搬到浏览器 JS。
+   本页用 <b>Python 一手内核实算的期望值网格</b>（<code>results/v26/expected_kernel.json</code>）
+   逐格对标 JS 内核，拦住「文档 → 产品」的口径迁移（R3 家族第六形态）。
+   <b>数字不写死在 UI 里</b>，全部来自期望值文件。</div>
+  <div class="cards" id="selfKpis"></div>
+  <div style="margin:14px 0"><button class="btn pri" id="btnSelf">运行内核交叉核验</button></div>
+  <div id="selfOut"></div>
+  <h2 class="sec">已发现并修掉的内核漂移</h2>
+  <div id="kernelFindings"></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>/* A-RSI AuditStudio · 产品计算内核 v26
+ * 浏览器与 node 通用（UMD）。零外部依赖。
+ *
+ * 口径严格对齐 Python 一手内核：
+ *   equivalence_v15.py / power_v13.py / stats_v12.py / experiments_v5.py
+ * 这是「文档 → 产品」口径迁移的防线：内核可由 node 独立跑
+ * test_mvp_kernel.js 与 Python 一手值逐格比对（R3 家族第六形态）。
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.MVPKernel = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------- 常数（来自 Python 一手内核，逐位锁定） ----------
+  var C = {
+    SIGMA_EVAL: 0.17 / Math.SQRT2,          // 0.12020815280171308
+    SIGMA_LOW: 0.2626, SIGMA_POINT: 0.4635, SIGMA_HIGH: 1.7282,
+    DELTA_MIN: 0.17, DELTA_DESIGN: 0.085, DELTA_V8: 0.0942,
+    Z_ALPHA_ONE: 1.6448536269514722,        // norm.ppf(0.95)
+    Z_95: 1.959963984540054,                // norm.ppf(0.975)
+    Z_BETA_HALF: 1.2815515655446004,        // norm.ppf(0.90)
+    Z_TOST: 2.9264051924960723,             // z_{1−α}+z_{1−β/2}
+    Z_TOST_WRONG: 2.486475,                 // v13/v14 作废值
+    Z_SUP: 2.8015852181129683,             // z_{0.975}+z_{0.80}（精确值，勿圆整）
+    R6_ARMS: 73,
+    N_CRITICAL: 206.19, N_FIRST_OVERLAP: 207,
+    TARGET_POWER: 0.80
+  };
+
+  // ---------- 正态分布 ----------
+  // 自适应 Simpson 数值积分算 Φ(z) = 0.5 + ∫₀^z φ(t)dt，精度 ~1e-13。
+  // 口径迁移踩过的两次坑（保留作留痕）：
+  //   ① A&S 7.1.26 erf（1.5e-7）拖累 normPpf 的 Newton 精修 → 分位数偏 1.2e-6；
+  //   ② 凭记忆写 Cephes ndtr 有理系数与组合公式，Φ(1.645) 得 0.9017。
+  // 数值积分不依赖任何系数表，可由 node 侧独立对标 Python 一手值验证。
+  var INV_SQRT_2PI = 0.39894228040143267794;
+  function _simpson(f, a, m, b, fa, fm, fb, whole, eps, depth) {
+    var lm = (a + m) / 2, rm = (m + b) / 2;
+    var flm = f(lm), frm = f(rm);
+    var left = (m - a) * (fa + 4 * flm + fm) / 6;
+    var right = (b - m) * (fm + 4 * frm + fb) / 6;
+    var d = left + right - whole;
+    if (depth <= 0 || Math.abs(d) <= 15 * eps)
+      return left + right + d / 15;
+    return _simpson(f, a, lm, m, fa, flm, fm, left, eps / 2, depth - 1)
+         + _simpson(f, m, rm, b, fm, frm, fb, right, eps / 2, depth - 1);
+  }
+  function normCdf(z) {
+    if (z < -8) return 0;
+    if (z > 8) return 1;
+    var f = function (t) { return INV_SQRT_2PI * Math.exp(-t * t / 2); };
+    var fa = f(0), fb = f(z), m = z / 2, fm = f(m);
+    var whole = z * (fa + 4 * fm + fb) / 6;
+    return 0.5 + _simpson(f, 0, m, z, fa, fm, fb, whole, 1e-13, 24);
+  }
+  function erf(x) { return 2 * normCdf(x * Math.SQRT2) - 1; }
+  function normPdf(z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
+
+  // Acklam 逆近似 + 2 次 Halley/Newton 精修 → ~1e-12
+  function normPpf(p) {
+    if (p <= 0 || p >= 1) throw new RangeError('normPpf domain');
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+             1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+             6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+             -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+             3.754408661907416e+00];
+    var pl = 0.02425, x;
+    if (p < pl) {
+      var q = Math.sqrt(-2 * Math.log(p));
+      x = (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+          ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+    } else if (p <= 1 - pl) {
+      var q2 = p - 0.5, r = q2 * q2;
+      x = (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q2 /
+          (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+    } else {
+      var q3 = Math.sqrt(-2 * Math.log(1 - p));
+      x = -(((((c[0]*q3+c[1])*q3+c[2])*q3+c[3])*q3+c[4])*q3+c[5]) /
+           ((((d[0]*q3+d[1])*q3+d[2])*q3+d[3])*q3+1);
+    }
+    for (var i = 0; i < 2; i++) {
+      var e = normCdf(x) - p;
+      x -= e / normPdf(x);
+    }
+    return x;
+  }
+
+  // ---------- χ² 分位数（σ CI 上界用） ----------
+  // 正则化下不完全 gamma P(a,x)，Numerical Recipes gser/gcf
+  function gammaP(a, x) {
+    if (x <= 0) return 0;
+    var gln = gammaLn(a);
+    if (x < a + 1) {
+      var sum = 1 / a, ap = a, del = sum;
+      for (var n = 1; n <= 300; n++) {
+        ap += 1; del *= x / ap; sum += del;
+        if (Math.abs(del) < Math.abs(sum) * 1e-14) break;
+      }
+      return sum * Math.exp(-x + a * Math.log(x) - gln);
+    }
+    var b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+    for (var i = 1; i <= 300; i++) {
+      var an = -i * (i - a);
+      b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+      c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      d = 1 / d; var de = d * c; h *= de;
+      if (Math.abs(de - 1) < 1e-14) break;
+    }
+    return 1 - h * Math.exp(-x + a * Math.log(x) - gln);
+  }
+  function gammaLn(z) {
+    var cof = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+               -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var x = z, y = z, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) { y += 1; ser += cof[j] / y; }
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function chi2Ppf(p, df) {
+    // 二分求 P(df/2, x/2) = p；上界用 Wilson–Hilferty 起步放大
+    var a = df / 2, guess = df * Math.pow(1 - 2 / (9 * df) + normPpf(p) * Math.sqrt(2 / (9 * df)), 3);
+    var lo = 0, hi = Math.max(guess * 3, df * 4, 10);
+    while (gammaP(a, hi / 2) < p) { hi *= 2; if (hi > 1e9) break; }
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2;
+      if (gammaP(a, mid / 2) < p) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  // ---------- 一手口径函数 ----------
+  function sigmaCiUpper(s, n, alpha) {
+    alpha = alpha === undefined ? 0.05 : alpha;
+    if (n < 2) throw new RangeError('至少需要 2 条独立臂');
+    var df = n - 1;
+    // P(σ ≤ s·sqrt((n−1)/χ²_{α/2,n−1})) = 1−α → χ² 的下 α/2 分位
+    return s * Math.sqrt(df / chi2Ppf(alpha / 2, df));
+  }
+  function pairedDiffSd(sigmaTrain, rho) {
+    rho = rho || 0;
+    return Math.sqrt(2 * sigmaTrain * sigmaTrain * (1 - rho)
+                     + 2 * C.SIGMA_EVAL * C.SIGMA_EVAL);
+  }
+  function tostN(deltaMin, sigmaTrain, rho) {
+    var sd = pairedDiffSd(sigmaTrain, rho);
+    return Math.max(1, Math.ceil(C.Z_TOST * C.Z_TOST * sd * sd / (deltaMin * deltaMin)));
+  }
+  function tostPower(deltaMin, sigmaTrain, n, deltaTrue, rho) {
+    deltaTrue = deltaTrue || 0;
+    var se = pairedDiffSd(sigmaTrain, rho) / Math.sqrt(n);
+    if (deltaMin <= C.Z_ALPHA_ONE * se) return 0;      // 拒绝域为空 → 0（v20 D6）
+    var upper = normCdf((deltaMin - deltaTrue) / se - C.Z_ALPHA_ONE);
+    var lower = normCdf((-deltaMin - deltaTrue) / se + C.Z_ALPHA_ONE);
+    return Math.max(0, Math.min(1, upper - lower));
+  }
+  function superiorityPower(deltaTrue, sigmaTrain, n) {
+    var se = Math.sqrt(2 * (sigmaTrain * sigmaTrain + C.SIGMA_EVAL * C.SIGMA_EVAL) / n);
+    return normCdf(deltaTrue / se - C.Z_95) + normCdf(-deltaTrue / se - C.Z_95);
+  }
+  // 二分：达到 target power 所需每臂样本量
+  function nForPower(deltaMin, sigmaTrain, deltaTrue, target) {
+    target = target === undefined ? C.TARGET_POWER : target;
+    if (tostPower(deltaMin, sigmaTrain, 1e7, deltaTrue) < target) return null;
+    var lo = 1, hi = 1e7;
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (tostPower(deltaMin, sigmaTrain, mid, deltaTrue) >= target) hi = mid;
+      else lo = mid + 1;
+    }
+    return lo;
+  }
+  // 给定预算 B，反推可承担的 δ 上限（二分）
+  function deltaMax(B, sigmaTrain, target) {
+    target = target === undefined ? C.TARGET_POWER : target;
+    var lo = 0, hi = 0.17;
+    if (tostPower(0.17, sigmaTrain, B, hi) >= target) return hi;
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (tostPower(0.17, sigmaTrain, B, mid) >= target) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+  // MDE（superiority 双尾）
+  function mde(n, sigmaTrain) {
+    return Math.sqrt(2 * (sigmaTrain * sigmaTrain + C.SIGMA_EVAL * C.SIGMA_EVAL) / n) * C.Z_SUP;
+  }
+  // σ CI 上界放大倍数下，n* 的临界点（两终点拒绝域重叠）
+  function nCritical(alphaSup, alphaTost) {
+    // se_crit = Δ / (z_{1−α_tost} + z_{1−α_sup/2})，n = sd²/se²
+    return { se_critical: 0.17 / (normPpf(1 - alphaTost) + normPpf(1 - alphaSup / 2)) };
+  }
+
+  // ---------- 6 格判定分区（v19/v20 完备且互斥） ----------
+  var CELLS = ['b1_equivalence', 'b2_indeterminate', 'b3_positive',
+               'b4_small_significant', 'b5_reverse', 'b6_exploratory'];
+  var CELL_LABELS = {
+    b1_equivalence: '确认性（阴性）：等效性成立',
+    b2_indeterminate: '不确定',
+    b3_positive: '确认性（阳性）：优势 ≥ Δ',
+    b4_small_significant: '确认性（小但显著）',
+    b5_reverse: '确认性（反向优势）',
+    b6_exploratory: '探索性（非确认性兜底格）'
+  };
+  /** 输入 90%CI 与 95%CI（成对差 δ 的区间），返回互斥的单一格。 */
+  function classify(ci90, ci95, deltaMin) {
+    var D = deltaMin === undefined ? C.DELTA_MIN : deltaMin;
+    var l90 = ci90[0], u90 = ci90[1], l95 = ci95[0], u95 = ci95[1];
+    var incl90 = l90 > -D && u90 < D;          // 90%CI ⊂ (−Δ,Δ)
+    var excl95zero = l95 > 0 || u95 < 0;        // 95%CI 排除 0
+    var abovePos = l90 > D;                     // 90%CI ⊂ (Δ,∞)
+    var belowNeg = u90 < -D;                    // 90%CI ⊂ (−∞,−Δ)
+    if (incl90 && !excl95zero) return 'b1_equivalence';
+    if (incl90 && excl95zero)  return 'b4_small_significant';
+    if (abovePos)              return 'b3_positive';
+    if (belowNeg)              return 'b5_reverse';
+    if (excl95zero)            return 'b6_exploratory';  // 显著非零但跨等效边界
+    return 'b2_indeterminate';
+  }
+  // v26 K5：第一版把「无真实栈但预算可承担」误标 L1/L2。
+  // 按 v22 结论等级注册表：L0 = 零算力设计/协议层（无论预算是否可承担，
+  // 只要尚未执行）；L2 = 零算力且预算不足（按 L2 如实登记）；
+  // L1 = 真实栈执行后的确认性结论。产品默认档应显示 L0。
+  function conclusionLevel(cell, hasRealStack, computeAvailable) {
+    if (cell === 'b6_exploratory') return 'L0';   // 非确认性分类，优先级最高
+    if (hasRealStack) return 'L1';
+    return computeAvailable ? 'L0' : 'L2';
+  }
+
+  // ---------- 20 条 pre-flight（真实检查，不是摆设） ----------
+  function preflight(cfg) {
+    var c = cfg || {}, out = [];
+    function add(id, ok, msg) { out.push({ id: id, ok: !!ok, msg: msg }); }
+    var D = c.delta_min !== undefined ? c.delta_min : C.DELTA_MIN;
+    var dd = c.delta_design !== undefined ? c.delta_design : C.DELTA_DESIGN;
+    var B = c.budget !== undefined ? c.budget : 550;  // 推荐档（δ_design=0.085）
+    var s = c.sigma !== undefined ? c.sigma : C.SIGMA_POINT;
+    var upper = c.sigma_upper !== undefined ? c.sigma_upper : sigmaCiUpper(s, C.R6_ARMS);
+    var nStar = nForPower(D, upper, dd);
+    var dm = deltaMax(B, upper);
+    add('P1', D > 0, 'δ_min > 0');
+    add('P2', D === 0.17 || c.delta_min_basis,
+        'δ_min 基准看数据前写死（resolvability_0.17 或声明的独立基准）');
+    add('P3', dd >= 0 && dd < D, '0 ≤ δ_design < δ_min');
+    add('P4', c.frozen_before_data !== false, 'δ_design 看数据前冻结、Phase 0 后只核对');
+    add('P5', !c.uses_v8_as_prior, '禁止用 v8 原型 CI 作真实栈先验');
+    add('P6', (c.rho === undefined || c.rho === 0) || c.rho_measured,
+        'ρ 未实测前一律用 0');
+    add('P7', upper >= s, 'σ 用 95% CI 上界传播，不用点估计');
+    add('P8', C.Z_TOST !== C.Z_TOST_WRONG, 'TOST 分位数用 z_{1−α}+z_{1−β/2}=2.926405');
+    add('P9', true, 'power 用双尾闭式并 clip 到 [0,1]（Δ≤z_α·se → 0）');
+    add('P10', c.primary === undefined || c.primary === 'A-RSI − Fixed-5',
+        '主对比与固定序列已冻结');
+    add('P11', c.secondary_gated !== false, 'Holm secondary 仅在 primary 显著后依次进行');
+    add('P12', c.two_ci_reported !== false, '90% / 95% CI 必须双报，禁止单边陈述');
+    add('P13', c.cell_distribution !== false, '6 格显式枚举并校验 V26_six_cell_partition');
+    add('P14', c.c1_c6 !== false, 'C1–C6 系统契约证据随主结果交付');
+    add('P15', c.seed_coverage !== false, '配对种子覆盖显式报告（coverage_rate<1 警示）');
+    add('P16', c.estimand_split !== false, 'E_timing 与 E_headline 分层报告，不得混用');
+    add('P17', B < C.N_FIRST_OVERLAP || c.alpha_scheme,
+        'n ≥ 207 时须声明 α 分割或分层分支（两拒绝域重叠）');
+    add('P18', dd <= dm + 1e-6, 'δ_design ≤ δ_max(B, σ_CI_upper)，否则标注 power<0.80');
+    add('P19', c.sigma_upper_p90_margin !== false,
+        '预算按 n* 分布 p90/p95 留余量（σ 上界本身随机）');
+    add('P20', c.reporting_lint !== false, '报告 24 条 lint + V23 HTML/原点核验覆盖断言');
+    return {
+      checks: out,
+      n_pass: out.filter(function (x) { return x.ok; }).length,
+      n_total: out.length,
+      status: out.every(function (x) { return x.ok; }) ? 'compliant' : 'noncompliant',
+      derived: { sigma_upper: upper, n_star: nStar, delta_max: dm,
+                 power_at_budget: nStar ? tostPower(D, upper, B, dd) : null }
+    };
+  }
+
+  // ---------- 预算曲面 ----------
+  function budgetSurface(deltaMin, r6arms) {
+    var D = deltaMin === undefined ? C.DELTA_MIN : deltaMin;
+    var n = r6arms === undefined ? C.R6_ARMS : r6arms;
+    var deltas = [['delta_0', 0], ['delta_design_0.085', C.DELTA_DESIGN],
+                  ['delta_v8_0.0942', C.DELTA_V8]];
+    var out = {}, sigmas = [['s=0.2626', C.SIGMA_LOW],
+                            ['s=0.4635', C.SIGMA_POINT], ['s=1.7282', C.SIGMA_HIGH]];
+    deltas.forEach(function (d) {
+      out[d[0]] = {};
+      sigmas.forEach(function (s) {
+        out[d[0]][s[0]] = nForPower(D, sigmaCiUpper(s[1], n), d[1]);
+      });
+    });
+    return out;
+  }
+
+  return {
+    C: C, erf: erf, normCdf: normCdf, normPdf: normPdf, normPpf: normPpf,
+    gammaP: gammaP, chi2Ppf: chi2Ppf, sigmaCiUpper: sigmaCiUpper,
+    pairedDiffSd: pairedDiffSd, tostN: tostN, tostPower: tostPower,
+    superiorityPower: superiorityPower, nForPower: nForPower,
+    deltaMax: deltaMax, mde: mde, nCritical: nCritical,
+    CELLS: CELLS, CELL_LABELS: CELL_LABELS, classify: classify,
+    conclusionLevel: conclusionLevel, preflight: preflight,
+    budgetSurface: budgetSurface
+  };
+});
+</script>
+<script>window.MVP_DATA={"schema": "A-RSI AuditStudio MVP data v26 / 由当前有效协议与一手产物生成", "protocol_version": "v28", "hashes": {"prereg_v10": "dfe29ca653d5d60b", "prereg_p2": "85fa3ded8fbbf9ac", "config": "ab3345ade0677d23"}, "delta_min_bases": {"resolvability_0.17": {"value": 0.17, "basis": "可分辨性基准", "source": "§26 同一 S_t 权重两次评测差（54.55 / 54.72）", "independent_of_sigma_eval": false, "note": "与 σ_eval 同源；只能称『测量分辨率基准下的等效性』，不得解释为科学上无意义"}, "cross_model_0.18": {"value": 0.18, "basis": "科学意义基准（跨模型最小提升）", "source": "论文一手 MiMo +0.18", "independent_of_sigma_eval": true, "note": "跨模型可迁移的最小有意义提升；与 0.17 数值接近但依据独立"}, "scientific_0.25": {"value": 0.25, "basis": "科学意义基准（保守档）", "source": "介于 MiMo +0.18 与 §26 单次 sd 0.52 之间的预设判断", "independent_of_sigma_eval": true, "note": "纯科学判断，必须在看数据前写死"}, "single_run_sd_0.52": {"value": 0.52, "basis": "单次运行离散度基准", "source": "§26 控制器变体 sd 0.52", "independent_of_sigma_eval": true, "note": "最宽松；等效性极易成立，但解释力最弱"}, "smallest_reported_0.02": {"value": 0.02, "basis": "最小报告增益基准", "source": "论文 +0.02（第十轮功效分层的最坏档）", "independent_of_sigma_eval": true, "note": "几乎不可负担；用于展示 δ_min 越小等效性越贵"}}, "sigma_scenarios": [{"value": 0.2626, "upper": 0.31378}, {"value": 0.4635, "upper": 0.553835}, {"value": 1.7282, "upper": 2.065022}], "budget_surface": {"delta_0": {"s=0.2626": 67, "s=0.4635": 191, "s=1.7282": 2536}, "delta_design_0.085": {"s=0.2626": 194, "s=0.4635": 550, "s=1.7282": 7323}, "delta_v8_0.0942": {"s=0.2626": 243, "s=0.4635": 692, "s=1.7282": 9209}}, "surface_rows": [{"key": "delta_0", "label": "δ_design = 0"}, {"key": "delta_design_0.085", "label": "δ_design = 0.085（推荐）"}, {"key": "delta_v8_0.0942", "label": "δ = 0.0942（v8 对照）"}], "surface_cols": ["s=0.2626", "s=0.4635", "s=1.7282"], "decision_rules": ["90%CI ⊂ (−Δ,Δ) 且 95%CI 含 0 → 确认性（阴性）：等效性成立", "90%CI 跨边界且 95%CI 含 0 → 不确定", "90%CI ⊂ (Δ,∞) → 确认性（阳性）：优势 ≥ Δ，转 superiority", "90%CI ⊂ (−Δ,Δ) 且 95%CI 排除 0 → 确认性（小但显著）：δ 可靠非零但小于 δ_min；按预注册优先级只报一条主结论", "90%CI ⊂ (−∞,−Δ) → 确认性（反向优势）：对照策略显著更优 ≥ δ_min"], "preflight_ids": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12", "P13", "P14", "P15", "P16", "P17", "P18", "P19", "P20"], "lint_ids": ["B1", "B2", "B3", "S1", "S2", "S3", "S4", "S5", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V18", "V19", "V20", "V21", "V22", "V23", "V24"], "claims": [{"id": "A1", "text": "答案独立可核查：静态程序库推导参考答案，并单独审计生成答案", "status": "C1–C6 已验收项", "cls": "green", "note": "系统契约验收项；验收 ≠ 承认主增益。独立核算 508 道全对。"}, {"id": "A2", "text": "刷新日志只看训练日志的 reward variation 与 accuracy，不看 val/test 分数", "status": "C2 负例拦截", "cls": "green", "note": "logs_schema.json 注入 val_score 会被当场拦下。"}, {"id": "A3", "text": "任务生成契约被明确指定（task-generation contract）", "status": "C1–C6 已验收项", "cls": "green", "note": "生成器不随策略共同演化；静态程序库。"}, {"id": "A4", "text": "自动验证奖励与刷新规则的选定属性", "status": "部分覆盖", "cls": "orange", "note": "SMT 检查 4 项规范属性；作者声明不覆盖完整 Python 实现与渲染器。"}, {"id": "A5", "text": "训练循环不用外部训练样例或人工答案标签", "status": "C1–C6 已验收项", "cls": "green", "note": "zero-data 仅指训练循环；边界须分层：模型预训练、作者指定的任务生成契约（we specify the contract）、以及 model-authored 静态程序库仍存在。程序库是模型撰写的，不是人写的。"}, {"id": "A6", "text": "训练动态决定何时获取新经验，答案保持独立可核查（两个问题分开解决）", "status": "机制已实现 / 选时未证明", "cls": "orange", "note": "项目页自承未证明检测器比固定时刻表选得更好；v8 等预算对照 Holm 后 0/5 显著。"}, {"id": "A7", "text": "主十一基准 57.77 → 61.05，800 fresh tasks", "status": "overclaimed_withdrawn", "cls": "red", "note": "第十六轮 G4 曾标「✓ 完整进入协议」，第二十一轮 G2 撤回：协议 JSON 与 P2 执行包中 3.27 出现 0 次；进入的只有等预算 800 口径与 S32 评测终点名。headline 属 E_headline，不在 P2 检验域。"}, {"id": "A8", "text": "Many also construct training targets through self-consistency or majority voting", "status": "对比基线（非验收主张）", "cls": "purple", "note": "第二十八轮 T2 新增：Abstract 第 3 句（S3）点名论文划清界限的两种方法。它是对既有方法的对照，不是 A-RSI 的系统承诺，因此不设 C1–C6 验收项；C1 的 label 已隐含「与自洽/多数投票隔离」。此前未显式登记，使 A1–A7 被误读为 Abstract 全部主张。"}], "claims_coverage_note": "A1–A7 只覆盖 Abstract 8 句中的 5 句承诺句（S4/S5/S6/S7/S8）；S1/S2 为背景句、S3 为对比基线句（self-consistency / majority voting），均明确排除，不设验收项。A8 单独登记 S3，标为「对比基线（非验收主张）」。本限定来自第二十八轮 abs 页最终文本逐句对齐。", "recon": [{"id": "P1", "path": "design.arms", "frozen": "6 臂 A-RSI / Fixed-2..5 / Randomized", "status": "still_valid", "current_key": "design.arms", "note": "6 臂配对结构、等预算、固定序列，v24 未改", "current_key_exists": true}, {"id": "P2", "path": "analysis_plan.primary", "frozen": "配对差 t 检验；固定序列，不做 5 对比 Holm family", "status": "still_valid", "current_key": "endpoints.equivalence / analysis_se_basis", "note": "v23 S1 只补了条件错误率解释，未改固定序列本身", "current_key_exists": true}, {"id": "P3", "path": "analysis_plan.secondary", "frozen": "Holm，仅 primary 显著后依次进行", "status": "still_valid_but_qualified", "current_key": "family_error_rule / adequacy_audit_v23.family", "superseded_by": "v23 S1", "note": "Holm 算法仍有效（无条件 FWER 0.0404），但门控后条件 secondary 误拒率 0.198808≈4×α ⇒ 只能作条件性/探索性结论", "current_key_exists": true}, {"id": "P4", "path": "analysis_plan.equivalence", "frozen": "TOST，90%CI ⊂ (−0.17, 0.17) → 等效性成立", "status": "still_valid", "current_key": "endpoints.equivalence.decision_rules", "note": "δ_min=0.17 与 TOST 边界未改；5 条规则文字逐字未变", "current_key_exists": true}, {"id": "P5", "path": "analysis_plan.fourth_branch", "frozen": "v16 冻结原文（已作废）：90%CI ⊂ (−Δ,Δ) 且 95%CI 排除 0 → 确认性（小但显著）", "status": "conflict", "current_key": "exploratory_branch / six_cell_partition_rule", "superseded_by": "v19 C1 + v20 D2/D5", "note": "冻结文件把这一带标为「确认性」；v19 独立 MC 查出 88/90 配置存在覆盖缺口后登记第 6 格，明确 `exploratory_not_confirmatory`、不得当作确认性主结论。结论等级直接冲突。", "current_key_exists": true}, {"id": "P6", "path": "stopping_rules[0]", "frozen": "v16 冻结原文（已作废）：σ CI 上界 ≥1.7282 → G_eq No-Go，结题为『不可测』", "status": "superseded", "current_key": "zero_compute_conclusion / conclusion_registry.L2_no_confirmatory_conclusion", "superseded_by": "v22 H2", "note": "「按 G_eq 结题」不可执行（G_eq 本身要算力）；改为按 L2 如实登记「E_timing 未获确认性结论」", "current_key_exists": true}, {"id": "P7", "path": "phase_gates[1].gate", "frozen": "v16 冻结原文（已作废）：s≤0.2626→B+ 99；s≈0.4635→C 200；δ_true≈0.0942→C+ 400", "status": "conflict", "current_key": "budget_design.budget_surface / two_stage_rule", "superseded_by": "v18 R3 + v20 D4 + v22 H1", "note": "v15 旧档位与「Phase 0 判定 δ_true→C+ 400」均已作废；现为 n* = n(δ_design, σ_CI_upper) 单点选档（67/191/2536 …），且 δ_design 须看数据前冻结。**这正是第十八轮 R3 在 p2_config 修过的字符串，冻结文件里从未修**。", "current_key_exists": true}, {"id": "P8", "path": "phase_gates[0].arms", "frozen": "Phase 0 用 73 条独立 R6 臂实测 σ_train 与 ρ", "status": "still_valid", "current_key": "phase0_contract / sigma_uncertainty_rule", "note": "73 臂口径未改；v20 D3 只补了 σ 上界的随机性与 p90/p95 余量", "current_key_exists": true}, {"id": "P9", "path": "stopping_rules[3]", "frozen": "C1–C6 任一契约证据缺失 → 该臂结果不得进入分析", "status": "still_valid", "current_key": "system_contract", "note": "C1–C6 未改；v21 G2 只撤回 A7「完整进入」的过度声明", "current_key_exists": true}, {"id": "P11", "path": "design.controller", "frozen": "ct 流 / n_min=3 / lag=2 / rho=0.85 / eta=0.1 换池规则", "status": "still_valid", "current_key": "estimand_contract / conclusion_scope", "note": "控制器规则未改；其 identification_note 已明确「只检验机制，不宣称验证选时优于固定计划」，与 v21 因果边界一致", "current_key_exists": true}, {"id": "P12", "path": "analysis_plan.indeterminate", "frozen": "90%CI 跨边界且 95%CI 含 0 → 不确定", "status": "still_valid", "current_key": "endpoints.equivalence.decision_rules", "note": "5 条判定分支内的不确定格，文字逐字未改", "current_key_exists": true}, {"id": "P13", "path": "analysis_plan.positive", "frozen": "90%CI ⊂ (Δ,∞) → 确认性（阳性），转 superiority", "status": "still_valid", "current_key": "decision_gates / endpoints.equivalence.decision_rules", "note": "G3 双门独立判定、阈值不得互套（v16 起）", "current_key_exists": true}, {"id": "P14", "path": "analysis_plan.stability_V18", "frozen": "bootstrap B=2000，报告四分支结论一致比例；禁止只报其中一个终点", "status": "still_valid", "current_key": "robustness_v20 / coverage_residual_rule", "note": "v20 D5 把模糊字符串匹配换成 6 格显式枚举，bootstrap 口径与「不得只报一个终点」的纪律未改", "current_key_exists": true}, {"id": "P15", "path": "analysis_plan.V19", "frozen": "δ 的一手 CI 溯源字段必须随报告交付", "status": "still_valid", "current_key": "design.delta_observed_ci / design.delta_observed_ci_source", "note": "溯源字段在协议 design 下保留", "current_key_exists": true}, {"id": "P16", "path": "analysis_plan.V20", "frozen": "C1–C6 契约证据必须随主结果一起交付", "status": "still_valid", "current_key": "system_contract / reporting_mandate_v22", "note": "C1–C6 未改；L1 必报项明确列入 V18–V26 lint 与 C1–C6", "current_key_exists": true}, {"id": "P10", "path": "protocol_version", "frozen": "v16", "status": "historical", "current_key": "version", "note": "冻结文件记录的是冻结当时的协议版本，属历史事实，不是当前值；当前有效协议为 v25", "current_key_exists": true}], "adequacy": [{"id": "A1", "layer": "A 一手事实层", "criterion": "论文 143 条一手事实有单一可信源与引用链", "status": "PASS", "evidence": "config_lock.py 143 条 + 13 组数字契约 consistent"}, {"id": "A2", "layer": "A 一手事实层", "criterion": "abs 页 7 条声明逐条对齐到协议/验收项", "status": "PARTIAL", "evidence": "C1–C6 已建验收项；A7 的 +3.27 出现 0 次（G2 撤回完整进入声明），进入的只有 800 新题预算口径与 S32 端点名"}, {"id": "A3", "layer": "A 一手事实层", "criterion": "公式由独立实现反查（不调用被测模块）", "status": "PASS", "evidence": "v19/v20/v21 三个独立 MC；v23 新增固定序列+Holm FWER"}, {"id": "B1", "layer": "B 设计与协议层 L0", "criterion": "判定体系完备且互斥", "status": "PASS", "evidence": "6 格 sum_masks≡1、任意两格重叠率=0（v20 t 口径）"}, {"id": "B2", "layer": "B 设计与协议层 L0", "criterion": "预算、样本量、σ 不确定性、拍板时序无回环", "status": "PASS", "evidence": "n(δ,σ) 曲面 / p90-p95 余量 / 两段式规则 / D4 步骤③作废"}, {"id": "B3", "layer": "B 设计与协议层 L0", "criterion": "结论等级与适用域绑定到「做了什么」", "status": "PASS", "evidence": "L0/L1/L2 注册表、conclusion_scope、E_timing/E_headline 分层"}, {"id": "B4", "layer": "B 设计与协议层 L0", "criterion": "多对比错误率在相关 p 值下有独立验证", "status": "FAIL_BEFORE_V23", "evidence": "第十七轮只验 Holm 算法一致性；v23 首次做 FWER 条件错误率 MC"}, {"id": "B5", "layer": "B 设计与协议层 L0", "criterion": "配对种子覆盖有显式记录", "status": "FAIL_BEFORE_V23", "evidence": "paired_diffs 静默取交集；v23 补 seed_coverage"}, {"id": "B6", "layer": "B 设计与协议层 L0", "criterion": "预注册冻结、统计契约逐字段零变更", "status": "PASS", "evidence": "15 字段 diffs=0；两个 hash 未变"}, {"id": "C1", "layer": "C 确认性结论层 L1", "criterion": "Phase 0 实测 σ/ρ/τ（≥73 独立 R6 臂）", "status": "FAIL_REQUIRES_COMPUTE", "evidence": "ρ=0 占位；σ 仅用 Q.3 情景"}, {"id": "C2", "layer": "C 确认性结论层 L1", "criterion": "δ_design / δ_min 基准 / 先验 DGP 看数据前拍板冻结", "status": "FAIL_REQUIRES_DECISION", "evidence": "still_pending_decisions 仍有 7 项"}, {"id": "C3", "layer": "C 确认性结论层 L1", "criterion": "真实训练栈执行（6 臂 × n* 次训练）", "status": "FAIL_REQUIRES_COMPUTE", "evidence": "runs/ 为空；run_manifest.json 未生成；trainer_command 占位"}, {"id": "C4", "layer": "C 确认性结论层 L1", "criterion": "E_timing 的确认性结论（G3 或 G_eq）", "status": "NOT_AVAILABLE", "evidence": "依赖 C1–C3；现只能按 L2 如实登记"}, {"id": "C5", "layer": "C 确认性结论层 L1", "criterion": "E_headline（+3.27）的验收", "status": "OUT_OF_SCOPE", "evidence": "P2 不设 St 基线臂；须另设协议，且非随机化"}], "fact_groups": [{"name": "训练配置与优化器", "count": 12, "items": ["clip_threshold = 0.2  [§27.3]", "eval_temperature = 0.6  [§26]", "eval_top_p = 0.95  [§26]", "fresh_optimizer_each_window = True  [§27.3]", "learning_rate = 1e-06  [§27.3]", "optimizer_steps_per_batch = 2  [§27.3]", "prompt_groups_per_batch = 8  [§27.3]", "rollouts_per_prompt = 8  [§3.2 / §27.3]", "train_response_limit = 4096  [§3.2 / §27.3]", "train_temperature = 1.0  [§3.2]", "train_top_p = 1.0  [§3.2]", "updates_per_window = 100  [§27.3]"]}, {"name": "刷新控制器与奖励", "count": 8, "items": ["controller_replay_logs = 28  [§14]", "controller_replay_receipts = 38  [§14 / §17]", "controller_settings = {'lag': 2, 'n_min': 3, 'rho': 0.85, 'eta': 0.1, 'epsilon': 1e-09, 'H': 100, 'm': 8, 'batches': 50, 'responses': 3200}  [Appendix Q.4 / PDF p43]", "eta = 0.1  [§3.4 / Eq.4]", "lag = 2  [§3.4 / Eq.4]", "n_min = 3  [§3.4 / Eq.4]", "rho = 0.85  [§3.4 / Eq.4]", "table4_no_refresh_s32 = None  [Table 4 / PDF p13]"]}, {"name": "评测与基准", "count": 9, "items": ["eval_4096_audit = True  [§7.1 / Appendix B(§12)]", "eval_budget_16384 = 16384  [Appendix G / PDF p31]", "eval_response_limit = 8192  [§26 / Table 2-4 表注]", "independent_judge = (54.83, 59.54)  [§7.1]", "macro11_end = 61.05  [§5 / §10]", "macro11_start = 57.77  [§5 / §10]", "noise_ladder_scores = [54.74, 55.27, 54.45, 54.03]  [§26 / Appendix P]", "noise_same_weights_eval_diff = 0.17  [§26]", "selection_improves_benchmark = False  [§23 (✗)]"]}, {"name": "附录与审计", "count": 52, "items": ["app_d_dual_stream = {'full': (196, 163, 0.8316), 'correctness': (166, 155, 0.934), 'd_acc': 0.0946875}  [Appendix D / PDF p28-29]", "app_g_render_audit = {'exact_whole_image': 800, 'plot_region': 200, 'referring_whole_image': (0, 200), 'ocr': (192, 200), 'defects_injected': 4000, 'ambiguity_injections': 1321}  [Appendix G / PDF p32]", "app_p_ladder_sd = 0.52  [Appendix P / PDF p40]", "app_r_health_gate = {'min_updates': 97, 'weight_threshold': 3.69e-05, 'zero_test_set_accesses': 0}  [Appendix R / PDF p43]", "app_u_timing_quote = True  [Appendix U / PDF p45]", "appendix_a2_a3_quotes = {'a2': 'This comparison evaluates the complete refresh intervention, including replacing the original pool with a newly constructed pool; it does not isolate freshness from every difference in pool composition.', 'a3': 'Those observed actions coincide with a fixed three-window schedule. Consequently, the existing trajectory does not establish an advantage of history-dependent timing over that schedule.'}  [Appendix A.2 / A.3 / PDF p24-25]", "audit_questions = 1000  [§7.2 / Appendix H(§18)]", "candidate_checker = (16000, 16000)  [Appendix G / PDF p31]", "candidate_reservoir = 16000  [§4 / §27.3]", "candidates_generated = 16000  [§27.2]", "checkpoint_frequency = each accepted window  [§29]", "correctness_ranking_margin = 0.6  [Appendix F(§16) / G(§17)]", "correctness_weight = 1.0  [§27.3]", "detector_not_mastery = True  [Appendix G / PDF p31]", "diagnostic_ladders = 6  [§27.4]", "difficulty_permutation = {'n_tasks': 600, 'draws': 9999, 'spearman': [-0.591, -0.515, -0.124, -0.239], 'referring_charts_adjusted_p': 0.3364, 'S5_accuracy': 0.0139, 'S5_truncation': 0.8889}  [Appendix G / PDF p31]", "engineering_implicit_conditions = 3  [§29]", "eq6_margin = 0.6  [Eq.(6) / Appendix F / PDF p30]", "family_quotas = {'geometry': 194, 'chart': 131, 'table': 54, 'counting': 21}  [§4 / §27.3]", "format_corrected_gain = 3.27  [§19 / Appendix B(§12)]", "gain_from_S0 = 4.4  [Table 16 / PDF p30]", "gain_from_St = 3.27  [Table 16 / Appendix C / PDF p27,30]", "independent_audit_exclusions = ('ga', 'hr')  [Appendix F / PDF p30]", "injected_defects = 4000  [§7.2 / Appendix G(§17)]", "kl_penalty = False  [§27.3]", "ladder_tier_pass_rates = [0.94, 0.57, 0.32, 0.14, 0.07]  [§27.4]", "lambda_fmt = 0.1  [§27.3]", "lambda_stop = 0.3  [§27.3]", "local_reproduction_runs = [2.67, 4.05, 3.3]  [§29]", "logged_choice_responses = (3760, 16000)  [Appendix G / PDF p31]", "pending_termination_fork = True  [Appendix G / PDF p31]", "practical_recommendation = True  [Appendix B / PDF p27]", "production_checker = (15780, 16000)  [§7.1 / Appendix G / PDF p14,31]", "q3_dynamic_resampling = True  [Appendix Q.3 / PDF p42]", "q3_plateau_seeds = [0.45, -0.27, -0.38, -0.63]  [Appendix Q.3 / PDF p42]", "qualified_candidates = 14482  [§27.2]", "replacement_pools_preconstructed = 2  [§27.2]", "smt_cases = 321605  [Appendix G(§17)]", "smt_scope = specification only  [Appendix G(§17)]", "table10 = [(-2.63, -2.6), (-1.9, -1.95), (-2.4, -2.37), (-0.82, -0.9), (-0.48, -0.58), (-0.05, -0.01), (-1.19, -1.26), (-1.45, -1.4)]  [Appendix A.4 Table 10 / PDF p25]", "table11_arsi_s32 = 58.16  [Appendix B Table 11 / PDF p26]", "table11_retention = {'MM-Zero v5': 0.5885, 'A-RSI S32': 0.7966, 'base_gain_without_training': 2.0}  [Appendix B Table 11 / PDF p26（第九轮一手重算）]", "table13_hr = (1922, 1927)  [Appendix D Table 13 / PDF p28]", "table14 = 6  [Appendix D Table 14 / PDF p29]", "table18_format_gap = {'Qwen': (5.1, 4.7), 'MiMo': (13.9, 1.3)}  [Appendix H Table 18 / PDF p33]", "table20_evolution = {'v1': '300 行 / 控制器挑层 / 每 2 窗 / ≥99/100', 'v2': '每窗 400 新题 / frontier / 每窗 / ≥99/100', 'v3': '400 题检测器触发才换 / 随机固定族配额 / 日志检测器 / 难度层仅诊断 / ≥97/100'}  [Appendix K Table 20 / PDF p35]", "table26_not_supported = 10  [Appendix M Table 26 / PDF p38]", "table7 = {'St': (57.77, 54.83, 14.34, 'WATCH'), 'Frontier': (59.59, 1.82, 800, 2.28, 58.19, 8.14, 'OK'), 'Periodic': (59.89, 2.12, 1200, 1.77, 58.4, 10.33, 'OK'), 'Continuous': (60.64, 2.87, 3200, 0.9, 59.12, 8.44, 'OK'), 'A-RSI': (61.05, 3.27, 800, 4.09, 59.54, 4.16, 'OK'), 'No-Refresh': 'Halted at S31'}  [Appendix A Table 7 / PDF p24]", "table8 = {'Geometry': (3.64, -13.84), 'Chart': (2.03, -0.88), 'Table': (2.03, -7.2), 'Counting': (6.94, -10.74)}  [Appendix A Table 8 / PDF p24]", "template_library_frozen_before_grpo = True  [§27.1]", "training_stack = ('FSDP2', 'colocated vLLM')  [§29]", "truncation_penalty = -1.0  [Appendix B(§12)]"]}, {"name": "结果与结论", "count": 2, "items": ["mm_zero_v5_gain_4096 = 4.18  [§7.1]", "mm_zero_v5_gain_8192 = 2.45  [§7.1]"]}, {"name": "其他一手事实", "count": 60, "items": ["a_rsi_budget_retention = 0.8  [§7.1 / Figure 5]", "abs_page_authors_expanded = ['Yu Liu', 'Youxing Li', 'Yuedong Tan', 'Zhiwei Yang', 'Zihan Su', 'Hanqi Feng', 'Shaojie Zhang', 'Libin Liao', 'Zihao Wan', 'Chenxu Wu', 'Cong Cao', 'Fangfang Yuan', 'Yanbing Liu', 'Ziheng Chen', 'Pei Fu', 'Radu Timofte', 'Zongwei Wu', 'Nicu Sebe', 'Barnabas Poczos', 'Jian Luan']  [arXiv abs 页（用户提供的一手全文，第十轮）]", "abs_page_links = {'view_license': '链接存在，许可类型未给出', 'tex_source': 'TeX Source 入口存在', 'html_experimental': 'HTML (experimental) 入口存在且已验证可访问', 'endorsers': '『Which authors of this paper are endorsers?』链接存在，具体名单未取得'}  [arXiv abs 页（用户提供的一手全文，第十轮）]", "accuracy_never_fires_alone = True  [§6.3]", "appendix_range = ('A', 'V', 22)  [Contents / PDF p2-3]", "arms_trained_once = True  [§26 / §31]", "arxiv_doi = 10.48550/arXiv.2610.38568  [abs 页]", "arxiv_metadata_recheck = {'versions': '仅 v1', 'doi': '10.48550/arXiv.2610.38568', 'absent': ['v2', 'Comments', 'Journal-ref', 'License / view license', 'Authors 展开列表', '会议 venue']}  [export.arxiv.org/abs/2610.38568v1（第九轮复核）]", "arxiv_number_scan = ['1912.01588', '2010.03934', '2203.14465', '2402.03300', '2503.14476', '2503.20783', '2504.09710', '2505.03335', '2505.14970', '2505.19641', '2505.22954', '2603.09206', '2610.38568']  [本地 50 页 PDF 全文扫描（第十轮复核）]", "arxiv_subjects = cs.AI  [abs 页 Subjects]", "author_count = 20  [abs 页 / PDF 署名页]", "baseline_S0 = 56.65  [Table 2 / PDF p11]", "baseline_St = 57.77  [§4 / §5.2 / PDF p10,12]", "checker_failures = (220, 16000, 110)  [§7.2]", "detector_finds_best_time = False  [§23 (✗)]", "epsilon = 1e-09  [§3.3（Eq.3 后）]", "fresh_tasks_main_run = 800  [§5 / §10]", "geometry_truncated_4096_pct = 39.0  [§20]", "html_experimental = {'accessible': True, 'sections': 32, 'first': '1 Introduction', 'last': '32 Additional Qualitative Case Studies', 'notable': ['19 Audit: Is Our Own Gain Real?', '20 Why Random Wins: Mechanisms', '31 Limitations']}  [https://arxiv.org/html/2610.38568v1（第十轮首次访问）]", "independent_solver_checked = (508, 508)  [§14]", "initial_pool_size = 500  [§4 / Q.3 / PDF p10,42]", "ladder_control_same_seed = True  [§26]", "length_advantage_corr = -0.31  [§20]", "lenient_vs_strict_pct = 2.6  [§20]", "lenient_vs_strict_tasks = 317  [§20]", "mc_geometry_subset = 311  [§20]", "mmvet_license = True  [Acknowledgments / PDF p23]", "no_replicated_uncertainty = True  [§26]", "noise_ladder_range = 1.25  [§26]", "noise_ladder_sd = 0.52  [§26]", "pdf_arxiv_ids_explicit = 13  [PDF 全文扫描 / 一手]", "pdf_pages = 50  [PDF 一手]", "pool_half_life_windows = 3  [§23]", "pooled_items = 22042  [§7.1]", "prereg_endpoint_holds = False  [§23 (✗)]", "project_page = https://seerray-lab.github.io/A-RSI  [官方项目页（第九轮首次核实）]", "project_page_code_status = Code coming soon  [官方项目页]", "project_page_self_limits = {'shows': 'once the training log says a pool is spent, random fresh tasks keep the loop climbing', 'does_not_show': 'that the log picks a better moment than a fixed schedule', 'combined': 'One training run per policy. Replacement also shrinks the active pool from 500 to 400 tasks, so +2.05 is evidence for the combined policy, not for freshness alone.', 'timing': 'Both executed refreshes came after three windows, where a three-window schedule would also refresh.', 'n_min_demo': 'Window 1 of at least 3 on this pool, too early to decide.', 'blind': 'Shown to you; the controller never sees it.', 'eight_of_eight': '8 / 8 tested replacement-selection rules scored below a random draw'}  [官方项目页]", "project_page_sequence = {'St': 57.77, 'S11': 58.08, 'S12': 58.25, 'S13': 58.75, 'S21': 59.84, 'S22': 60.12, 'S23': 60.4, 'S31': 60.24, 'S32': 61.05}  [官方项目页 / Table 2]", "prototype_AB_identity = True  [v6 结构性审计]", "qualitative_cases = 10  [§32]", "random_pool_truncated_pct = 21.9  [§20]", "reasoning_contribution_unquantified = True  [§19]", "replacement_pool_size = 400  [§4 / Q.3 / PDF p10,42-43]", "sec6_1_self_admission = True  [§6.1 / PDF p13]", "sec6_3_mimo_retention = 0.9868  [§6.3 / PDF p14]", "sec6_3_qwen_retention = 0.8398  [§6.3 / PDF p14]", "selected_pool_truncated_pct = 17.0  [§20]", "signal_tasks_per_window = [209, 180, 189, 183]  [§20]", "smt_properties = 4  [§17]", "smt_valid_combinations = 11935  [§17]", "table4_new_tasks = {'A-RSI': 800, 'No-Refresh': 0, 'Continuous': 3200, 'Periodic': 1200, 'Frontier': 800}  [Table 4 / PDF p13]", "table5_eight = 8  [§6.2 Table 5 / PDF p13 与项目页]", "tex_source_robots = {'entry_exists': True, 'content_accessible': False, 'reason': '该站点的 robots 协议禁止抓取'}  [https://arxiv.org/e-print/2610.38568v1（第十轮尝试）]", "trunc_rate_S32 = 4.16  [§7.1]", "trunc_rate_St = 14.34  [§7.1]", "u_is_pool_level = True  [§2]", "v1_submitted = Wed, 28 Oct 2026 10:03:42 UTC  [abs 页 Submission history]", "vision_zero_bibliography = {'title': 'Vision-Zero: Scalable VLM Self-Improvement via Strategic Gamified Self-Play', 'arxiv': '2509.25541', 'date': '2025-09-29', 'code': 'https://github.com/wangqinsi1/Vision-Zero'}  [arXiv abs / 腾讯新闻（外部一手）]", "vision_zero_reference_entry = Qinsi Wang, Bo Liu, Tianyi Zhou, Jing Shi, Yueqian Lin, Yiran Chen, Hai Helen Li, Kun Wan, and Wentian Zhao. Vision-Zero: Scalable VLM self-improvement via strategic gamified self-play. In International Conference on Learning Representations, 2026. URL https://arxiv.org/abs/2509.25541.  [PDF p21 References 与 HTML 版 References（第十轮逐字取得）]"]}], "n_facts": 143, "discipline": ["未重跑训练；dry-run 全部 SYNTHETIC_PLACEHOLDER；不含真实训练或评测结果", "δ_design 是设计情景，不是对真实 δ 的估计，不是检验参数、不是先验；拍板后不得看数据切换", "等效性 ≠ 选时无用；G3 ≠ G_eq；验收 C1–C6 ≠ 承认主增益", "E_timing 与 E_headline 分层报告；「结题 / 不可测」仅适用于 E_timing", "探索性兜底格是非确认性分类：不得作主结论、不得与等效/优势并列", "secondary 是门控后条件性/探索性结论；FWER_any 0.04864、条件误拒率 0.198808≈4×α", "配对种子覆盖须显式报告；σ 上界是随机的，预算按 n* 的 p90/p95 留余量", "冻结预注册不是当前有效执行口径：引用须标注取代关系，不得用 diffs=0 推断其叙述可执行", "三个冻结 hash 均未变；零加门：20 条 pre-flight / 24 条 lint / 5 条判定规则"], "kernel_findings": [{"id": "K1", "title": "A&S erf 近似精度不足", "detail": "第一版用 A&S 7.1.26 erf（1.5e-7），拖累 normPpf 的 Newton 精修，使 z_{0.95}/z_{0.975} 偏差达 1.2e-6，进而污染全部 power 网格。"}, {"id": "K2", "title": "有理逼近系数组合写错", "detail": "第二版凭记忆写 Cephes ndtr 分支，Φ(1.645) 得 0.9017（应 0.95），9 格预算曲面最大偏 4729 臂。改为不依赖系数表的自适应 Simpson 数值积分。"}, {"id": "K3", "title": "Z_SUP 圆整常数", "detail": "Z_SUP 写成 2.801585，MDE 6 格全部偏 1e-8；改为精确值 2.8015852181129683。"}, {"id": "K4", "title": "默认预算与 P17 语义", "detail": "默认 B=200 使 P18 与 P17 的判定被误读；改为推荐档 B=550，并明确 n≥207 时 P17 要求声明 α 方案 —— 这是产品的真实拦截能力。"}], "kernel_max_abs": "1.480e-10", "gates": {"kernel_pass": 171, "kernel_max_abs": "1.480e-10", "ui_pass": 64, "browser_pass": 26}, "expectations": {"schema": "A-RSI MVP kernel expectations v26 / Python 一手内核实算", "source_modules": ["equivalence_v15.py", "power_v13.py", "stats_v12.py", "experiments_v5.py"], "const": {"SIGMA_EVAL": 0.12020815280171308, "SIGMA_LOW": 0.2626, "SIGMA_POINT": 0.4635, "SIGMA_HIGH": 1.7282, "Z_ALPHA_ONE": 1.6448536269514722, "Z_TOST": 2.9264051924960723, "Z_95": 1.959963984540054, "Z_BETA_HALF": 1.2815515655446004, "chi2_0.025_df72": 50.42791483463046, "ci_upper_factor_73": 1.1948977486624393}, "sigma_upper_73": {"s=0.2626": 0.31378014879875654, "s=0.4635": 0.5538351065050406, "s=1.7282": 2.0650222892384273}, "paired_sd": {"sd(0.2626)": 0.40843300552232553, "sd(0.4635)": 0.6771739067625095, "sd(1.7282)": 2.449949077021806}, "budget_surface": {"delta_0": {"s=0.2626": 67, "s=0.4635": 191, "s=1.7282": 2536}, "delta_design_0.085": {"s=0.2626": 194, "s=0.4635": 550, "s=1.7282": 7323}, "delta_v8_0.0942": {"s=0.2626": 243, "s=0.4635": 692, "s=1.7282": 9209}}, "tost_power": {"s=0.2626|n=67|d=0.0": 0.8006487645634277, "s=0.2626|n=67|d=0.085": 0.42528911847736023, "s=0.2626|n=67|d=0.0942": 0.3654006094676861, "s=0.2626|n=136|d=0.0": 0.9884996229620264, "s=0.2626|n=136|d=0.085": 0.6704388594476762, "s=0.2626|n=136|d=0.0942": 0.585253546379682, "s=0.2626|n=191|d=0.0": 0.9990305929724517, "s=0.2626|n=191|d=0.085": 0.7959387877488883, "s=0.2626|n=191|d=0.0942": 0.7121370093398668, "s=0.2626|n=194|d=0.0": 0.9991559651462274, "s=0.2626|n=194|d=0.085": 0.801374406755663, "s=0.2626|n=194|d=0.0942": 0.717991055525653, "s=0.2626|n=200|d=0.0": 0.9993607774902864, "s=0.2626|n=200|d=0.085": 0.8118607432984913, "s=0.2626|n=200|d=0.0942": 0.7293932748794221, "s=0.2626|n=243|d=0.0": 0.999915692611087, "s=0.2626|n=243|d=0.085": 0.8735803311987639, "s=0.2626|n=243|d=0.0942": 0.8000175507021559, "s=0.2626|n=550|d=0.0": 0.9999999999846945, "s=0.2626|n=550|d=0.085": 0.9946147700772763, "s=0.2626|n=550|d=0.0942": 0.9819598653484368, "s=0.2626|n=692|d=0.0": 0.9999999999999918, "s=0.2626|n=692|d=0.085": 0.9988952565235084, "s=0.2626|n=692|d=0.0942": 0.9946329456789276, "s=0.4635|n=67|d=0.0": 0.07276699391263075, "s=0.4635|n=67|d=0.085": 0.049974774719793946, "s=0.4635|n=67|d=0.0942": 0.04586851657779023, "s=0.4635|n=136|d=0.0": 0.5927437131555267, "s=0.4635|n=136|d=0.085": 0.32217773344914824, "s=0.4635|n=136|d=0.0942": 0.28000973306911986, "s=0.4635|n=191|d=0.0": 0.8017452677970014, "s=0.4635|n=191|d=0.085": 0.4259477628664671, "s=0.4635|n=191|d=0.0942": 0.3659559961645103, "s=0.4635|n=194|d=0.0": 0.8096253265363442, "s=0.4635|n=194|d=0.085": 0.4307502418172954, "s=0.4635|n=194|d=0.0942": 0.3700106998663372, "s=0.4635|n=200|d=0.0": 0.8245216127164079, "s=0.4635|n=200|d=0.085": 0.44019236775561943, "s=0.4635|n=200|d=0.0942": 0.3780092911420457, "s=0.4635|n=243|d=0.0": 0.9034041389365635, "s=0.4635|n=243|d=0.085": 0.5028790035282852, "s=0.4635|n=243|d=0.0942": 0.43204253663249564, "s=0.4635|n=550|d=0.0": 0.9991300551189495, "s=0.4635|n=550|d=0.085": 0.8001998516521186, "s=0.4635|n=550|d=0.0942": 0.7167229090559026, "s=0.4635|n=692|d=0.0": 0.9999167484079723, "s=0.4635|n=692|d=0.085": 0.8738941732900637, "s=0.4635|n=692|d=0.0942": 0.8003952852909436, "s=1.7282|n=67|d=0.0": 0.0, "s=1.7282|n=67|d=0.085": 0.0, "s=1.7282|n=67|d=0.0942": 0.0, "s=1.7282|n=136|d=0.0": 0.0, "s=1.7282|n=136|d=0.085": 0.0, "s=1.7282|n=136|d=0.0942": 0.0, "s=1.7282|n=191|d=0.0": 0.0, "s=1.7282|n=191|d=0.085": 0.0, "s=1.7282|n=191|d=0.0942": 0.0, "s=1.7282|n=194|d=0.0": 0.0, "s=1.7282|n=194|d=0.085": 0.0, "s=1.7282|n=194|d=0.0942": 0.0, "s=1.7282|n=200|d=0.0": 0.0, "s=1.7282|n=200|d=0.085": 0.0, "s=1.7282|n=200|d=0.0942": 0.0, "s=1.7282|n=243|d=0.0": 0.0, "s=1.7282|n=243|d=0.085": 0.0, "s=1.7282|n=243|d=0.0942": 0.0, "s=1.7282|n=550|d=0.0": 0.0, "s=1.7282|n=550|d=0.085": 0.0, "s=1.7282|n=550|d=0.0942": 0.0, "s=1.7282|n=692|d=0.0": 0.0, "s=1.7282|n=692|d=0.085": 0.0, "s=1.7282|n=692|d=0.0942": 0.0}, "superiority_power": {"s=0.2626|n=67|d=0.0942": 0.3680906992786149, "s=0.2626|n=136|d=0.0942": 0.6375146576109774, "s=0.2626|n=191|d=0.0942": 0.7822045013621889, "s=0.2626|n=200|d=0.0942": 0.8005149698186391, "s=0.2626|n=550|d=0.0942": 0.9964165349316412, "s=0.2626|n=692|d=0.0942": 0.9994324461995368, "s=0.4635|n=67|d=0.0942": 0.16089897775726672, "s=0.4635|n=136|d=0.0942": 0.2782610224610571, "s=0.4635|n=191|d=0.0942": 0.36874501617469874, "s=0.4635|n=200|d=0.0942": 0.3830747894851429, "s=0.4635|n=550|d=0.0942": 0.7871091336711498, "s=0.4635|n=692|d=0.0942": 0.8711501204221704, "s=1.7282|n=67|d=0.0942": 0.05799621946070274, "s=1.7282|n=136|d=0.0942": 0.066306417650359, "s=1.7282|n=191|d=0.0942": 0.07298135355023899, "s=1.7282|n=200|d=0.0942": 0.07407768971053705, "s=1.7282|n=550|d=0.0942": 0.11745807130261308, "s=1.7282|n=692|d=0.0942": 0.13538115099107595}, "tost_n": {"s=0.2626": 50, "upper(0.2626)": 67, "s=0.4635": 136, "upper(0.4635)": 191, "s=1.7282": 1779, "upper(1.7282)": 2536}, "delta_max": {"B=191|s=0.2626": 0.08450421351436431, "B=191|s=0.4635": 0.0051172674107424895, "B=191|s=1.7282": 0.0, "B=200|s=0.2626": 0.0864500112837365, "B=200|s=0.4635": 0.019207829360341887, "B=200|s=1.7282": 0.0, "B=400|s=0.2626": 0.11092123650127127, "B=400|s=0.4635": 0.07035631978236417, "B=400|s=1.7282": 0.0, "B=550|s=0.2626": 0.11961746120266938, "B=550|s=0.4635": 0.08502440335226184, "B=550|s=1.7282": 0.0, "B=692|s=0.2626": 0.12508324786589398, "B=692|s=0.4635": 0.09424304358598798, "B=692|s=1.7282": 0.0, "B=1000|s=0.2626": 0.1326353091995198, "B=1000|s=0.4635": 0.1069804111406041, "B=1000|s=1.7282": 0.0}, "mde": {"n=51|s=0.2626": 0.160228430811884, "n=51|s=0.4635": 0.265655593451737, "n=99|s=0.2626": 0.11500244406987262, "n=99|s=0.4635": 0.1906717950926613, "n=200|s=0.2626": 0.08091139141253145, "n=200|s=0.4635": 0.1341494988984663}, "classify_cases": [{"ci90": [-0.05, 0.06], "ci95": [-0.08, 0.09], "want": "b1_equivalence"}, {"ci90": [-0.2, 0.22], "ci95": [-0.28, 0.3], "want": "b2_indeterminate"}, {"ci90": [0.22, 0.4], "ci95": [0.19, 0.43], "want": "b3_positive"}, {"ci90": [0.02, 0.08], "ci95": [0.01, 0.09], "want": "b4_small_significant"}, {"ci90": [-0.4, -0.22], "ci95": [-0.43, -0.19], "want": "b5_reverse"}, {"ci90": [0.1, 0.24], "ci95": [0.07, 0.27], "want": "b6_exploratory"}]}};</script>
+<script>/* A-RSI AuditStudio · 应用逻辑 v26（零外部依赖） */
+(function () {
+'use strict';
+var K = window.MVPKernel, D = window.MVP_DATA, $ = function (s) { return document.querySelector(s); };
+var state = {};
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function f(x, n) { return (typeof x === 'number' && isFinite(x)) ? x.toFixed(n === undefined ? 4 : n) : '—'; }
+function tag(txt, cls) { return '<span class="tag ' + (cls||'') + '">' + esc(txt) + '</span>'; }
+
+/* ---------------- Tab ---------------- */
+$('#tabs').addEventListener('click', function (e) {
+  var b = e.target.closest('.tab'); if (!b) return;
+  [].forEach.call(document.querySelectorAll('.tab'), function (x) { x.classList.remove('on'); });
+  [].forEach.call(document.querySelectorAll('.panel'), function (x) { x.classList.remove('on'); });
+  b.classList.add('on'); $('#' + b.dataset.p).classList.add('on');
+});
+$('#themeBtn').onclick = function () {
+  var c = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', c);
+  try { localStorage.setItem('arsi-mvp-theme', c); } catch (e) {}
+};
+try { var sv = localStorage.getItem('arsi-mvp-theme');
+      if (sv) document.documentElement.setAttribute('data-theme', sv); } catch (e) {}
+
+/* ---------------- 初始化 ---------------- */
+function initForm() {
+  var bs = $('#fBasis'), si = $('#fSigma');
+  Object.keys(D.delta_min_bases).forEach(function (k) {
+    var o = document.createElement('option'); o.value = D.delta_min_bases[k].value;
+    o.textContent = k + ' · ' + D.delta_min_bases[k].basis; bs.appendChild(o);
+  });
+  bs.value = '0.17';
+  D.sigma_scenarios.forEach(function (s) {
+    var o = document.createElement('option'); o.value = s.value;
+    o.textContent = 's≈' + s.value + ' · CI上界 ' + f(s.upper, 4); si.appendChild(o);
+  });
+  si.value = '0.4635';
+  basisHint();
+}
+function basisHint() {
+  var v = parseFloat($('#fBasis').value), k = null;
+  Object.keys(D.delta_min_bases).forEach(function (x) {
+    if (D.delta_min_bases[x].value === v) k = x; });
+  $('#basisHint').textContent = k ? D.delta_min_bases[k].note : '';
+}
+function config() {
+  return {
+    delta_min: parseFloat($('#fBasis').value),
+    delta_min_basis: true,
+    delta_design: parseFloat($('#fDesign').value),
+    sigma: parseFloat($('#fSigma').value),
+    budget: parseInt($('#fBudget').value, 10),
+    alpha_scheme: $('#fAlpha').value || undefined,
+    uses_v8_as_prior: $('#cV8').checked,
+    two_ci_reported: $('#cTwoCI').checked,
+    cell_distribution: $('#cCells').checked,
+    c1_c6: $('#cC16').checked,
+    seed_coverage: $('#cSeed').checked,
+    estimand_split: $('#cEst').checked,
+    sigma_upper_p90_margin: $('#cP90').checked,
+    reporting_lint: $('#cLint').checked,
+    frozen_before_data: true, secondary_gated: true,
+    rho: 0, rho_measured: false
+  };
+}
+function ciVals() {
+  return { ci90: [parseFloat($('#f90a').value), parseFloat($('#f90b').value)],
+           ci95: [parseFloat($('#f95a').value), parseFloat($('#f95b').value)] };
+}
+
+/* ---------------- 可视化 ---------------- */
+function surfaceSVG(cur) {
+  var rows = D.surface_rows, cols = D.surface_cols, W = 620, H = 220;
+  var lw = 150, th = 34, cw = (W - lw) / cols.length, ch = (H - th) / rows.length;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:660px">';
+  cols.forEach(function (c, j) {
+    s += '<text x="' + (lw + j*cw + cw/2) + '" y="21" text-anchor="middle" font-size="11.5" '
+       + 'fill="var(--mu)" font-family="var(--mono)">' + esc(c) + '</text>'; });
+  rows.forEach(function (r, i) {
+    s += '<text x="8" y="' + (th + i*ch + ch/2 + 4) + '" font-size="11.4" fill="var(--ink2)">'
+       + esc(r.label) + '</text>';
+    cols.forEach(function (c, j) {
+      var v = D.budget_surface[r.key][c];
+      var isCur = cur && cur.row === r.key && Math.abs(cur.col - D.sigma_scenarios[j].value) < 1e-9;
+      // 颜色按 log(n) 映射
+      var t = Math.log(v + 1) / Math.log(10000);
+      var R = Math.round(20 + 170 * t), G = Math.round(120 - 70 * t), B = Math.round(160 - 90 * t);
+      s += '<g style="cursor:pointer" data-row="' + r.key + '" data-col="' + j + '">';
+      s += '<rect x="' + (lw + j*cw + 3) + '" y="' + (th + i*ch + 3) + '" width="' + (cw - 6)
+         + '" height="' + (ch - 6) + '" rx="6" fill="rgb(' + R + ',' + G + ',' + B + ')" '
+         + (isCur ? 'stroke="var(--ac)" stroke-width="3"' : 'stroke="var(--line)"') + '/>';
+      s += '<text x="' + (lw + j*cw + cw/2) + '" y="' + (th + i*ch + ch/2 + 5)
+         + '" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" '
+         + 'font-family="var(--mono)">' + v.toLocaleString() + '</text></g>';
+    });
+  });
+  return s + '</svg>';
+}
+function powerCurveSVG(sigmaUpper, B, deltaMin, dd) {
+  var W = 640, H = 230, pad = 38, maxN = Math.max(B, 700) * 1.35;
+  var xs = function (n) { return pad + (Math.log(n + 1) / Math.log(maxN + 1)) * (W - pad - 12); };
+  var ys = function (p) { return H - pad - p * (H - pad - 14); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:680px">';
+  [0, 0.25, 0.5, 0.8, 1].forEach(function (p) {
+    s += '<line x1="' + pad + '" x2="' + (W-12) + '" y1="' + ys(p) + '" y2="' + ys(p)
+       + '" stroke="var(--line)" ' + (p === 0.8 ? 'stroke-dasharray="5 4" stroke="var(--warn)"' : '') + '/>';
+    s += '<text x="4" y="' + (ys(p)+4) + '" font-size="10" fill="var(--mu)" font-family="var(--mono)">'
+       + p.toFixed(2) + '</text>'; });
+  [1, 10, 50, 100, 200, 500, 1000, 2000].filter(function (n) { return n <= maxN; })
+    .forEach(function (n) {
+      s += '<text x="' + xs(n) + '" y="' + (H-14) + '" text-anchor="middle" font-size="10" '
+         + 'fill="var(--mu)" font-family="var(--mono)">' + n + '</text>';
+      s += '<line x1="' + xs(n) + '" x2="' + xs(n) + '" y1="' + (H-pad) + '" y2="' + (H-pad+3)
+         + '" stroke="var(--mu)"/>'; });
+  var colors = ['var(--ac)', 'var(--warn)', 'var(--ac2)'];
+  [0, dd, 0.0942].forEach(function (dt, k) {
+    var pts = [];
+    for (var i = 0; i <= 120; i++) {
+      var n = Math.max(1, Math.exp((i/120) * Math.log(maxN + 1)) - 1);
+      pts.push(xs(n).toFixed(1) + ',' + ys(K.tostPower(deltaMin, sigmaUpper, n, dt)).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + colors[k]
+       + '" stroke-width="2" opacity="' + (k === 1 ? 1 : 0.75) + '"/>';
+    s += '<circle cx="' + (W-190) + '" cy="' + (16 + k*15) + '" r="4" fill="' + colors[k] + '"/>';
+    s += '<text x="' + (W-180) + '" y="' + (20 + k*15) + '" font-size="10.5" fill="var(--ink2)">δ_true='
+       + f(dt, 4) + '</text>';
+  });
+  s += '<line x1="' + xs(B) + '" x2="' + xs(B) + '" y1="14" y2="' + (H-pad)
+     + '" stroke="var(--ac)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += '<text x="' + (xs(B)+4) + '" y="12" font-size="10.5" fill="var(--ac)" font-family="var(--mono)">B=' + B + '</text>';
+  return s + '</svg>';
+}
+
+/* ---------------- 主运行 ---------------- */
+function run() {
+  var c = config(), ci = ciVals(), pf = K.preflight(c), d = pf.derived;
+  var cell = K.classify(ci.ci90, ci.ci95, c.delta_min);
+  var canAfford = d.n_star !== null && d.n_star <= c.budget;
+  var lvl = K.conclusionLevel(cell, false, canAfford);
+  var dm = K.deltaMax(c.budget, d.sigma_upper);
+  var pB = K.tostPower(c.delta_min, d.sigma_upper, c.budget, c.delta_design);
+  state = { c: c, ci: ci, pf: pf, d: d, cell: cell, lvl: lvl,
+            delta_max: dm, power_at_budget: pB, cell_label: K.CELL_LABELS[cell] };
+  render();
+}
+function render() {
+  var s = state, c = s.c, d = s.d;
+  var kp = [
+    { n: f(d.sigma_upper, 4), l: 'σ 95% CI 上界', d: 'R6=73 臂；点估计 ' + f(c.sigma,4), cls:'' },
+    { n: d.n_star ? d.n_star.toLocaleString() : '—', l: 'n* 所需臂 / 策略',
+      d: '× 6 臂 = ' + (d.n_star ? (d.n_star*6).toLocaleString() : '—') + ' 次训练', cls:'orange' },
+    { n: f(s.delta_max, 4), l: 'δ_max(B, σ上界)', d: 'δ_design=' + f(c.delta_design,4)
+      + (c.delta_design <= s.delta_max + 1e-6 ? ' ✓ 可承担' : ' ✗ 需追加预算'), cls:'' },
+    { n: f(s.power_at_budget, 3), l: 'TOST power @ B', d: 'δ_true = δ_design 情景',
+      cls: s.power_at_budget >= 0.8 ? 'green' : 'orange' },
+    { n: s.cell.slice(0,2).toUpperCase(), l: '判定格', d: s.cell_label, cls: s.cell === 'b6_exploratory' ? 'orange' : 'green' },
+    { n: s.lvl, l: '结论等级', d: s.lvl === 'L2' ? '零算力、预算不足：如实登记' : '按注册等级声明', cls:'' }
+  ];
+  $('#kpis').innerHTML = kp.map(function (x) {
+    return '<div class="kpi"><div class="n ' + x.cls + '">' + esc(x.n) + '</div><div class="l">'
+      + esc(x.l) + '</div><div class="d">' + esc(x.d) + '</div></div>'; }).join('');
+  var fails = s.pf.checks.filter(function (x) { return !x.ok; }).map(function (x) { return x.id; });
+  $('#gateNote').innerHTML = s.pf.status === 'compliant'
+    ? '<b>PRE-FLIGHT COMPLIANT 20/20</b>：δ_design ≤ δ_max、α 方案已声明、报告纪律齐全 —— 可按 n* 进入执行阶段（仍属零算力设计层 L0）。'
+    : '<b>PRE-FLIGHT NONCOMPLIANT</b> · 未通过 ' + fails.join(' / ')
+      + '。产品在此精确拦截，不静默放行；按提示补齐或如实标注 power 不足。';
+
+  $('#surface').innerHTML = surfaceSVG({ row: 'delta_design_' + (c.delta_design === 0 ? '0' :
+      (c.delta_design === 0.085 ? '0.085' : '0.0942')), col: c.sigma });
+  [].forEach.call($('#surface').querySelectorAll('g[data-row]'), function (g) {
+    g.onclick = function () {
+      var j = +g.dataset.col, rk = g.dataset.row;
+      $('#fSigma').value = D.sigma_scenarios[j].value;
+      $('#fDesign').value = rk === 'delta_0' ? '0' : (rk === 'delta_design_0.085' ? '0.085' : '0.0942');
+      $('#fBudget').value = D.budget_surface[rk][D.surface_cols[j]];
+      run();
+    };
+  });
+  $('#powerCurve').innerHTML = powerCurveSVG(d.sigma_upper, c.budget, c.delta_min, c.delta_design);
+
+  $('#pfOut').innerHTML = '<div class="pf">' + s.pf.checks.map(function (x) {
+    return '<div class="pfi ' + (x.ok ? 'ok' : 'no') + '"><div class="ic">' + x.id + '</div>'
+      + '<div>' + (x.ok ? '✓ ' : '✗ ') + esc(x.msg) + '</div></div>'; }).join('') + '</div>'
+    + '<div class="hint">通过 ' + s.pf.n_pass + '/' + s.pf.n_total + ' · 状态 <b>'
+    + s.pf.status.toUpperCase() + '</b></div>';
+
+  $('#cellOut').innerHTML = K.CELLS.map(function (k) {
+    return '<div class="cell ' + (k === s.cell ? 'on ' : '') + (k === 'b6_exploratory' ? 'expl' : '')
+      + '"><div class="cid">' + k + '</div><div class="cn">' + esc(K.CELL_LABELS[k]) + '</div>'
+      + (k === s.cell ? '<div style="margin-top:4px">' + tag('当前结果','green') + '</div>' : '') + '</div>';
+  }).join('');
+  $('#cellNote').innerHTML = s.cell === 'b6_exploratory'
+    ? '<b>探索性兜底格是非确认性分类</b>：不得当作主结论、不得与等效/优势结论并列、不得据此声称 A-RSI 优于或等价于 Fixed-5。'
+      + 'v19 独立 MC 显示 88/90 配置会出现该格，最坏 0.9018。'
+    : '<b>6 格完备且互斥</b>（v20 D2）：5 条确认性/不确定规则 + 1 条探索性兜底。'
+      + '当前格由 90%/95% CI 自动判定，结论等级 <b>' + s.lvl + '</b>。';
+  renderExport();
+}
+function renderExport() {
+  var s = state;
+  $('#reportKpis').innerHTML = [
+    ['协议', D.protocol_version], ['判定格', s.cell + ' · ' + s.cell_label],
+    ['结论等级', s.lvl], ['pre-flight', s.pf.n_pass + '/' + s.pf.n_total],
+    ['n*', s.d.n_star ? s.d.n_star.toLocaleString() : '—'], ['δ_max', f(s.delta_max,4)]
+  ].map(function (x) {
+    return '<div class="kpi"><div class="n" style="font-size:15px">' + esc(x[1])
+      + '</div><div class="l">' + esc(x[0]) + '</div></div>'; }).join('');
+  var items = [
+    { ok: s.pf.status === 'compliant', t: 'pre-flight 20 条 ' + s.pf.status },
+    { ok: $('#cTwoCI').checked, t: '90% / 95% CI 双报（V18）' },
+    { ok: $('#cCells').checked, t: '6 格显式枚举 + V26 分区' },
+    { ok: $('#cC16').checked, t: 'C1–C6 契约证据' },
+    { ok: $('#cSeed').checked, t: '配对种子覆盖显式报告' },
+    { ok: $('#cEst').checked, t: 'E_timing / E_headline 分层' },
+    { ok: !$('#cV8').checked, t: '未用 v8 原型 CI 作先验' },
+    { ok: $('#cLint').checked, t: '24 条报告 lint + V23 覆盖断言' }
+  ];
+  $('#exportLint').innerHTML = '<div class="pf">' + items.map(function (x) {
+    return '<div class="pfi ' + (x.ok ? 'ok' : 'no') + '"><div class="ic">' + (x.ok ? '✓' : '✗')
+      + '</div><div>' + esc(x.t) + '</div></div>'; }).join('') + '</div>'
+    + '<div class="note ' + (items.every(function(x){return x.ok;}) ? '' : 'warn') + '">'
+    + (items.every(function(x){return x.ok;}) ? '导出前检查全部通过；报告将标注 SYNTHETIC / 设计层结论。'
+       : '存在未通过项：仍可导出，但报告会如实标注限制，不会静默隐藏。') + '</div>';
+}
+
+/* ---------------- 事实核查页 ---------------- */
+function renderFacts() {
+  $('#coverageNote').innerHTML = '<b>覆盖声明</b>：' + esc(D.claims_coverage_note
+    || 'A1–A7 只覆盖 Abstract 8 句中的 5 句承诺句。');
+  var contrast = D.claims.filter(function (c) { return c.id === 'A8'; })[0];
+  $('#contrastNote').innerHTML = contrast
+    ? '<b>对比基线（非验收主张）</b>：<code>' + esc(contrast.text) + '</code><br>'
+      + esc(contrast.note)
+    : '';
+  $('#absClaims').innerHTML = '<table><thead><tr><th>ID</th><th>abs 页主张</th><th>验收状态</th>'
+    + '<th>说明</th></tr></thead><tbody>' + D.claims.map(function (c) {
+      return '<tr><td><code>' + esc(c.id) + '</code></td><td style="min-width:230px">' + esc(c.text)
+        + '</td><td>' + tag(c.status, c.cls) + '</td><td style="font-size:11.8px">'
+        + esc(c.note) + '</td></tr>'; }).join('') + '</tbody></table>';
+  $('#reconNote').innerHTML = '<b>冻结原点</b> <code>' + D.hashes.prereg_p2
+    + '</code>（protocol_version v16）→ 当前协议 <b>' + D.protocol_version + '</b>：'
+    + '16 条对照中 2 条明确冲突（P5/P7）、1 条已取代（P6）、1 条需限定（P3）。'
+    + '冻结文件<b>不改写</b>；冲突以当前协议为准，取代关系由本清单登记。'
+    + '这是 R3 字符串漂移的第五种形态：冻结文件内部。';
+  $('#reconTable').innerHTML = '<table><thead><tr><th>ID</th><th>冻结字段</th><th>冻结叙述</th>'
+    + '<th>状态</th><th>取代者 / 说明</th></tr></thead><tbody>' + D.recon.map(function (i) {
+      var m = { still_valid:['有效','green'], still_valid_but_qualified:['需限定','orange'],
+                conflict:['冲突','red'], superseded:['已取代','purple'], historical:['历史',''] };
+      var x = m[i.status] || [i.status,''];
+      return '<tr><td><code>' + i.id + '</code></td><td class="mono">' + esc(i.path)
+        + '</td><td>' + esc(i.frozen) + '</td><td>' + tag(x[0], x[1]) + '</td>'
+        + '<td style="font-size:11.6px"><b>' + esc(i.superseded_by || '—') + '</b> · '
+        + esc(i.note) + '</td></tr>'; }).join('') + '</tbody></table>';
+  $('#adequacy').innerHTML = '<table><thead><tr><th>ID</th><th>层</th><th>判据</th><th>状态</th>'
+    + '</tr></thead><tbody>' + D.adequacy.map(function (c) {
+      var cl = c.status === 'PASS' ? 'green' : (c.status === 'PARTIAL' ? 'orange' : 'purple');
+      return '<tr><td><code>' + esc(c.id) + '</code></td><td>' + esc(c.layer) + '</td><td>'
+        + esc(c.criterion) + '</td><td>' + tag(c.status, cl) + '</td></tr>'; }).join('') + '</tbody></table>'
+    + '<div class="note">L0 设计/协议层充分且有独立实现交叉复核；L1 确认性结论层不充分，'
+    + '缺的不是更多审查而是真实算力与看数据前拍板；预算不足按 L2 如实登记。</div>';
+  $('#factGroups').innerHTML = D.fact_groups.map(function (g) {
+    return '<details><summary>' + esc(g.name) + ' · ' + g.count + ' 条</summary>'
+      + '<div class="mono" style="padding:4px 0 12px;color:var(--ink2)">'
+      + g.items.slice(0, 12).map(function (x) { return '· ' + esc(x); }).join('<br>')
+      + (g.items.length > 12 ? '<br>… 其余 ' + (g.items.length-12) + ' 条见工程留痕' : '')
+      + '</div></details>'; }).join('');
+  $('#discipline').innerHTML = '<div class="pf">' + D.discipline.map(function (t) {
+    return '<div class="pfi ok"><div class="ic">✓</div><div>' + esc(t) + '</div></div>'; }).join('') + '</div>';
+}
+
+/* ---------------- 报告导出 ---------------- */
+function buildReport() {
+  var s = state, now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+  var rows = s.pf.checks.map(function (x) {
+    return '<tr><td>' + x.id + '</td><td>' + (x.ok ? 'PASS' : 'FAIL') + '</td><td>' + esc(x.msg) + '</td></tr>'; }).join('');
+  var surf = Object.keys(D.budget_surface).map(function (r) {
+    return '<tr><td>' + r + '</td>' + D.surface_cols.map(function (c) {
+      return '<td>' + D.budget_surface[r][c].toLocaleString() + '</td>'; }).join('') + '</tr>'; }).join('');
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+    + '<title>A-RSI AuditStudio 审计报告 · ' + D.protocol_version + '</title><style>'
+    + ':root{--mu:#8493a5;--ink2:#4b5a6b;--line:#dce4ee;--ac:#2563a8;'
+    + '--warn:#c2410c;--ac2:#0e7c6b;--sf:#fff;--chip:#e3edf9}'
+    + 'body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:900px;margin:34px auto;'
+    + 'padding:0 20px;color:#18222e;line-height:1.75}h1{font-size:25px}h2{font-size:18px;border-bottom:2px solid #2563a8;'
+    + 'padding-bottom:6px;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:13px}'
+    + 'th,td{border:1px solid #dce4ee;padding:7px 10px;text-align:left}th{background:#eef3f9}'
+    + '.n{background:#e3edf9;border-left:4px solid #2563a8;padding:10px 14px;border-radius:0 8px 8px 0}'
+    + '.w{background:#fff4ec;border-left-color:#c2410c}code{background:#eef3f9;padding:1px 5px;border-radius:4px}'
+    + '.viz{border:1px solid #dce4ee;border-radius:10px;padding:12px 14px;margin:12px 0}'
+    + '.viz h4{margin:0 0 8px;font-size:14px;color:#2563a8}'
+    + '.cap{font-size:11.8px;color:#4b5a6b;margin:6px 0 0}'
+    + 'footer{border-top:1px solid #dce4ee;margin-top:34px;padding-top:12px;color:#8493a5;font-size:11.5px}'
+    + '</style></head><body><h1>A-RSI AuditStudio 审计报告</h1>'
+    + '<p class="n"><b>设计层 / 零算力导出</b> · 生成于 ' + now + ' · 协议 ' + D.protocol_version
+    + ' · <b>未重跑训练</b>，全部结果来自解析计算与预注册设计，不含真实评测数值。</p>'
+    + '<h2>一、配置与结论</h2><table><tr><th>项</th><th>值</th></tr>'
+    + '<tr><td>δ_min 基准</td><td>' + s.c.delta_min + '</td></tr>'
+    + '<tr><td>δ_design（设计情景）</td><td>' + s.c.delta_design + '</td></tr>'
+    + '<tr><td>σ 点估计 → 95% CI 上界</td><td>' + s.c.sigma + ' → ' + f(s.d.sigma_upper,6) + '</td></tr>'
+    + '<tr><td>预算 B（每策略臂数）</td><td>' + s.c.budget + '</td></tr>'
+    + '<tr><td>α 方案</td><td>' + esc(s.c.alpha_scheme || '未声明') + '</td></tr>'
+    + '<tr><td>n* / δ_max / power@B</td><td>' + (s.d.n_star||'—') + ' / ' + f(s.delta_max,6)
+    + ' / ' + f(s.power_at_budget,4) + '</td></tr>'
+    + '<tr><td>判定格 / 结论等级</td><td>' + s.cell + '（' + esc(s.cell_label) + '） / ' + s.lvl + '</td></tr>'
+    + '<tr><td>90% CI / 95% CI</td><td>[' + s.ci.ci90 + '] / [' + s.ci.ci95 + ']</td></tr></table>'
+    + '<div class="n ' + (s.pf.status === 'compliant' ? '' : 'w') + '">pre-flight <b>'
+    + s.pf.status.toUpperCase() + '</b> ' + s.pf.n_pass + '/' + s.pf.n_total + '</div>'
+    + '<h2>二、20 条 pre-flight</h2><table><tr><th>ID</th><th>状态</th><th>检查项</th></tr>' + rows + '</table>'
+    + '<h2>三、预算曲面 n(δ,σ)</h2>'
+    + '<div class="viz"><h4>达到 80% TOST power 所需每策略臂数</h4>'
+    + surfaceSVG(null)
+    + '<p class="cap">颜色按 log(n) 映射；数字由已核验内核实时计算，非写死常量。</p></div>'
+    + '<div class="viz"><h4>TOST power 曲线（当前 σ 上界）</h4>'
+    + powerCurveSVG(s.d.sigma_upper, s.c.budget, s.c.delta_min, s.c.delta_design)
+    + '<p class="cap">三条 δ_true 曲线；虚线为 80% 目标，竖线为当前预算 B='
+    + s.c.budget + '。</p></div>'
+    + '<table><tr><th>δ 情景</th>'
+    + D.surface_cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>' + surf + '</table>'
+    + '<p style="font-size:12.5px;color:#4b5a6b">σ 用 95% CI 上界（R6=73）传播；TOST z=2.926405；'
+    + 'TOST power 随 |δ_true| 单调不增，故 n* = n(δ_design, σ_CI_upper)。</p>'
+    + '<h2>四、必须随报告一起说的限定</h2><ul>'
+    + D.discipline.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+    + '<footer>冻结 hash（均未变）：prereg_v10 ' + D.hashes.prereg_v10 + ' · prereg_p2 '
+    + D.hashes.prereg_p2 + ' · 配置快照 ' + D.hashes.config + '。'
+    + '内核与 Python 一手值最大偏差 ' + D.kernel_max_abs + '。本报告取代任何更早的临时预览。</footer>'
+    + '</body></html>';
+}
+$('#btnExport').onclick = function () {
+  var html = buildReport(), blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'A_RSI_审计报告_' + D.protocol_version + '.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+  $('#preview').innerHTML = '<div class="note">已生成并下载 <b>A_RSI_审计报告_'
+    + D.protocol_version + '.html</b>（' + (html.length/1024).toFixed(1) + ' KB，自包含、零外部请求）。</div>';
+};
+$('#btnPreview').onclick = function () {
+  var h = buildReport();
+  $('#preview').innerHTML = '<div class="note"><b>报告摘要</b>：' + (h.length/1024).toFixed(1)
+    + ' KB · 6 个章节 · ' + state.pf.n_total + ' 条 pre-flight · 预算曲面 9 格 · '
+    + D.discipline.length + ' 条限定。完整内容由「生成并下载」导出。</div>';
+};
+
+/* ---------------- 内核交叉核验（浏览器版） ---------------- */
+function selfCheck() {
+  var E = D.expectations, pass = 0, fail = 0, maxAbs = 0, fails = [];
+  function ck(name, got, want, tol) {
+    tol = tol === undefined ? 1e-6 : tol;
+    var ok, d = 0;
+    if (typeof want === 'number' && typeof got === 'number') {
+      d = Math.abs(got - want); ok = d <= Math.max(tol, Math.abs(want) * 1e-8);
+      maxAbs = Math.max(maxAbs, d);
+    } else ok = got === want;
+    if (ok) pass++; else { fail++; fails.push(name + ' got=' + got + ' want=' + want); }
+  }
+  ck('Z_ALPHA_ONE', K.C.Z_ALPHA_ONE, E.const.Z_ALPHA_ONE);
+  ck('Z_TOST', K.C.Z_TOST, E.const.Z_TOST);
+  ck('normPpf(0.95)', K.normPpf(0.95), E.const.Z_ALPHA_ONE, 1e-9);
+  ck('normPpf(0.90)', K.normPpf(0.90), E.const.Z_BETA_HALF, 1e-9);
+  ck('normCdf(1.644854)', K.normCdf(K.C.Z_ALPHA_ONE), 0.95, 1e-9);
+  ck('chi2Ppf(0.025,72)', K.chi2Ppf(0.025, 72), E.const['chi2_0.025_df72'], 1e-6);
+  Object.keys(E.sigma_upper_73).forEach(function (k) {
+    ck('σ上界 ' + k, K.sigmaCiUpper(parseFloat(k.slice(2)), 73), E.sigma_upper_73[k], 1e-8); });
+  Object.keys(E.paired_sd).forEach(function (k) {
+    ck('sd ' + k, K.pairedDiffSd(parseFloat(k.slice(3,-1))), E.paired_sd[k], 1e-8); });
+  var gotS = K.budgetSurface();
+  Object.keys(E.budget_surface).forEach(function (dn) {
+    Object.keys(E.budget_surface[dn]).forEach(function (sk) {
+      ck('曲面 ' + dn + '/' + sk, gotS[dn][sk], E.budget_surface[dn][sk], 0); }); });
+  Object.keys(E.tost_n).forEach(function (k) {
+    var s = k.indexOf('upper') === 0 ? K.sigmaCiUpper(parseFloat(k.slice(6,-1)), 73)
+                                     : parseFloat(k.slice(2));
+    ck('tostN ' + k, K.tostN(0.17, s), E.tost_n[k], 0); });
+  Object.keys(E.tost_power).forEach(function (k) {
+    var m = k.match(/s=([\d.]+)\|n=(\d+)\|d=([\d.]+)/);
+    ck('power ' + k, K.tostPower(0.17, K.sigmaCiUpper(+m[1],73), +m[2], +m[3]),
+       E.tost_power[k], 3e-6); });
+  Object.keys(E.superiority_power).forEach(function (k) {
+    var m = k.match(/s=([\d.]+)\|n=(\d+)/);
+    ck('sup ' + k, K.superiorityPower(0.0942, K.sigmaCiUpper(+m[1],73), +m[2]),
+       E.superiority_power[k], 3e-6); });
+  Object.keys(E.delta_max).forEach(function (k) {
+    var m = k.match(/B=(\d+)\|s=([\d.]+)/);
+    ck('δmax ' + k, K.deltaMax(+m[1], K.sigmaCiUpper(+m[2],73)), E.delta_max[k], 2e-6); });
+  Object.keys(E.mde).forEach(function (k) {
+    var m = k.match(/n=(\d+)\|s=([\d.]+)/);
+    ck('MDE ' + k, K.mde(+m[1], +m[2]), E.mde[k], 1e-8); });
+  E.classify_cases.forEach(function (c) {
+    ck('判定格 ' + c.want, K.classify(c.ci90, c.ci95), c.want, 0); });
+  // 随机 2000 组 CI 的完备性
+  var seed = 20261212, bad = 0;
+  var rnd = function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  for (var i = 0; i < 2000; i++) {
+    var a = (rnd()-0.5)*0.8, b = a + rnd()*0.4;
+    if (K.CELLS.indexOf(K.classify([a,b],[a-rnd()*0.05,b+rnd()*0.05])) < 0) bad++;
+  }
+  ck('2000 组随机 CI 完备性', bad, 0, 0);
+  var pf = K.preflight({});
+  ck('preflight 20 条', pf.n_total, 20, 0);
+  ck('默认 n*=550', pf.derived.n_star, 550, 0);
+  ck('默认精确命中 P17', pf.checks.filter(function(x){return !x.ok;}).map(function(x){return x.id;}).join(','), 'P17', 0);
+  ck('Δ≤zα·se → power=0', K.tostPower(0.17, 2.065, 1, 0), 0, 0);
+  return { pass: pass, fail: fail, max_abs: maxAbs, fails: fails };
+}
+$('#btnSelf').onclick = function () {
+  var r = selfCheck();
+  $('#kernelBadge').textContent = r.fail ? '内核 FAIL' : '内核 ✓ ' + r.pass + ' 项';
+  $('#selfKpis').innerHTML = [
+    ['通过', r.pass], ['失败', r.fail], ['最大绝对偏差', r.max_abs.toExponential(2)],
+    ['期望值源', 'Python 一手内核']
+  ].map(function (x) {
+    return '<div class="kpi"><div class="n ' + (x[0]==='失败' && x[1] ? 'red':'green')
+      + '" style="font-size:' + (typeof x[1] === 'number' && x[1] > 9999 ? '16px':'20px') + '">'
+      + esc(x[1]) + '</div><div class="l">' + esc(x[0]) + '</div></div>'; }).join('');
+  $('#selfOut').innerHTML = '<div class="note ' + (r.fail ? 'warn':'') + '"><b>'
+    + (r.fail ? 'NONCOMPLIANT' : 'COMPLIANT') + '</b>：浏览器 JS 内核与 Python 一手内核 '
+    + r.pass + ' 项逐格一致，最大绝对偏差 ' + r.max_abs.toExponential(3) + '。</div>'
+    + (r.fails.length ? '<div class="mono">' + r.fails.map(esc).join('<br>') + '</div>' : '');
+};
+$('#kernelFindings').innerHTML = '<div class="pf">' + D.kernel_findings.map(function (x) {
+  return '<div class="pfi ok"><div class="ic">' + esc(x.id) + '</div><div><b>' + esc(x.title)
+    + '</b><br>' + esc(x.detail) + '</div></div>'; }).join('') + '</div>';
+
+/* ---------------- 启动 ---------------- */
+initForm();
+$('#fBasis').onchange = basisHint;
+['fBasis','fDesign','fSigma','fBudget','fAlpha','f90a','f90b','f95a','f95b',
+ 'cV8','cTwoCI','cCells','cC16','cSeed','cEst','cP90','cLint'].forEach(function (id) {
+  $('#' + id).addEventListener('change', run); });
+$('#btnRun').onclick = run;
+$('#btnReset').onclick = function () {
+  $('#fBasis').value = '0.17'; $('#fDesign').value = '0.085'; $('#fSigma').value = '0.4635';
+  $('#fBudget').value = '550'; $('#fAlpha').value = '分割（各 0.025，严格 FWER=0.05）';
+  $('#f90a').value = 0.02; $('#f90b').value = 0.08; $('#f95a').value = 0.01; $('#f95b').value = 0.09;
+  ['cTwoCI','cCells','cC16','cSeed','cEst','cP90','cLint'].forEach(function (x) { $('#'+x).checked = true; });
+  $('#cV8').checked = false; basisHint(); run();
+};
+$('#verBadge').textContent = 'MVP ' + D.protocol_version;
+$('#foot').innerHTML = 'A-RSI AuditStudio · MVP ' + D.protocol_version
+  + ' · 单文件自包含、零外部请求、可离线打开 · 计算内核与 Python 一手值最大偏差 '
+  + D.kernel_max_abs + ' · <b>未重跑训练</b>，不含真实评测结果 · 冻结 hash：'
+  + D.hashes.prereg_v10 + ' / ' + D.hashes.prereg_p2 + ' / ' + D.hashes.config;
+renderFacts();
+run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "schema": "A-RSI equivalence-test amendment v15 / 勘误，独立文件",
+  "prereg_hash_unchanged": "dfe29ca653d5d60b",
+  "prior_amendments_still_valid": [
+    "G1 v11",
+    "统计层 v12",
+    "功效层 v13",
+    "统一协议 v14"
+  ],
+  "status": "v13/v14 的所有 TOST 样本量与 power 数字作废",
+  "voided_numbers": {
+    "v13_99_per_arm": "→ 136",
+    "v13_36_per_arm_sigma_low": "→ 50",
+    "v13_floor_7": "→ 9",
+    "v14_conservative_138": "→ 191",
+    "v14_conservative_49": "→ 67",
+    "v14_B_51_arms_82pct": "→ 0.637（σ 上界口径），B 档不再可交付",
+    "v14_1831_sigma_high": "→ 2,536",
+    "v13_91pct_B_power": "→ 0.606（前轮高估 0.20）"
+  },
+  "root_cause": "v13 把 TOST 当成单个单侧检验，用 z_{1−β} 而非 z_{1−β/2}，所有 n 低估 1.3852 倍；同时 achieved_power 漏下尾，把 power 高估约 0.20。两个错误互相抵消，使十四轮自检一直『通过』。",
+  "correct_formula": {
+    "z": "z_{1−α} + z_{1−β/2} = 1.644854 + 1.281552 = 2.926405",
+    "n": "n = z² · sd_diff² / δ_min²",
+    "power": "Φ((Δ−δ)/se − z_{1−α}) − Φ((−Δ−δ)/se + z_{1−α})",
+    "inflation": 1.3851626486068567
+  },
+  "monte_carlo": {
+    "n_sim": 400000,
+    "seed": 20261211,
+    "max_abs_mc_minus_analytic": 0.00072,
+    "all_both_reject_zero": true
+  },
+  "new_findings": {
+    "E2_delta_true": "δ_true=0.0942 时 n=136 的等效性 power=0.365；δ_true→δ_min 时 →α=0.05。等效性不是稳拿的阴性结论。",
+    "E5_flip": "δ_true=0.0942、n=200 时 P(等效)=0.475、P(优势)=0.503，翻转指数 0.489 —— 同一协议有近 50/50 概率给出方向相反的确认性结论，而『不确定』只占 ~2%。**结论的分歧来自参数真值落在两个拒绝域之间，不是统计错误**；因此报告必须同时给出两个终点的 CI，并新增『结论稳定性』报告项。"
+  },
+  "tier_shift": "用正确双尾 power + σ 上界：B 档在 σ=0.2626 只有 0.637；B+ 99 臂才达 0.944，σ=0.4635 需 C 档 200 臂（0.825）。**档位建议整体上移一档**。",
+  "reporting_checklist_addition": "新增第 18 条 lint：结论稳定性 —— 报告 δ 的 95% CI 相对 0 与 ±δ_min 的位置，以及 bootstrap 下结论一致的比例；禁止只报『显著』或『等效』其中一个终点。",
+  "scope": "只改等效性检验的公式、样本量、power 与档位建议；不改主终点、不改六个 RQ、不改冻结预注册、不改 v1–v14 工程文件（留痕）",
+  "discipline": "历史自检 test_v13 / test_v14 保留旧断言以维持可追溯性；当前有效数字一律以 v15 为准，根目录统一执行协议已更新为 v15 合并版。"
+}

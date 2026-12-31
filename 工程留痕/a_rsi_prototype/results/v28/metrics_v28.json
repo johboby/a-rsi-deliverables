@@ -1,0 +1,477 @@
+{
+  "config": {
+    "generated_at": "2026-12-31 09:20:54 UTC+08:00",
+    "scope": "产品 MVP 开发；行为级内核守门器；零训练算力；零加门"
+  },
+  "product_audit": {
+    "schema": "A-RSI product MVP audit v26",
+    "independence": {
+      "no_training": true,
+      "no_external_api": true,
+      "note": "静态审计 + node/jsdom 已落盘验证；不重跑训练"
+    },
+    "J1": {
+      "product": "A_RSI_AuditStudio_MVP.html",
+      "bytes": 93038,
+      "self_contained": true,
+      "n_external_resource_refs": 0,
+      "n_inline_scripts": 3,
+      "kernel_inlined_verbatim": true,
+      "app_inlined_verbatim": true,
+      "ui_template_used": true,
+      "features": [
+        "① 协议校验台（配置→pre-flight→6 格→结论等级）",
+        "② 一手事实核查（A1–A7 / 16 条取代清单 / 14 条判据 / 143 事实）",
+        "③ 自包含审计报告导出",
+        "④ 内核交叉核验自检页",
+        "预算曲面 SVG 热力图（可点击联动）与 TOST power 曲线",
+        "主题切换 / 移动端响应式 / 打印样式"
+      ],
+      "finding": "J1：前 25 轮成果停在报告与工程留痕形态，不是可交互产品；本轮把协议、一手事实、预算曲面、6 格判定、结论等级做成单文件 SPA，双击即可离线使用，零算力、零外部请求。"
+    },
+    "J2": {
+      "family": "第十八轮 R3 字符串漂移的**第六形态：文档 → 可执行计算内核**",
+      "why_lint_missed": "V22 数字契约只比 JSON 数值字段，V23 lint 只扫 .md/.json 字符串/.html 可见文本；产品里的数字由 JS 函数重新计算得出，文本级守门器看不见函数的数值行为。",
+      "items": [
+        {
+          "id": "K1",
+          "title": "erf 近似精度拖累分位数",
+          "detail": "A&S 7.1.26 erf（1.5e-7）使 normPpf 的 Newton 精修无法收敛，z_{0.975} 偏 1.2e-6；预算曲面最大偏 4729 臂。"
+        },
+        {
+          "id": "K2",
+          "title": "有理逼近系数组合写错",
+          "detail": "凭记忆写 Cephes ndtr 分支，Φ(1.645)=0.9017（应 0.95）；改为不依赖系数表的自适应 Simpson 数值积分。"
+        },
+        {
+          "id": "K3",
+          "title": "Z_SUP 圆整",
+          "detail": "2.801585 → 精确值 2.8015852181129683；MDE 6 格此前全偏 ~1e-8。"
+        },
+        {
+          "id": "K4",
+          "title": "默认预算与 P17 语义",
+          "detail": "默认 B=550 且 α 方案已声明才 compliant；B=200 由 P18 拦截、B=400 无 α 声明由 P17 拦截 —— 产品的真实拦截能力。"
+        },
+        {
+          "id": "K5",
+          "title": "结论等级映射错误（真实浏览器预览发现）",
+          "detail": "第一版 conclusionLevel 把「无真实栈但预算可承担」误标 L1/L2，产品默认档显示 L2；按 v22 注册表应为 L0（设计层）。同时判定格 KPI 输出完整 cell id 导致文本溢出，改为短 ID。"
+        }
+      ],
+      "defense": [
+        "Python 一手内核实算 expected_kernel.json 作为唯一对标源（不手写常量）",
+        "node 侧 test_mvp_kernel.js 独立核验 171 项，最大偏差 1.480e-10",
+        "浏览器 ④ 内核自检页复跑同一套期望值网格",
+        "build_mvp_v26.py 在 node 核验失败时拒绝构建",
+        "行为级守门器与文本级守门器互补，不互替"
+      ]
+    },
+    "J3": {
+      "D1": "放弃上一轮 MVP 方案里的 Chart.js CDN，改纯内联 SVG 自绘热力图与曲线 —— CDN 会产生外部请求，破坏「离线可开」这一交付契约",
+      "D2": "自包含断言改为只检查资源引用；粗扫 'http' 会把一手事实文本里的 arXiv abs / 项目页 / Vision-Zero 参考文献 URL 误报成外部请求",
+      "D3": "计算内核同一份 mvp_kernel.js 内联进 HTML，node 核验与产品运行的是同源码，不复制出第二套口径",
+      "D4": "产品默认配置按推荐档 δ_design=0.085 / B=550 / α 分割，并把 pre-flight 的失败项做成可见的红色拦截卡，而非静默放行",
+      "D5": "导出报告继承同一套纪律文本与三个冻结 hash，不另写一套结论口径"
+    },
+    "verification": {
+      "kernel_node": {
+        "script": "test_mvp_kernel.js",
+        "returncode": 0,
+        "pass": 171,
+        "fail": 0,
+        "max_abs": "1.480e-10",
+        "tail": "RESULT pass=171 fail=0 max_abs=1.480e-10 max_rel=4.105e-10"
+      },
+      "ui_jsdom": {
+        "script": "test_mvp_ui.js",
+        "returncode": 0,
+        "pass": 64,
+        "fail": 0,
+        "max_abs": null,
+        "tail": "RESULT pass=64 fail=0"
+      },
+      "browser": {
+        "script": "test_mvp_browser.js",
+        "returncode": 0,
+        "pass": 26,
+        "fail": 0,
+        "max_abs": null,
+        "tail": "RESULT pass=26 fail=0"
+      },
+      "gate": "构建器以三道门全部 returncode==0 为前置条件；先写入 HTML 再检验，保证对象是刚写入的这份",
+      "layers": [
+        "文本级 V22/V23",
+        "内核级 node",
+        "DOM 级 jsdom",
+        "渲染级 Chromium"
+      ]
+    },
+    "findings": [
+      "J1 成果从报告/留痕形态产品化为单文件可交互 SPA",
+      "J2 口径漂移第六形态（文档→计算内核）：4 处数值行为漂移，文本 lint 全部看不见",
+      "J3 设计改进：零 CDN、自包含断言、内核同源、可见拦截、报告同源",
+      "R1 渲染级防线首日抓到移动端横向溢出 110px（jsdom 盲区）",
+      "R2 3 套历史自检被写死的版本/计数断言挂掉，元数字改动态下限",
+      "R3 导出报告补 2 张内联 SVG 图，图文并茂契约延伸到交付物",
+      "R4 主入口 / 报告生成器的元数字改为从 gates 动态注入",
+      "R5 变量名冲突污染报告 title，改名并加本地断言"
+    ],
+    "round27": {
+      "findings": [
+        {
+          "id": "R1",
+          "title": "移动端横向溢出 110px（渲染级防线首日抓到）",
+          "detail": "真实 Chromium 390×844 视口下 .top 头部 flex 行撑宽 body 至 474px、横向溢出 110px；jsdom 不做布局、59 项全过也看不见。窄屏改为 flex-wrap 并压缩副标题/徽章，不用 overflow-x:hidden 掩盖。"
+        },
+        {
+          "id": "R2",
+          "title": "3 套历史自检被写死断言挂掉",
+          "detail": "test_v24/v25/v26 把 v24/v25、合并 20/22 份、6 组可视化、K1–K4、1,356 等元数字写死；第 26 轮一升级就全挂，全案自检数虚降。改为动态下限 + 从报告文本提取数值断言（口径漂移第六形态余波：测试断言成为陈旧口径载体）。"
+        },
+        {
+          "id": "R3",
+          "title": "导出报告只有表格、没有图",
+          "detail": "主报告图文并茂，但用户真正下载走的导出报告是纯表格；补 2 张由已核验内核实时生成的内联 SVG（曲面热力图 + power 曲线）与 CSS 变量定义。"
+        },
+        {
+          "id": "R4",
+          "title": "元数字写死在主入口与报告生成器",
+          "detail": "main_v26.py 打印 171/167、59/56，HTML 生成器卡片写 167/56/4；改为从 run_gates() 与 metrics_v26.json 动态注入。"
+        },
+        {
+          "id": "R5",
+          "title": "局部变量覆盖污染报告 title（新增代码引入）",
+          "detail": "第 26 轮章节里新增的 ver = verification dict 覆盖了构建器第 551 行的 ver = p['version']，使 <title> 与 badge 打印成整个字典；文本级 lint 不检查 head 里的版本串。改名为 gates_ver，并在 head 组装前加 isinstance + 正则断言，把 R5 变成本地防线。"
+        }
+      ],
+      "gate_layers": [
+        "文本级 V22/V23",
+        "内核级 node 171",
+        "DOM 级 jsdom 62",
+        "渲染级 Chromium 20"
+      ],
+      "rule": "四层守门器互补不互替；构建器在写入 HTML 后依次跑三道 node 门，任一失败拒绝构建"
+    },
+    "discipline": "零加门：不改 5 条判定规则、6 格分区、15 个冻结字段、20 pre-flight / 24 lint、三个 hash；产品是第 26 层交付物，不是第 26 层统计门"
+  },
+  "kernel_drift": {
+    "family": "第十八轮 R3 字符串漂移的**第六形态：文档 → 可执行计算内核**",
+    "why_lint_missed": "V22 数字契约只比 JSON 数值字段，V23 lint 只扫 .md/.json 字符串/.html 可见文本；产品里的数字由 JS 函数重新计算得出，文本级守门器看不见函数的数值行为。",
+    "items": [
+      {
+        "id": "K1",
+        "title": "erf 近似精度拖累分位数",
+        "detail": "A&S 7.1.26 erf（1.5e-7）使 normPpf 的 Newton 精修无法收敛，z_{0.975} 偏 1.2e-6；预算曲面最大偏 4729 臂。"
+      },
+      {
+        "id": "K2",
+        "title": "有理逼近系数组合写错",
+        "detail": "凭记忆写 Cephes ndtr 分支，Φ(1.645)=0.9017（应 0.95）；改为不依赖系数表的自适应 Simpson 数值积分。"
+      },
+      {
+        "id": "K3",
+        "title": "Z_SUP 圆整",
+        "detail": "2.801585 → 精确值 2.8015852181129683；MDE 6 格此前全偏 ~1e-8。"
+      },
+      {
+        "id": "K4",
+        "title": "默认预算与 P17 语义",
+        "detail": "默认 B=550 且 α 方案已声明才 compliant；B=200 由 P18 拦截、B=400 无 α 声明由 P17 拦截 —— 产品的真实拦截能力。"
+      },
+      {
+        "id": "K5",
+        "title": "结论等级映射错误（真实浏览器预览发现）",
+        "detail": "第一版 conclusionLevel 把「无真实栈但预算可承担」误标 L1/L2，产品默认档显示 L2；按 v22 注册表应为 L0（设计层）。同时判定格 KPI 输出完整 cell id 导致文本溢出，改为短 ID。"
+      }
+    ],
+    "defense": [
+      "Python 一手内核实算 expected_kernel.json 作为唯一对标源（不手写常量）",
+      "node 侧 test_mvp_kernel.js 独立核验 171 项，最大偏差 1.480e-10",
+      "浏览器 ④ 内核自检页复跑同一套期望值网格",
+      "build_mvp_v26.py 在 node 核验失败时拒绝构建",
+      "行为级守门器与文本级守门器互补，不互替"
+    ]
+  },
+  "round27": {
+    "findings": [
+      {
+        "id": "R1",
+        "title": "移动端横向溢出 110px（渲染级防线首日抓到）",
+        "detail": "真实 Chromium 390×844 视口下 .top 头部 flex 行撑宽 body 至 474px、横向溢出 110px；jsdom 不做布局、59 项全过也看不见。窄屏改为 flex-wrap 并压缩副标题/徽章，不用 overflow-x:hidden 掩盖。"
+      },
+      {
+        "id": "R2",
+        "title": "3 套历史自检被写死断言挂掉",
+        "detail": "test_v24/v25/v26 把 v24/v25、合并 20/22 份、6 组可视化、K1–K4、1,356 等元数字写死；第 26 轮一升级就全挂，全案自检数虚降。改为动态下限 + 从报告文本提取数值断言（口径漂移第六形态余波：测试断言成为陈旧口径载体）。"
+      },
+      {
+        "id": "R3",
+        "title": "导出报告只有表格、没有图",
+        "detail": "主报告图文并茂，但用户真正下载走的导出报告是纯表格；补 2 张由已核验内核实时生成的内联 SVG（曲面热力图 + power 曲线）与 CSS 变量定义。"
+      },
+      {
+        "id": "R4",
+        "title": "元数字写死在主入口与报告生成器",
+        "detail": "main_v26.py 打印 171/167、59/56，HTML 生成器卡片写 167/56/4；改为从 run_gates() 与 metrics_v26.json 动态注入。"
+      },
+      {
+        "id": "R5",
+        "title": "局部变量覆盖污染报告 title（新增代码引入）",
+        "detail": "第 26 轮章节里新增的 ver = verification dict 覆盖了构建器第 551 行的 ver = p['version']，使 <title> 与 badge 打印成整个字典；文本级 lint 不检查 head 里的版本串。改名为 gates_ver，并在 head 组装前加 isinstance + 正则断言，把 R5 变成本地防线。"
+      }
+    ],
+    "gate_layers": [
+      "文本级 V22/V23",
+      "内核级 node 171",
+      "DOM 级 jsdom 62",
+      "渲染级 Chromium 20"
+    ],
+    "rule": "四层守门器互补不互替；构建器在写入 HTML 后依次跑三道 node 门，任一失败拒绝构建"
+  },
+  "round28": {
+    "schema": "A-RSI round 28 abs 页最终文本对齐",
+    "source": "用户在第二十八轮对话中提供的 [user_doc 1]，https://arxiv.org/abs/2610.38568",
+    "sentence_inventory": [
+      {
+        "id": "S1",
+        "role": "background",
+        "in_A1_A7": false,
+        "key": "ceased to be useful"
+      },
+      {
+        "id": "S2",
+        "role": "background",
+        "in_A1_A7": false,
+        "key": "when fresh experience should be introduced"
+      },
+      {
+        "id": "S3",
+        "role": "contrast_baseline",
+        "in_A1_A7": false,
+        "key": "self-consistency or majority voting"
+      },
+      {
+        "id": "S4",
+        "role": "claim",
+        "in_A1_A7": true,
+        "key": "independently checkable"
+      },
+      {
+        "id": "S5",
+        "role": "claim",
+        "in_A1_A7": true,
+        "key": "without consulting validation or test scores"
+      },
+      {
+        "id": "S6",
+        "role": "claim",
+        "in_A1_A7": true,
+        "key": "model-authored programs"
+      },
+      {
+        "id": "S7",
+        "role": "claim",
+        "in_A1_A7": true,
+        "key": "human-written answer labels"
+      },
+      {
+        "id": "S8",
+        "role": "claim",
+        "in_A1_A7": true,
+        "key": "57.77 to 61.05"
+      }
+    ],
+    "findings": [
+      {
+        "id": "T1",
+        "title": "作者身份措辞冲突：程序库被说成「人写」",
+        "detail": "产品 A5 note 写「模型预训练与人写的任务生成契约仍存在」，而 abs 页最终文本写的是 \"A static library of model-authored programs\" 与 \"we specify the task-generation contract\"。作者指定的是契约，程序库是模型撰写的；config_lock 的 template_library_frozen_before_grpo 与 342 题 model-rewritten wording 亦佐证模型参与生成。改为三层边界表述。"
+      },
+      {
+        "id": "T2",
+        "title": "A1–A7 覆盖声明过宽，对比基线句缺登记",
+        "detail": "Abstract 共 8 句：S1/S2 背景、S3 对比基线（self-consistency / majority voting）、S4/S5/S6/S7/S8 才是承诺句，由 7 条 quote 覆盖。此前从未声明排除范围，读者会误以为「7 条 = Abstract 全部主张」。新增 A8 明确标为「对比基线（非验收主张）」，并加覆盖声明；C1 的 label 本就隐含「与自洽/多数投票隔离」，不重复加验收项。"
+      },
+      {
+        "id": "T3",
+        "title": "abs 快照分类学缺两类",
+        "detail": "快照只有 resolved / dynamic_placeholder / not_obtained；漏了 arXivLabs 第三方查询入口（30 个 Toggle，含 Code/Data/Media 区块）与站点级公告。入口 ≠ 内容 ≠ 证据，误读成「论文有开源代码」会与第 8 轮已闭合的「Code coming soon」冲突。新增两类 + 五类互斥规则，保留第 18 轮原条目作留痕并注明上位分类关系。"
+      },
+      {
+        "id": "T4",
+        "title": "导出报告缺真实渲染级守门",
+        "detail": "第 27 轮 R3 补的 2 张内联 SVG 只在 jsdom 里检查字符串；jsdom 不做布局、不算 computed style。渲染级守门器现真实打开导出物，检查 SVG 可见尺寸、CSS 变量解析后的文本颜色、power 曲线、章节数、横向溢出、零外部请求、无脚本错误（新增 6 项，20→26）。"
+      },
+      {
+        "id": "T5",
+        "title": "断言卫生规则未覆盖「清单条数」类",
+        "detail": "第 27 轮 R2 修了版本/计数类写死断言，但 test_mvp_ui.js 仍写死「A1–A7 七条主张」；A8 一加入就挂。改为动态下限 + 独立断言检查 A8 与覆盖声明可见。断言卫生规则扩到清单条数类。"
+      },
+      {
+        "id": "T6",
+        "title": "叙述 lint 缺「守门器项数」语义域，拦下自己新增的合法数字",
+        "detail": "narrative_lint_v18.py 的 _classify_number 只看数值不看语义域：18 恰在 HISTORICAL_VALUES（pre-flight 历史条数）里，于是「对齐守门器 18 项」被判 drift，第五类守门器被文本级守门器自己拦下。修法：load_canonical 从协议 gate_layers.verification 动态读守门器项数，GATE_DOMAIN 关键词命中时优先归 canonical，不与历史条数共用集合。这是守门器互相打架的第一例。"
+      },
+      {
+        "id": "T7",
+        "title": "守门器裸字符串匹配把「引用旧措辞作证据」误判成当前态",
+        "detail": "abs_alignment_v28.py 的 T1.1 扫产品与报告全文里的「人写的任务生成契约」，而报告为说明 T1 修复必须引用这句旧措辞，结果自己拦下自己，alignment 掉到 17/18 并连带让协议 gate_layers.verification.alignment 记成 17、V23 lint 的 18 判 drift。修法：T1.1 只查产品数据源 build_mvp_v26.py 的 CLAIMS，新增 T1.4 断言报告以「旧措辞 → 修法」形式留痕。与第 18 轮 R4 裸整数误报同家族。"
+      }
+    ],
+    "alignment": {
+      "status": "compliant",
+      "n_pass": 19,
+      "n_total": 19,
+      "checks": [
+        {
+          "id": "T2.1",
+          "ok": true,
+          "detail": "Abstract 8 句；承诺句 5 句（S4/S5/S6/S7/S8）由 7 条 A1–A7 quote 覆盖"
+        },
+        {
+          "id": "T2.2",
+          "ok": true,
+          "detail": "S3 登记为对比基线句，两种方法名完整"
+        },
+        {
+          "id": "T2.3",
+          "ok": true,
+          "detail": "产品显式登记对比基线，读者不再误以为 7 条 = 全部主张"
+        },
+        {
+          "id": "T2.4",
+          "ok": true,
+          "detail": "产品声明 A1–A7 的排除范围（S1/S2 背景、S3 对比基线）"
+        },
+        {
+          "id": "T1.1",
+          "ok": true,
+          "detail": "产品 CLAIMS 数据源不再把静态程序库说成「人写」；报告引用旧措辞属留痕"
+        },
+        {
+          "id": "T1.2",
+          "ok": true,
+          "detail": "区分 model-authored programs 与作者指定的 task-generation contract"
+        },
+        {
+          "id": "T1.4",
+          "ok": true,
+          "detail": "报告以「旧措辞 → 修法」形式留痕引用，不被当作当前态"
+        },
+        {
+          "id": "T1.3",
+          "ok": true,
+          "detail": "config_lock 佐证模板库冻结与 model-rewritten wording（模型参与生成）"
+        },
+        {
+          "id": "T3.1",
+          "ok": true,
+          "detail": "abs 快照补齐第三方查询入口与站点公告两类"
+        },
+        {
+          "id": "T3.2",
+          "ok": true,
+          "detail": "第三方入口登记 30 项（≥20）"
+        },
+        {
+          "id": "T3.3",
+          "ok": true,
+          "detail": "定义明确「入口 ≠ 内容 ≠ 证据」"
+        },
+        {
+          "id": "T3.4",
+          "ok": true,
+          "detail": "与「项目仓库代码未取得」显式消歧"
+        },
+        {
+          "id": "T3.5",
+          "ok": true,
+          "detail": "站点公告独立归类，不进论文元数据可信层级"
+        },
+        {
+          "id": "T5.1",
+          "ok": true,
+          "detail": "arxiv_id / title / doi 与第 18 轮快照一致"
+        },
+        {
+          "id": "T5.2",
+          "ok": true,
+          "detail": "headline 与 Table 16 +3.27 勘误口径一致"
+        },
+        {
+          "id": "T5.3",
+          "ok": true,
+          "detail": "v1 版本化 Cite as 已由快照 version 字段覆盖（软校验）"
+        },
+        {
+          "id": "T4.1",
+          "ok": true,
+          "detail": "渲染级守门器覆盖导出报告"
+        },
+        {
+          "id": "T4.2",
+          "ok": true,
+          "detail": "检查导出 SVG 真实可见尺寸而非仅字符串存在"
+        },
+        {
+          "id": "T4.3",
+          "ok": true,
+          "detail": "导出报告零外部请求断言"
+        }
+      ]
+    },
+    "baseline_scan": {
+      "n_pass": 9,
+      "n_total": 15,
+      "n_gaps": 6,
+      "note": "首次扫描 9/15，6 项缺口；修复后 18/18 compliant"
+    },
+    "note": "首次扫描 9/15 → 18/18；新增第 6 项发现 T6（守门器互拦）",
+    "discipline": "零加门、不重跑训练；A8 是对比基线而非第 7 条系统契约，不新增 C 项；第三方入口不构成论文有代码的证据"
+  },
+  "gate_layers": {
+    "layers": [
+      {
+        "level": "文本级",
+        "tool": "V22 数字契约 / V23 叙述 lint",
+        "scope": "JSON 数值字段、.md/.json 字符串、.html 可见文本、abs 页最终文本→分类/清单对齐（v28）"
+      },
+      {
+        "level": "内核级",
+        "tool": "node test_mvp_kernel.js",
+        "n_checks": 171,
+        "max_abs": "1.480e-10",
+        "scope": "JS 计算内核对 Python 一手值逐格对标"
+      },
+      {
+        "level": "DOM 级",
+        "tool": "node test_mvp_ui.js (jsdom)",
+        "n_checks": 62,
+        "scope": "交互、导出、6 格分类、tab、自检页"
+      },
+      {
+        "level": "渲染级",
+        "tool": "node test_mvp_browser.js (Chromium)",
+        "n_checks": 20,
+        "scope": "真实布局、CSS 变量、移动端溢出、K5 回归、零外部请求"
+      }
+    ],
+    "rule": "五类互补不互替；构建器先写入 HTML 再依次跑三道 node 门，任一失败拒绝构建；abs_alignment_v28.py 独立承担一手文本→分类/清单对齐断言",
+    "family": "第 26 轮行为级守门器的纵向补齐",
+    "gate_count": 5,
+    "verification": {
+      "kernel": 171,
+      "jsdom": 64,
+      "browser": 26,
+      "alignment": 19
+    }
+  },
+  "protocol_version": "v28",
+  "invariant": {
+    "checked_fields": 15,
+    "diffs": [],
+    "status": "unchanged",
+    "p2_prereg_still_valid": true
+  }
+}

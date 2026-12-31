@@ -1,0 +1,22 @@
+{
+  "arm_id": "Fixed-2",
+  "seed": 101,
+  "synthetic": true,
+  "synthetic_tag": "SYNTHETIC_PLACEHOLDER — NOT EXPERIMENT RESULTS",
+  "macro11": 58.6903,
+  "per_benchmark": {
+    "ChartQA": 58.6903,
+    "MMMU": 58.6903,
+    "MMMU-Pro": 58.6903,
+    "MathVerse": 58.6903,
+    "MathVision": 58.6903,
+    "VisNumBench": 58.6903,
+    "MMSI": 58.6903,
+    "PhyX-MC": 58.6903,
+    "SCEMQA-MC": 58.6903,
+    "AI2D": 58.6903,
+    "DocVQA": 58.6903
+  },
+  "eval_tokens": 8192,
+  "n_benchmarks": 11
+}

@@ -1,0 +1,22 @@
+{
+  "E_timing": {
+    "definition": "A-RSI(S32) − Fixed-5(S32)（配对 macro11 差）",
+    "design": "6 臂、配对 seeds、等预算 800 新题 / 2 次换池",
+    "status": "confirmatory",
+    "role": "P2 primary；5 条 decision_rules + 探索性兜底格、TOST/优势双终点、G3/G_eq 双门、δ_design 与拍板矩阵全部只作用于此 estimand",
+    "causal": "随机化策略对比，可做时机效应的因果归因",
+    "measurement_field": "primary.mean_diff（来自 paired_diffs）"
+  },
+  "E_headline": {
+    "definition": "S32 − St = +3.27（Table 16 舍入前口径；61.05−57.77=3.28 为舍入后）",
+    "design": "同一模型续训前后对比，非随机化",
+    "status": "descriptive_only",
+    "role": "论文摘要 / abs 页 A7 的 headline 主张；只提供 800 fresh tasks 的等预算口径与 S32 评测终点名，**不是 P2 的任何终点或验收项**",
+    "causal": "非随机化：混杂续训、800 新题、刷新、格式改善与评测口径变化；单次可分辨 ≠ 因果归因成立",
+    "measurement_field": "无（P2 不测 St，也不设基线臂）"
+  },
+  "why_split": "`design.primary_endpoint` 的字段名与括注「S32 Macro11（57.77→61.05）」暗示在测终点绝对值/增益，而实际返回的是两臂配对差。这是第十九轮 C2「同名字段两种语义」的同家族问题，但发生在 estimand 层而非字段计数层。",
+  "g4_correction": "第十六轮 G4 把 A7 标为「✓ 完整进入 v15 协议」。逐项复核：协议 JSON 中 `3.27` 出现 0 次、P2 执行包中出现 0 次；进入协议的只有 equal_budget 的 800 口径与 primary_endpoint 的 S32 名称。应修正为「预算口径已进入、增益值未作为终点、headline estimand 不在 P2 检验域」，撤回「完整进入」表述。",
+  "reporting_rule": "① 两个 estimand 必须分字段、分段落报告，禁止用 +3.27 讨论 δ、或用 δ 的等效/优势结论评价 +3.27；② E_headline 只能作描述性复现指标，不得进入五判定分支；③ 若要验收 +3.27 需另设 St 基线臂或独立的续训前后协议，并显式声明其非随机化性质；④ 「结题 / 不可测」结论须标注仅适用于 E_timing。",
+  "if_p2_wants_headline": "最小改动：在每臂 eval.json 增加 St 复测位，输出 `descriptive_headline_gain`（非确认性、不进 Holm、不进 TOST）；不得把 57.77 当作随机化对照臂（它是 100 GRPO updates 后的 St，S0=56.65 才是公开基座）。"
+}
