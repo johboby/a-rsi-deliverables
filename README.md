@@ -3,7 +3,7 @@
 > A-RSI（审计式研究交付）最终成果归档：以 v28 最终报告为唯一对外口径，配套可运行的 AuditStudio MVP、证据卡与工程留痕。
 
 **在线阅读**：[GitHub](https://github.com/johboby/a-rsi-deliverables) ｜ [Gitee](https://gitee.com/deepcy/a-rsi-deliverables) ｜ [GitCode](https://gitcode.com/a313136031/a-rsi-deliverables)
-**详细文档**：[docs/index.md](docs/index.md) ｜ [Wiki](https://github.com/johboby/a-rsi-deliverables/wiki)
+**详细文档**：[docs/index.md](docs/index.md)
 
 ## 项目简介
 
