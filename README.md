@@ -5,6 +5,8 @@
 **在线阅读**：[GitHub](https://github.com/johboby/a-rsi-deliverables) ｜ [Gitee](https://gitee.com/deepcy/a-rsi-deliverables) ｜ [GitCode](https://gitcode.com/a313136031/a-rsi-deliverables)
 **详细文档**：[docs/index.md](docs/index.md)
 
+![GitHub](https://img.shields.io/badge/GitHub-johboby-181717?logo=github) ![Gitee](https://img.shields.io/badge/Gitee-deepcy-C71D23?logo=gitee) ![GitCode](https://img.shields.io/badge/GitCode-a313136031-0096FF) ![License](https://img.shields.io/badge/License-MIT-green)
+
 ## 项目简介
 
 A-RSI（审计式研究交付）最终成果归档：以 v28 最终报告为唯一对外口径，配套可运行的 AuditStudio MVP、证据卡与工程留痕。
